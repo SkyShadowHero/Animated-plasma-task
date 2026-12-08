@@ -136,6 +136,22 @@
             <label>Whether to replace the classic Kickoff layout with a 1:1 recreation of the Windows 11 Start menu: a centred search box, a Pinned application grid with an All apps view, a Recommended list of frequently used applications, and a user/power footer. Requires Fluent styling to be enabled.</label>
             <default>false</default>
         </entry>
+        <entry name="win11CardScale" type="Int">
+            <label>Size of the fixed cards in the Windows 11 launcher (Pinned, Recent and All apps cards), in percent. 100 is the design size.</label>
+            <default>100</default>
+        </entry>
+        <entry name="win11MenuWidth" type="Int">
+            <label>Remembered width of the separate Windows 11 launcher window (0 = automatic). Written automatically when the window is resized.</label>
+            <default>0</default>
+        </entry>
+        <entry name="win11MenuHeight" type="Int">
+            <label>Remembered height of the separate Windows 11 launcher window (0 = automatic). Written automatically when the window is resized.</label>
+            <default>0</default>
+        </entry>
+        <entry name="win11CenterPopup" type="Bool">
+            <label>Whether the Windows 11 launcher opens centred on the screen edge (centred left/right for a top or bottom panel, centred top/bottom for a left or right panel) instead of above the launcher button. The launcher is drawn in its own popup window either way.</label>
+            <default>false</default>
+        </entry>
         <entry name="win11AppsAsCards" type="Bool">
             <label>Whether the All apps section of the Windows 11 menu uses a card grid like Pinned instead of the default single-row categorized list.</label>
             <default>false</default>

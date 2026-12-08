@@ -293,8 +293,8 @@ PlasmaExtras.PlasmoidHeading {
 
         Connections {
             target: kickoff
-            function onExpandedChanged() {
-                if (!kickoff.expanded) {
+            function onMenuOpenChanged() {
+                if (!kickoff.menuOpen) {
                     tabBar.currentIndex = 0
                 }
             }
@@ -340,7 +340,7 @@ PlasmaExtras.PlasmoidHeading {
     }
 
     Behavior on height {
-        enabled: kickoff.expanded
+        enabled: kickoff.menuOpen
         NumberAnimation {
             duration: Kirigami.Units.longDuration
             easing.type: Easing.InQuad

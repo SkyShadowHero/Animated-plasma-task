@@ -72,6 +72,166 @@ PlasmoidItem {
     ].includes(Plasmoid.location)
     readonly property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
 
+    // The Windows 11 layout is shown in its own popup window so it can be
+    // positioned independently of the shell's applet popup (e.g. centred on
+    // the screen edge). The classic layout keeps using Plasmoid.expanded.
+    readonly property bool separateWin11Menu:
+        (Plasmoid.configuration?.useWin11Menu ?? false)
+        && (Plasmoid.configuration?.useFluentStyle ?? false)
+    property bool win11MenuOpen: false
+    // When the popup hides because it lost focus (e.g. the launcher button was
+    // pressed), the click that follows must not immediately reopen it.
+    property double win11MenuClosedAt: 0
+    property bool win11MenuSized: false
+    property var win11ResizeOverlay: null
+    // One "is a menu open?" state for every shared component (delegates,
+    // lists, footer...), so the classic and Win11 layouts can stay separate.
+    readonly property bool menuOpen: separateWin11Menu ? win11MenuOpen : expanded
+
+    onSeparateWin11MenuChanged: {
+        if (separateWin11Menu) {
+            // The shell's AppletPopup and the separate window are exclusive.
+            expanded = false;
+        } else {
+            win11MenuOpen = false;
+        }
+    }
+
+    onWin11MenuOpenChanged: {
+        if (win11MenuOpen && separateWin11Menu) {
+            // Size before the popup is shown; otherwise the first frame is the
+            // default 0 x 0 window.
+            applyWin11MenuSize();
+        }
+        win11MenuWindow.visible = win11MenuOpen && separateWin11Menu;
+    }
+
+    function openMenu(): void {
+        if (separateWin11Menu) {
+            if (Date.now() - win11MenuClosedAt < 250) {
+                return;
+            }
+            updateWin11MenuAnchor();
+            win11MenuOpen = true;
+        } else {
+            expanded = true;
+        }
+    }
+
+    function closeMenu(): void {
+        if (separateWin11Menu) {
+            win11MenuOpen = false;
+        } else {
+            expanded = false;
+        }
+    }
+
+    // The popup is attached to the panel on one side; that side must not offer
+    // a resize grip. Everything else (edges and corners) is resizable.
+    function win11ResizeEdgesAllowed(edges): bool {
+        switch (Plasmoid.location) {
+        case PlasmaCore.Types.BottomEdge:
+            return !(edges & Qt.BottomEdge);
+        case PlasmaCore.Types.TopEdge:
+            return !(edges & Qt.TopEdge);
+        case PlasmaCore.Types.LeftEdge:
+            return !(edges & Qt.LeftEdge);
+        case PlasmaCore.Types.RightEdge:
+            return !(edges & Qt.RightEdge);
+        default:
+            return true;
+        }
+    }
+
+    // Restore the remembered size (if any), otherwise apply the menu's design
+    // size once and remember that.
+    function applyWin11MenuSize(): void {
+        const rememberedWidth = Plasmoid.configuration.win11MenuWidth;
+        const rememberedHeight = Plasmoid.configuration.win11MenuHeight;
+        if (rememberedWidth > 0 && rememberedHeight > 0) {
+            win11MenuWindow.width = rememberedWidth;
+            win11MenuWindow.height = rememberedHeight;
+            win11MenuSized = true;
+            return;
+        }
+        if (win11MenuSized) {
+            return;
+        }
+        // The Loader's implicit width and height arrive separately; if the
+        // height is still 0 the padding alone used to produce a 16 px high
+        // window (the "thin line" launcher). Fall back to the menu's design
+        // size instead of trusting a half-initialised implicit size.
+        const iw = win11MenuContainer.implicitWidth;
+        const ih = win11MenuContainer.implicitHeight;
+        const w = (iw > 0 ? iw : Kirigami.Units.gridUnit * 34)
+            + win11MenuWindow.leftPadding + win11MenuWindow.rightPadding;
+        const h = (ih > 0 ? ih : Kirigami.Units.gridUnit * 37)
+            + win11MenuWindow.topPadding + win11MenuWindow.bottomPadding;
+        win11MenuWindow.width = w;
+        win11MenuWindow.height = h;
+        win11MenuSized = true;
+        Plasmoid.configuration.win11MenuWidth = w;
+        Plasmoid.configuration.win11MenuHeight = h;
+    }
+
+    function scheduleWin11MenuSizeSave(): void {
+        if (win11MenuSized) {
+            win11MenuSizeSaveTimer.restart();
+        }
+    }
+
+    function saveWin11MenuSizeNow(): void {
+        if (!win11MenuSized) {
+            return;
+        }
+        const w = Math.round(win11MenuWindow.width);
+        const h = Math.round(win11MenuWindow.height);
+        if (w <= 0 || h <= 0) {
+            return;
+        }
+        if (Plasmoid.configuration.win11MenuWidth !== w) {
+            Plasmoid.configuration.win11MenuWidth = w;
+        }
+        if (Plasmoid.configuration.win11MenuHeight !== h) {
+            Plasmoid.configuration.win11MenuHeight = h;
+        }
+    }
+
+    function resetWin11MenuSize(): void {
+        Plasmoid.configuration.win11MenuWidth = 0;
+        Plasmoid.configuration.win11MenuHeight = 0;
+        win11MenuSized = false;
+        applyWin11MenuSize();
+    }
+
+    // Place the centre anchor of the separate window at the middle of the
+    // panel edge (screen centre for a full-width panel). The window is
+    // positioned relative to this item, exactly like the task previews.
+    function updateWin11MenuAnchor(): void {
+        const host = kickoff.compactRepresentationItem;
+        if (!host) {
+            return;
+        }
+        const anchor = host.win11MenuAnchorItem;
+        if (!anchor) {
+            return;
+        }
+        const win = host.Window.window;
+        if (!win) {
+            return;
+        }
+        const origin = host.mapToItem(null, 0, 0);
+        if (kickoff.vertical) {
+            anchor.x = 0;
+            anchor.y = Math.round(win.height / 2 - origin.y);
+        } else {
+            anchor.x = Math.round(win.width / 2 - origin.x);
+            anchor.y = 0;
+        }
+        anchor.width = 1;
+        anchor.height = 1;
+    }
+
     // Custom decoration colour, resolved exactly like the task manager (see
     // Tools.highlightUsesWhite): White / Black / Automatic by colour scheme.
     // Kirigami.Theme.backgroundColor is the app palette's window colour, i.e.
@@ -331,25 +491,213 @@ PlasmoidItem {
     fullRepresentation: Loader {
         id: representationLoader
 
-        readonly property Item contentItem: item ? item.contentItem : null
+        readonly property Item contentItem: item && item.contentItem ? item.contentItem : null
         readonly property bool blockingHoverFocus: item ? (item.blockingHoverFocus ?? false) : false
         readonly property Item normalPage: item ? (item.normalPage ?? null) : null
 
         Layout.minimumWidth: item ? (item.Layout.minimumWidth ?? 0) : (Kirigami.Units.iconSizes.huge * 10)
         Layout.minimumHeight: item ? (item.Layout.minimumHeight ?? 0) : (Kirigami.Units.iconSizes.huge * 10)
 
-        sourceComponent: (Plasmoid.configuration?.useWin11Menu ?? false)
-                         && (Plasmoid.configuration?.useFluentStyle ?? false)
-            ? win11RepresentationComponent
-            : classicRepresentationComponent
+        sourceComponent: kickoff.separateWin11Menu
+            ? emptyRepresentationComponent
+            : ((Plasmoid.configuration?.useWin11Menu ?? false)
+                && (Plasmoid.configuration?.useFluentStyle ?? false)
+                ? win11RepresentationComponent
+                : classicRepresentationComponent)
+    }
 
-        Component {
-            id: classicRepresentationComponent
-            FullRepresentation { focus: true }
+    Component {
+        id: classicRepresentationComponent
+        FullRepresentation { focus: true }
+    }
+    Component {
+        id: win11RepresentationComponent
+        Win11StartMenu { focus: true }
+    }
+    // The shell's popup is unused in separator mode; keep it tiny so it never
+    // draws a second launcher if something still expands the applet.
+    Component {
+        id: emptyRepresentationComponent
+        Item {}
+    }
+
+    Item {
+        id: win11MenuContainer
+        focus: true
+        implicitWidth: win11MenuLoader.implicitWidth
+        implicitHeight: win11MenuLoader.implicitHeight
+
+        Keys.onEscapePressed: kickoff.closeMenu()
+
+        Loader {
+            id: win11MenuLoader
+            anchors.fill: parent
+            active: kickoff.separateWin11Menu
+            sourceComponent: win11RepresentationComponent
         }
-        Component {
-            id: win11RepresentationComponent
-            Win11StartMenu { focus: true }
+
+    }
+
+    Connections {
+        target: win11MenuContainer
+        function onImplicitWidthChanged() {
+            kickoff.applyWin11MenuSize();
+        }
+        function onImplicitHeightChanged() {
+            kickoff.applyWin11MenuSize();
+        }
+    }
+
+    Timer {
+        id: win11MenuSizeSaveTimer
+        interval: 250
+        repeat: false
+        onTriggered: kickoff.saveWin11MenuSizeNow()
+    }
+
+    // Separate launcher popup. PopupPlasmaWindow positions itself relative to
+    // visualParent, so the same anchor technique as the task previews can put
+    // it at the screen edge's centre (or over the button when centring is off).
+    PlasmaCore.PopupPlasmaWindow {
+        id: win11MenuWindow
+
+        mainItem: win11MenuContainer
+        visualParent: (Plasmoid.configuration?.win11CenterPopup ?? false)
+            ? kickoff.compactRepresentationItem?.win11MenuAnchorItem
+            : kickoff.compactRepresentationItem
+
+        // Never let the resize grip/system resize collapse the menu to a line.
+        minimumWidth: Kirigami.Units.gridUnit * 20
+        minimumHeight: Kirigami.Units.gridUnit * 16
+
+        popupDirection: switch (Plasmoid.location) {
+            case PlasmaCore.Types.TopEdge:
+                return Qt.BottomEdge
+            case PlasmaCore.Types.LeftEdge:
+                return Qt.RightEdge
+            case PlasmaCore.Types.RightEdge:
+                return Qt.LeftEdge
+            default:
+                return Qt.TopEdge
+        }
+        margin: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
+        floating: Plasmoid.location === PlasmaCore.Types.Floating
+        // Keep the theme frame's border and shadow all the way around, like the
+        // floating tooltip window. AtPanelEdges used to cut the edge that faces
+        // the panel, which made the launcher look flatter than the previews.
+        hideOnWindowDeactivate: kickoff.hideOnWindowDeactivate
+        animated: true
+
+        onWidthChanged: kickoff.scheduleWin11MenuSizeSave()
+        onHeightChanged: kickoff.scheduleWin11MenuSizeSave()
+
+        onVisibleChanged: {
+            if (visible) {
+                kickoff.applyWin11MenuSize();
+                // The menu can be instantiated before the applet's root model
+                // has finished populating; refresh again on every open so the
+                // All apps list is there (autoPopulate is false).
+                kickoff.rootModel.refresh();
+                kickoff.updateWin11MenuAnchor();
+                requestActivate();
+                win11MenuContainer.forceActiveFocus();
+                // Keyboard input (type-to-search, Escape, arrows) belongs to
+                // the menu page, not to this wrapper.
+                Qt.callLater(() => {
+                    const menu = win11MenuLoader.item;
+                    if (menu) {
+                        menu.forceActiveFocus(Qt.OtherFocusReason);
+                    }
+                });
+            } else {
+                win11MenuSizeSaveTimer.stop();
+                kickoff.saveWin11MenuSizeNow();
+                kickoff.win11MenuClosedAt = Date.now();
+                kickoff.win11MenuOpen = false;
+            }
+        }
+        onActiveChanged: {
+            if (!active && visible) {
+                kickoff.win11MenuOpen = false;
+            }
+        }
+    }
+
+    // The resize grips must live in the window root, not in the inset
+    // mainItem: that way they hit-test at the real frame edge and only cover
+    // the padding, leaving the menu content (and its scrollbar) untouched.
+    Component {
+        id: win11ResizeOverlayComponent
+
+        Item {
+            anchors.fill: parent
+            z: 1000
+
+            MouseArea {
+                anchors { left: parent.left; right: parent.right; top: parent.top }
+                height: Math.max(4, win11MenuWindow.topPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.TopEdge)
+                cursorShape: Qt.SizeVerCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.TopEdge)
+            }
+            MouseArea {
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                height: Math.max(4, win11MenuWindow.bottomPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.BottomEdge)
+                cursorShape: Qt.SizeVerCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.BottomEdge)
+            }
+            MouseArea {
+                anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
+                width: Math.max(4, win11MenuWindow.leftPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.LeftEdge)
+                cursorShape: Qt.SizeHorCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.LeftEdge)
+            }
+            MouseArea {
+                anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
+                width: Math.max(4, win11MenuWindow.rightPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.RightEdge)
+                cursorShape: Qt.SizeHorCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.RightEdge)
+            }
+
+            MouseArea {
+                anchors { left: parent.left; top: parent.top }
+                width: Math.max(4, win11MenuWindow.leftPadding)
+                height: Math.max(4, win11MenuWindow.topPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.TopEdge | Qt.LeftEdge)
+                cursorShape: Qt.SizeFDiagCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.TopEdge | Qt.LeftEdge)
+                onDoubleClicked: kickoff.resetWin11MenuSize()
+            }
+            MouseArea {
+                anchors { right: parent.right; top: parent.top }
+                width: Math.max(4, win11MenuWindow.rightPadding)
+                height: Math.max(4, win11MenuWindow.topPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.TopEdge | Qt.RightEdge)
+                cursorShape: Qt.SizeBDiagCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.TopEdge | Qt.RightEdge)
+                onDoubleClicked: kickoff.resetWin11MenuSize()
+            }
+            MouseArea {
+                anchors { left: parent.left; bottom: parent.bottom }
+                width: Math.max(4, win11MenuWindow.leftPadding)
+                height: Math.max(4, win11MenuWindow.bottomPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.BottomEdge | Qt.LeftEdge)
+                cursorShape: Qt.SizeBDiagCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.BottomEdge | Qt.LeftEdge)
+                onDoubleClicked: kickoff.resetWin11MenuSize()
+            }
+            MouseArea {
+                anchors { right: parent.right; bottom: parent.bottom }
+                width: Math.max(4, win11MenuWindow.rightPadding)
+                height: Math.max(4, win11MenuWindow.bottomPadding)
+                visible: kickoff.win11ResizeEdgesAllowed(Qt.BottomEdge | Qt.RightEdge)
+                cursorShape: Qt.SizeFDiagCursor
+                onPressed: win11MenuWindow.startSystemResize(Qt.BottomEdge | Qt.RightEdge)
+                onDoubleClicked: kickoff.resetWin11MenuSize()
+            }
         }
     }
 
@@ -367,6 +715,21 @@ PlasmoidItem {
         Layout.preferredHeight: compactRoot.sizing.preferredHeight
         Layout.minimumWidth: Layout.preferredWidth
         Layout.minimumHeight: Layout.preferredHeight
+
+        // Centre anchor for the separate Win11 launcher window. It lives in
+        // the compact representation's window (the panel), so the window can
+        // be positioned relative to it.
+        readonly property Item win11MenuAnchorItem: win11MenuAnchor
+        Item {
+            id: win11MenuAnchor
+            // Transparent/input-less, but stays in the panel window so the
+            // popup can be positioned relative to it.
+            visible: true
+            opacity: 0
+            enabled: false
+            width: 1
+            height: 1
+        }
 
         // The shell reparents this item into its own applet container, so the
         // container only exists from the moment the parent changes.
@@ -445,12 +808,18 @@ PlasmoidItem {
         Accessible.role: Accessible.Button
 
          onPressed: {
-            wasExpanded = kickoff.expanded;
+            wasExpanded = kickoff.menuOpen;
             pressDown.start();
          }
          onReleased: pressUp.start()
          onCanceled: pressUp.start()
-         onClicked: kickoff.expanded = !wasExpanded
+         onClicked: {
+            if (wasExpanded) {
+                kickoff.closeMenu();
+            } else {
+                kickoff.openMenu();
+            }
+        }
 
         ParallelAnimation {
             id: pressDown
@@ -478,7 +847,7 @@ PlasmoidItem {
             id: expandOnDragTimer
             // this is an interaction and not an animation, so we want it as a constant
             interval: 250
-            onTriggered: kickoff.expanded = true
+            onTriggered: kickoff.openMenu()
         }
 
         RowLayout {
@@ -575,7 +944,7 @@ PlasmoidItem {
             height: width
             visible: Plasmoid.configuration.useCustomDecorations && Plasmoid.configuration.useHighlight
             readonly property real maskAlpha: Tools.highlightAlpha(
-                Plasmoid.configuration.highlightColor, kickoff.darkTheme, kickoff.expanded)
+                Plasmoid.configuration.highlightColor, kickoff.darkTheme, kickoff.menuOpen)
             color: kickoff.highlightUsesWhite
                 ? Qt.rgba(1, 1, 1, maskAlpha)
                 : Qt.rgba(0, 0, 0, maskAlpha)
@@ -601,7 +970,7 @@ PlasmoidItem {
             // Pure crossfade, same as the taskbar hover mask. The old Fluent
             // 0.9 -> 1 grow transform made the launcher pop differently from
             // the neighbouring tasks, so it is gone.
-            opacity: (compactRoot.containsMouse || kickoff.expanded) ? 1 : 0
+            opacity: (compactRoot.containsMouse || kickoff.menuOpen) ? 1 : 0
             Behavior on opacity {
                 NumberAnimation { duration: 80 * kickoff.animMul; easing.type: Easing.OutQuad }
             }
@@ -623,5 +992,6 @@ PlasmoidItem {
 
     Component.onCompleted: {
         Plasmoid.activationTogglesExpanded = true
+        win11ResizeOverlay = win11ResizeOverlayComponent.createObject(win11MenuWindow.contentItem)
     }
 } // root

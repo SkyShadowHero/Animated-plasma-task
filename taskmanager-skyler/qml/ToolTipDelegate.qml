@@ -51,6 +51,9 @@ Loader {
     property bool blockingUpdates: false
 
     readonly property bool isVerticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+    // Unused by the stock tooltip; Task.qml sets it so both delegate types can
+    // share the same binding path (the Win11 delegate uses it for card aspect).
+    property rect windowGeometry: Qt.rect(0, 0, 0, 0)
     // This number controls the overall size of the window tooltips
     readonly property int tooltipInstanceMaximumWidth: Plasmoid.configuration.miniTooltip ? Kirigami.Units.gridUnit * 12 : Kirigami.Units.gridUnit * 16
 

@@ -39,11 +39,20 @@ PlasmoidItem {
 
     property Task toolTipOpenedByClick
     property Task toolTipAreaItem
+    // Shared state for the preview popup: whether any task tooltip is open,
+    // which task's content is currently in it, and whether that content is a
+    // Win11 window preview (only window-to-window switches animate).
+    property bool toolTipVisible: false
+    property Task lastToolTipTask: null
+    property bool lastToolTipWasPreview: false
 
     readonly property Component contextMenuComponent: Qt.createComponent("ContextMenu.qml")
     readonly property Component pulseAudioComponent: Qt.createComponent("PulseAudio.qml")
 
     property alias taskList: taskList
+    // Anchor the Win11 preview popup follows; moved (and animated) to the
+    // hovered task so the whole popup slides between tasks.
+    property alias tooltipPositionAnchor: tooltipAnchor
 
     preferredRepresentation: fullRepresentation
 
@@ -142,6 +151,37 @@ PlasmoidItem {
                 tasksModel.requestPublishDelegateGeometry(tasksModel.makeModelIndex(task.index),
                     backend.globalRect(task), task);
             }
+        }
+    }
+
+    // Move the anchor the Win11 preview popup follows. With a preview already
+    // open the anchor (and therefore the popup) slides to the new task;
+    // otherwise it is placed there directly.
+    function moveTooltipAnchor(task: Task, animate: bool): void {
+        if (!task) {
+            return;
+        }
+        const p = task.mapToItem(tooltipContentRoot, 0, 0);
+        tooltipAnchor.height = task.height;
+        tooltipAnchorAnim.stop();
+        tooltipAnchorYAnim.stop();
+        tooltipAnchorWidthAnim.stop();
+        if (!animate) {
+            // Pinned apps, the first preview, and anything without a window
+            // just appear at the new task; only window-to-window previews slide.
+            tooltipAnchor.x = p.x;
+            tooltipAnchor.y = p.y;
+            tooltipAnchor.width = task.width;
+        } else {
+            // Animate both edges (x + width) and the vertical position. The
+            // center (x + width/2), the popup width and y move with the same
+            // curve, so the window travels with the task.
+            tooltipAnchorAnim.to = p.x;
+            tooltipAnchorAnim.start();
+            tooltipAnchorYAnim.to = p.y;
+            tooltipAnchorYAnim.start();
+            tooltipAnchorWidthAnim.to = task.width;
+            tooltipAnchorWidthAnim.start();
         }
     }
 
@@ -340,7 +380,45 @@ PlasmoidItem {
     }
 
     Item {
+        id: tooltipContentRoot
         anchors.fill: parent
+
+        // Hidden anchor for the preview popup. PopupPlasmaWindow only reads
+        // its scene geometry, so animating x moves the whole popup.
+        Item {
+            id: tooltipAnchor
+            // Transparent and input-less, but stays in the window so
+            // PopupPlasmaWindow can map it to scene coordinates.
+            visible: true
+            opacity: 0
+            enabled: false
+            width: 0
+            height: 0
+        }
+
+        NumberAnimation {
+            id: tooltipAnchorAnim
+            target: tooltipAnchor
+            property: "x"
+            duration: 200 * tasks.animMul
+            easing.type: Easing.OutCubic
+        }
+
+        NumberAnimation {
+            id: tooltipAnchorYAnim
+            target: tooltipAnchor
+            property: "y"
+            duration: 200 * tasks.animMul
+            easing.type: Easing.OutCubic
+        }
+
+        NumberAnimation {
+            id: tooltipAnchorWidthAnim
+            target: tooltipAnchor
+            property: "width"
+            duration: 200 * tasks.animMul
+            easing.type: Easing.OutCubic
+        }
 
         TaskManager.VirtualDesktopInfo {
             id: virtualDesktopInfo
@@ -449,6 +527,14 @@ PlasmoidItem {
 
         ToolTipDelegate {
             id: pinnedAppToolTipDelegate
+            visible: false
+        }
+
+        // Windows 11 style preview cards, used instead of openWindowToolTipDelegate
+        // when the `win11PreviewCards` option is enabled. Kept as a separate
+        // delegate so the stock tooltip stays untouched when the option is off.
+        ToolTipDelegateWin11 {
+            id: win11ToolTipDelegate
             visible: false
         }
 

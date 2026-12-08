@@ -21,7 +21,7 @@ import org.kde.plasma.plasmoid
 
 import org.kde.taskmanager as TaskManager
 
-PlasmaCore.ToolTipArea {
+FloatingToolTipArea {
     id: task
 
     activeFocusOnTab: true
@@ -59,6 +59,11 @@ PlasmaCore.ToolTipArea {
     property bool toolTipOpen: false
     property bool inPopup: false
     property bool isWindow: model.IsWindow
+    // A launcher/startup row can have IsWindow set with an empty WinIdList;
+    // asking PipeWire for a thumbnail of that produced the
+    // kpipewire_logging "unknown resource / target not found" errors.
+    readonly property bool hasWindowPreview: model.IsWindow
+        && (model.WinIdList?.length ?? 0) > 0
     property int childCount: model.ChildCount
     property int previousChildCount: 0
     property alias labelText: label.text
@@ -149,7 +154,18 @@ PlasmaCore.ToolTipArea {
     active: !inPopup && !tasksRoot.groupDialog && task.contextMenu?.status !== PlasmaExtras.Menu.Open
     interactive: model.IsWindow || mainItem.playerData
     location: Plasmoid.location
-    mainItem: !Plasmoid.configuration.showToolTips || !model.IsWindow ? pinnedAppToolTipDelegate : openWindowToolTipDelegate
+    // Shared item animated between task buttons; the popup follows it, so the
+    // whole tooltip slides instead of the preview content moving inside it.
+    positionAnchor: tasksRoot.tooltipPositionAnchor
+    margin: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
+    // The popup width animation follows the same 5-speed setting as the
+    // taskbar animations.
+    resizeDuration: Math.round(200 * task.animMul)
+    // Windows 11 style preview cards are opt-in; pinned apps (no window) always
+    // keep the compact text tooltip.
+    mainItem: !Plasmoid.configuration.showToolTips || !task.hasWindowPreview
+        ? pinnedAppToolTipDelegate
+        : (Plasmoid.configuration.win11PreviewCards ? win11ToolTipDelegate : openWindowToolTipDelegate)
 
     SequentialAnimation {
         id: entryAnim
@@ -379,17 +395,79 @@ PlasmaCore.ToolTipArea {
 
     onToolTipVisibleChanged: toolTipVisible => {
         task.toolTipOpen = toolTipVisible;
+        tasksRoot.toolTipVisible = toolTipVisible;
         if (!toolTipVisible) {
             tasksRoot.toolTipOpenedByClick = null;
         } else {
             tasksRoot.toolTipAreaItem = task;
+            if (task.mainItem === win11ToolTipDelegate) {
+                win11ToolTipDelegate.resetContentOpacity();
+            }
         }
     }
 
     onContainsMouseChanged: {
         if (containsMouse) {
             task.forceActiveFocus(Qt.MouseFocusReason);
-            task.updateMainItemBindings();
+
+            // Any switch while a tooltip is open gets the popup animation:
+            // window-to-window additionally cross-fades the preview content,
+            // pinned/no-window just slides/resizes the popup.
+            const tooltipSwitch = tasksRoot.toolTipVisible
+                && tasksRoot.lastToolTipTask !== null
+                && tasksRoot.lastToolTipTask !== task;
+            const previewSwitch = tooltipSwitch
+                && tasksRoot.lastToolTipWasPreview
+                && task.mainItem === win11ToolTipDelegate;
+            task.animateResize = tooltipSwitch;
+
+            if (previewSwitch) {
+                // Snapshot the old card first; once it is ready, switch the
+                // content underneath and fade the snapshot out over it. The
+                // two previews overlap for the whole move instead of leaving
+                // a blank frame in between.
+                win11ToolTipDelegate.beginCrossfade(function() {
+                    // The token inside beginCrossfade already discarded this
+                    // call if the user moved to another task. Do not cancel on
+                    // containsMouse: moving the pointer into the open popup
+                    // clears it too, and must still complete the switch.
+                    tasksRoot.moveTooltipAnchor(task, true);
+                    task.updateMainItemBindings();
+                    win11ToolTipDelegate.finishCrossfade();
+                });
+            } else if (tooltipSwitch) {
+                // A pending snapshot from a preview switch must not fire into
+                // a text tooltip.
+                win11ToolTipDelegate.cancelCrossfade();
+                // Stop any preview stream the previous window preview may
+                // still hold before the shared window switches delegates.
+                if (task.mainItem !== win11ToolTipDelegate) {
+                    win11ToolTipDelegate.parentTask = null;
+                    win11ToolTipDelegate.rootIndex = undefined;
+                    win11ToolTipDelegate.visible = false;
+                    win11ToolTipDelegate.resetContentOpacity();
+                } else {
+                    // Coming from a text tooltip, the new preview fades in
+                    // from 40% while the window starts moving.
+                    win11ToolTipDelegate.primeContentFade();
+                }
+                tasksRoot.moveTooltipAnchor(task, true);
+                task.updateMainItemBindings();
+            } else {
+                // First appearance: no slide.
+                win11ToolTipDelegate.cancelCrossfade();
+                if (task.mainItem !== win11ToolTipDelegate) {
+                    win11ToolTipDelegate.parentTask = null;
+                    win11ToolTipDelegate.rootIndex = undefined;
+                    win11ToolTipDelegate.visible = false;
+                    win11ToolTipDelegate.resetContentOpacity();
+                }
+                tasksRoot.moveTooltipAnchor(task, false);
+                task.updateMainItemBindings();
+                if (task.mainItem === win11ToolTipDelegate) {
+                    win11ToolTipDelegate.resetContentOpacity();
+                }
+            }
         } else {
             tasksRoot.toolTipOpenedByClick = null;
         }
@@ -605,12 +683,17 @@ PlasmaCore.ToolTipArea {
         mainItem.virtualDesktops = Qt.binding(() => model.VirtualDesktops);
         mainItem.isOnAllVirtualDesktops = Qt.binding(() => model.IsOnAllVirtualDesktops);
         mainItem.activities = Qt.binding(() => model.Activities);
+        // Window geometry lets the Win11 preview card keep the window's aspect
+        // ratio before its PipeWire stream starts; the stock tooltip ignores it.
+        mainItem.windowGeometry = Qt.binding(() => model.Geometry ?? Qt.rect(0, 0, 0, 0));
 
         mainItem.smartLauncherCountVisible = Qt.binding(() => smartLauncherItem?.countVisible ?? false);
         mainItem.smartLauncherCount = Qt.binding(() => mainItem.smartLauncherCountVisible ? (smartLauncherItem?.count ?? 0) : 0);
 
         mainItem.blockingUpdates = false;
         tasksRoot.toolTipAreaItem = this;
+        tasksRoot.lastToolTipTask = task;
+        tasksRoot.lastToolTipWasPreview = (mainItem === win11ToolTipDelegate);
     }
 
     Connections {

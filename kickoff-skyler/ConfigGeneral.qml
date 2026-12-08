@@ -50,9 +50,11 @@ KCM.SimpleKCM {
     property alias cfg_useFluentStyle: useFluentStyleCheckbox.checked
     property alias cfg_useAcrylic: useAcrylicCheckbox.checked
     property alias cfg_useWin11Menu: useWin11MenuCheckbox.checked
+    property alias cfg_win11CenterPopup: win11CenterPopupCheckbox.checked
     property alias cfg_win11AppsAsCards: win11AppsAsCardsCheckbox.checked
     property alias cfg_win11AllAppsGrouping: win11AllAppsGroupingCombo.currentIndex
     property alias cfg_win11ShowRecent: win11ShowRecentCheckbox.checked
+    property alias cfg_win11CardScale: win11CardScaleSpin.value
     property alias cfg_acrylicFollowsTheme: acrylicFollowsThemeCheckbox.checked
     property alias cfg_acrylicRadius: acrylicRadiusSpin.value
 
@@ -332,6 +334,14 @@ KCM.SimpleKCM {
         }
 
         QQC2.CheckBox {
+            id: win11CenterPopupCheckbox
+            Kirigami.FormData.label: i18nc("@label:group prefix for Win11 menu options", "Popup position:")
+            text: i18nc("@option:check", "Open the launcher centred on the screen edge")
+            enabled: useFluentStyleCheckbox.checked && useWin11MenuCheckbox.checked
+            checked: false
+        }
+
+        QQC2.CheckBox {
             id: win11AppsAsCardsCheckbox
             Kirigami.FormData.label: i18nc("@label:group prefix for Win11 menu options", "All apps:")
             text: i18nc("@option:check", "Show as pinned-style cards instead of a list")
@@ -355,6 +365,19 @@ KCM.SimpleKCM {
             text: i18nc("@option:check", "Show recently used items above All apps")
             enabled: useFluentStyleCheckbox.checked && useWin11MenuCheckbox.checked
             checked: false
+        }
+
+        QQC2.SpinBox {
+            id: win11CardScaleSpin
+            Kirigami.FormData.label: i18nc("@label:spinbox", "Card size:")
+            enabled: useFluentStyleCheckbox.checked && useWin11MenuCheckbox.checked
+            from: 60
+            to: 160
+            stepSize: 5
+            editable: true
+            value: 100
+            textFromValue: function(val) { return val + "%" }
+            valueFromText: function(txt) { return parseInt(txt) || 100 }
         }
 
         QQC2.CheckBox {

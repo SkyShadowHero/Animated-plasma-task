@@ -1,12 +1,12 @@
 # Maintainer: SkyShadowHero <a1233456333@163.com>
 pkgname=plasma6-applets-animated-taskmanager
 _pkgname=Animated-plasma-task
-pkgver=1.1.8
+pkgver=1.1.9
 pkgrel=1
 pkgdesc="Forked KDE Plasma 6 plasmoids with press / entry / minimize animations."
 arch=('x86_64')
 url="https://github.com/SkyShadowHero/Animated-plasma-task"
-license=('GPL-2.0')
+license=('GPL-3.0-only')
 depends=(
     # plasma runtime: shell, applet container, private QML modules
     # (kicker, mpris, sessions, taskmanager), libnotificationmanager

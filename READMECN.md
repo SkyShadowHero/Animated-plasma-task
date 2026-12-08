@@ -107,7 +107,10 @@ sudo make uninstall
 
 基于 KDE Plasma 原版插件，原作者 Eike Hein、Martin Graesslin、Mikel Johnson。
 
+Windows 11 风格窗口预览移植自 [KDE-Windows-Modern](https://github.com/Jeysef/KDE-Windows-Modern)
+（作者 Jeysef，GPL-3.0）。详见 [ATTRIBUTION.md](ATTRIBUTION.md)。
+
 ## 许可证
 
-代码: GPL-2.0  
-动画: CC-BY 4.0 SkyShadowHero
+- 代码: GPL-3.0-only（包含 GPL-3.0 的窗口预览移植代码，详见 [ATTRIBUTION.md](ATTRIBUTION.md)）
+- 动画: CC-BY 4.0 SkyShadowHero

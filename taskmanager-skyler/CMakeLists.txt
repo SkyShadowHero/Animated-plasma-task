@@ -20,12 +20,18 @@ plasma_add_applet(org.kde.plasma.taskmanager.skyler
         qml/TaskProgressOverlay.qml
         qml/Task.qml
         qml/ToolTipDelegate.qml
+        qml/ToolTipDelegateWin11.qml
         qml/ToolTipInstance.qml
+        qml/ToolTipInstanceWin11.qml
         qml/ToolTipWindowMouseArea.qml
         qml/code/LayoutMetrics.js
         qml/code/TaskTools.js
     CPP_SOURCES
         backend.cpp
+        floatingtooltiparea.cpp
+        floatingtooltiparea.h
+        floatingtooltipdialog.cpp
+        floatingtooltipdialog.h
         smartlauncherbackend.cpp
         smartlauncheritem.cpp
     RESOURCES
@@ -42,7 +48,11 @@ ecm_qt_declare_logging_category(org.kde.plasma.taskmanager.skyler
     CATEGORY_NAME org.kde.plasma.taskmanager.skyler)
 
 # Ensure generated headers (kcfg, logging) are found
-target_include_directories(org.kde.plasma.taskmanager.skyler PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+# Current source dir: the Wayland protocol stand-in header for the
+# floating tooltip (qwayland-plasma-shell.h).
+target_include_directories(org.kde.plasma.taskmanager.skyler PRIVATE
+    ${CMAKE_CURRENT_BINARY_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries(org.kde.plasma.taskmanager.skyler PRIVATE
     Qt::Core
@@ -57,6 +67,7 @@ target_link_libraries(org.kde.plasma.taskmanager.skyler PRIVATE
     KF6::KIOFileWidgets
     KF6::Notifications
     Plasma::Plasma
+    Plasma::PlasmaQuick
     KSysGuard::ProcessCore
     KF6::Service
     KF6::WindowSystem

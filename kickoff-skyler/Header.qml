@@ -256,8 +256,8 @@ PlasmaExtras.PlasmoidHeading {
                     }
                     Connections {
                         target: kickoff
-                        function onExpandedChanged() {
-                            if (!kickoff.expanded) {
+                        function onMenuOpenChanged() {
+                            if (!kickoff.menuOpen) {
                                 searchField.clear()
                             }
                         }

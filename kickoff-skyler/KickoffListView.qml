@@ -288,8 +288,8 @@ EmptyPage {
 
         Connections {
             target: kickoff
-            function onExpandedChanged() {
-                if (!kickoff.expanded) {
+            function onMenuOpenChanged() {
+                if (!kickoff.menuOpen) {
                     view.currentIndex = 0
                     view.positionViewAtBeginning()
                 }

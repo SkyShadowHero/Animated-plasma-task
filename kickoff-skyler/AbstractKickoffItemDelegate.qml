@@ -174,7 +174,7 @@ T.ItemDelegate {
             // if successfully triggered, close popup
             if (root.view.model.trigger && root.view.model.trigger(root.index, "", null)) {
                 if (kickoff.hideOnWindowDeactivate) {
-                    kickoff.expanded = false;
+                    kickoff.closeMenu();
                 }
             }
         }

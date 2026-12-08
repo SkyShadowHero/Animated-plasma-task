@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(SkylerPlasmaTaskManager VERSION 1.1.8)
+project(SkylerPlasmaTaskManager VERSION 1.1.9)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -26,6 +26,7 @@ find_package(KF6 REQUIRED COMPONENTS I18n Notifications Service WindowSystem)
 find_package(KF6Config REQUIRED)    # → KF6::ConfigGui
 find_package(KF6KIO REQUIRED)       # → KF6::KIOCore KF6::KIOGui KF6::KIOFileWidgets
 find_package(Plasma REQUIRED)       # → Plasma::Plasma (standalone, not under KF6)
+find_package(PlasmaQuick REQUIRED)  # → Plasma::PlasmaQuick (FloatingToolTipArea)
 
 # ── Plasma extras ────────────────────────────────────
 find_package(PlasmaActivities REQUIRED)       # → Plasma::Activities

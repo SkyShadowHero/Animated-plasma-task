@@ -123,7 +123,7 @@
         "EnabledByDefault": true,
         "Icon": "preferences-system-windows",
         "Id": "org.kde.plasma.icontasks.skyler",
-        "License": "GPL-2.0+",
+        "License": "GPL-3.0-only",
         "Name": "Icons-Only Task Manager (SkyAnimation)",
         "Name[ar]": "مدير مهامّ بأيقونات فقط (SkyAnimation)",
         "Name[ast]": "Xestor de xeres de namás iconos (SkyAnimation)",

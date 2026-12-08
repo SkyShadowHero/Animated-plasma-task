@@ -75,6 +75,10 @@
       <label>Whether to show tooltips when hovering task buttons.</label>
       <default>true</default>
     </entry>
+    <entry name="win11PreviewCards" type="Bool">
+      <label>Whether window previews use Windows 11 style cards: the thumbnail keeps the window's aspect ratio (up to 16:9), with even padding on all four sides and the whole card lit on hover.</label>
+      <default>false</default>
+    </entry>
     <entry name="taskMaxWidth" type="Enum">
       <label>Tune the max width of task items.</label>
       <choices>

@@ -200,8 +200,8 @@ EmptyPage {
 
         Connections {
             target: kickoff
-            function onExpandedChanged() {
-                if (!kickoff.expanded) {
+            function onMenuOpenChanged() {
+                if (!kickoff.menuOpen) {
                     root.blockingHoverFocus = true
                     root.interceptedPosition = null
                 }

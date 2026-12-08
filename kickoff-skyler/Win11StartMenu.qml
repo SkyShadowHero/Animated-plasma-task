@@ -151,9 +151,13 @@ T.Page {
     readonly property real u: Kirigami.Units.gridUnit
     readonly property int menuWidth: Math.round(u * 34)
     readonly property int menuHeight: Math.round(u * 37)
-    readonly property int tileWidth: Math.round(u * 4.6)
-    readonly property int tileHeight: Math.round(u * 5)
-    readonly property int iconSize: Math.round(u * 2.2)
+    // Uniform scale for the fixed cards (Pinned, Recent and the All apps
+    // card grids). 100% is the design size.
+    readonly property real cardScale: Math.max(0.5, Math.min(2.0,
+        (Plasmoid.configuration?.win11CardScale ?? 100) / 100))
+    readonly property int tileWidth: Math.round(u * 4.6 * cardScale)
+    readonly property int tileHeight: Math.round(u * 5 * cardScale)
+    readonly property int iconSize: Math.round(u * 2.2 * cardScale)
 
     // Optional Recent block above All apps. It reads Plasma's own
     // RecentUsageModel, the same History list Kickoff shows in Places; the
@@ -204,7 +208,7 @@ T.Page {
     }
     Connections {
         target: kickoff
-        function onExpandedChanged(): void {
+        function onMenuOpenChanged(): void {
             // Never leave the surface shrunk away — and never leave the A–Z
             // sheet up: the applet is only hidden, not reloaded, so the sheet
             // would still be there the next time the menu opens.
@@ -223,7 +227,7 @@ T.Page {
             }
             root.appsSwapScale = 1;
             root.appsSwapOpacity = 1;
-            if (!kickoff.expanded) {
+            if (!kickoff.menuOpen) {
                 suppressTextSwitch = true;
                 searchFieldItem.clear();
                 // A menu closed while the field was focused must not reopen
@@ -342,7 +346,7 @@ T.Page {
         // With the focus on the page the popup's own CloseOnEscape never sees
         // the key, so closing has to be handled here as well.
         if (event.key === Qt.Key_Escape) {
-            kickoff.expanded = false;
+            kickoff.closeMenu();
             event.accepted = true;
             return;
         }
@@ -415,7 +419,7 @@ T.Page {
         }
         item.action.trigger();
         if (kickoff.hideOnWindowDeactivate) {
-            kickoff.expanded = false;
+            kickoff.closeMenu();
         }
     }
 
@@ -514,7 +518,7 @@ T.Page {
                     if (text.length > 0) {
                         text = "";
                     } else {
-                        kickoff.expanded = false;
+                        kickoff.closeMenu();
                     }
                 }
                 // Return launches whatever is highlighted — the first result
@@ -765,7 +769,7 @@ T.Page {
                 systemModel.trigger(action.row, "", null);
             }
             if (kickoff.hideOnWindowDeactivate) {
-                kickoff.expanded = false;
+                kickoff.closeMenu();
             }
         }
 
@@ -1214,7 +1218,7 @@ T.Page {
                             );
                             appActionMenu.close();
                             if (triggered && kickoff.hideOnWindowDeactivate) {
-                                kickoff.expanded = false;
+                                kickoff.closeMenu();
                             }
                         }
                     }
@@ -2165,13 +2169,13 @@ T.Page {
         // Two lines is the cap, but the card only grows as tall as the name
         // actually needs: a one-line label keeps a compact tile, a two-line
         // name gets a taller state layer so the text never crowds its edge.
-        readonly property int contentSpacing: Math.round(Kirigami.Units.smallSpacing * 0.5)
-        readonly property int verticalPadding: Math.round(Kirigami.Units.smallSpacing * 1.5)
+        readonly property int contentSpacing: Math.round(Kirigami.Units.smallSpacing * 0.5 * root.cardScale)
+        readonly property int verticalPadding: Math.round(Kirigami.Units.smallSpacing * 1.5 * root.cardScale)
         readonly property int nameMaxHeight: Math.round(root.u * 1.8)
         // Small inset shared by the icon and the caption. Both are left
         // aligned, so the text width has to reserve it on both sides or the
         // measured line count would not match what is drawn.
-        readonly property int leftInset: FluentStyle.spacingSmall
+        readonly property int leftInset: Math.round(FluentStyle.spacingSmall * root.cardScale)
         // Dynamic mode: one-line caption, width follows the text (never
         // narrower than the icon). Fixed mode: the caption wraps inside the
         // cell and the card grows taller instead.
@@ -2299,7 +2303,7 @@ T.Page {
                 const row = tile.triggerRow >= 0 ? tile.triggerRow : tile.index;
                 if (m && m.trigger) {
                     if (m.trigger(row, "", null) && kickoff.hideOnWindowDeactivate) {
-                        kickoff.expanded = false;
+                        kickoff.closeMenu();
                     }
                 }
             }
@@ -2447,7 +2451,7 @@ T.Page {
             onClicked: {
                 const m = row.view.model;
                 if (m && m.trigger && m.trigger(row.index, "", null) && kickoff.hideOnWindowDeactivate) {
-                    kickoff.expanded = false;
+                    kickoff.closeMenu();
                 }
             }
 
@@ -2512,7 +2516,7 @@ T.Page {
             const m = resultRow.view ? resultRow.view.model : null;
             if (m && m.trigger) {
                 if (m.trigger(resultRow.index, "", null) && kickoff.hideOnWindowDeactivate) {
-                    kickoff.expanded = false;
+                    kickoff.closeMenu();
                 }
             }
         }
@@ -2640,7 +2644,7 @@ T.Page {
             readonly property real contentWidth: home.width - FluentStyle.spacingLarge * 2
             // Elastic columns, same floor as All apps: fit as many tiles as
             // the width allows instead of pinning the row to five/six.
-            readonly property int minCellWidth: Math.round(root.u * 4.6)
+            readonly property int minCellWidth: Math.round(root.u * 4.6 * root.cardScale)
             readonly property int columns: Math.max(1, Math.floor(contentWidth / minCellWidth))
             // Flow sizes the pinned section to whatever its tiles need: the
             // row count follows the number of favourites, and a tile with a
@@ -2983,7 +2987,7 @@ T.Page {
             // Elastic columns: use the same minimum cell width as the Pinned
             // grid and fit as many tiles as the row allows, instead of
             // hard-coding five. A wider panel gains a column automatically.
-            readonly property int minCellWidth: Math.round(root.u * 4.6)
+            readonly property int minCellWidth: Math.round(root.u * 4.6 * root.cardScale)
             readonly property int columns: Math.max(1, Math.floor(appsCardsHost.contentWidth / appsCardsHost.minCellWidth))
             readonly property real contentWidth: appsCardsHost.width
             readonly property var appsModel: root.appsModel
@@ -3132,7 +3136,7 @@ T.Page {
             // No alphabetical jump targets while grouping by category.
             readonly property var letters: []
 
-            readonly property int minCellWidth: Math.round(root.u * 4.6)
+            readonly property int minCellWidth: Math.round(root.u * 4.6 * root.cardScale)
             readonly property int columns: Math.max(1, Math.floor(appsCategoryHost.width / appsCategoryHost.minCellWidth))
             readonly property int cellWidth: Math.floor(appsCategoryHost.width / appsCategoryHost.columns)
             readonly property int rowHeight: Math.round(root.u * 2.4)

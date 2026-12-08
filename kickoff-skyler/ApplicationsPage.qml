@@ -294,8 +294,8 @@ BasePage {
         }
         Connections {
             target: kickoff
-            function onExpandedChanged() {
-                if (!kickoff.expanded && kickoff.contentArea.currentItem) {
+            function onMenuOpenChanged() {
+                if (!kickoff.menuOpen && kickoff.contentArea.currentItem) {
                     kickoff.contentArea.currentItem.forceActiveFocus()
                 }
             }

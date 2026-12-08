@@ -21,6 +21,7 @@ KCMUtils.SimpleKCM {
     readonly property bool iconOnly: Plasmoid.pluginName === "org.kde.plasma.icontasks.skyler"
 
     property alias cfg_showToolTips: showToolTips.checked
+    property alias cfg_win11PreviewCards: win11PreviewCards.checked
     property alias cfg_highlightWindows: highlightWindows.checked
     property bool cfg_indicateAudioStreams
     property bool cfg_interactiveMute
@@ -63,6 +64,15 @@ KCMUtils.SimpleKCM {
             Layout.fillWidth: true // Ported from plasma-desktop f96222a3: wrap long labels
             Kirigami.FormData.label: i18nc("@label for several checkboxes", "General:")
             text: i18nc("@option:check section General", "Show small window previews when hovering over tasks")
+        }
+
+        // Windows 11 style preview cards, ported from KDE-Windows-Modern
+        // (GPL-3.0); see ToolTipDelegateWin11.qml and ATTRIBUTION.md.
+        QQC2.CheckBox {
+            id: win11PreviewCards
+            Layout.fillWidth: true
+            text: i18nc("@option:check section General", "Use Windows 11 style window previews")
+            enabled: showToolTips.checked
         }
 
         QQC2.CheckBox {

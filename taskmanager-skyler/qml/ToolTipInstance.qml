@@ -303,6 +303,7 @@ ColumnLayout {
 
             active: Plasmoid.configuration.showToolTips
                 && !toolTipDelegate.isLauncher
+                && thumbnailSourceItem.winId !== undefined
                 && !albumArtImage.visible
                 && root.index !== -1
             asynchronous: true

@@ -1,13 +1,13 @@
 %global debug_package %{nil}
 
 Name:           plasma6-applets-animated-taskmanager
-Version:        1.1.8
+Version:        1.1.9
 Release:        1%{?dist}
 Summary:        Forked KDE Plasma 6 plasmoids with press / entry / minimize animations
 
-License:        GPL-2.0-or-later
+License:        GPL-3.0-only
 URL:            https://github.com/SkyShadowHero/Animated-plasma-task
-Source0:        https://github.com/SkyShadowHero/Animated-plasma-task/archive/refs/tags/1.1.8.tar.gz
+Source0:        https://github.com/SkyShadowHero/Animated-plasma-task/archive/refs/tags/1.1.9.tar.gz
 
 BuildArch:      x86_64
 
@@ -69,8 +69,11 @@ rm -f %{buildroot}%{_datadir}/locale/*.pot
 %{_datadir}/plasma/plasmoids/*
 
 %changelog
-* Thu Nov 26 2026 SkyShadowHero <a1233456333@163.com> - 1.1.8-1
-- Update to 1.1.8
+* Tue Dec 08 2026 SkyShadowHero <a1233456333@163.com> - 1.1.9-1
+- Windows 11 window previews, floating tooltips and centred Win11 launcher window
+- Resizable, size-remembering Win11 launcher window
+- Win11 fixed card size setting
+
 
 * Thu Nov 26 2026 SkyShadowHero <a1233456333@163.com> - 1.1.7-1
 - Update to 1.1.7

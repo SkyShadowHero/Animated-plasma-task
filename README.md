@@ -118,7 +118,11 @@ Right-click panel → Add Widgets.
 
 Based on KDE Plasma plasmoids by Eike Hein, Martin Graesslin, and Mikel Johnson.
 
+Windows 11 style window previews are ported from
+[KDE-Windows-Modern](https://github.com/Jeysef/KDE-Windows-Modern) by Jeysef
+(GPL-3.0). See [ATTRIBUTION.md](ATTRIBUTION.md).
+
 ## License
 
-Code: GPL-2.0  
-Animations: CC-BY 4.0 SkyShadowHero
+- Code: GPL-3.0-only (includes the GPL-3.0 window-preview port; see [ATTRIBUTION.md](ATTRIBUTION.md))
+- Animations: CC-BY 4.0 SkyShadowHero
