@@ -156,7 +156,7 @@ kquitapp6 plasmashell && plasmashell --replace
 
 ### Package from source
 
-The scripts build from the **local working tree** (not a GitHub tag) and read the version from `CMakeLists.txt`:
+The scripts build from the **local working tree** (not a GitHub tag). The version lives in `VERSION`; CMake, PKGBUILD and the RPM spec all read it:
 
 ```bash
 tools/build-deb.sh    # Debian/Ubuntu; needs file + dpkg-dev; run on the target distro

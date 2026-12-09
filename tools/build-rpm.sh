@@ -22,10 +22,10 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BUILD_DIR="${BUILD_DIR:-${PROJECT_ROOT}/build-rpm}"
 _pkgname="Animated-plasma-task"
 
-# --- version from CMakeLists.txt --------------------------------------------
-version="$(sed -n 's/^project([^ ]* VERSION \([0-9.]*\)).*/\1/p' "${PROJECT_ROOT}/CMakeLists.txt" | head -1)"
+# --- version from the single VERSION file -----------------------------------
+version="$(<"${PROJECT_ROOT}/VERSION")"
 if [[ -z "$version" ]]; then
-    echo "ERROR: cannot read VERSION from CMakeLists.txt" >&2
+    echo "ERROR: cannot read VERSION" >&2
     exit 1
 fi
 
@@ -41,6 +41,7 @@ command -v rpmbuild >/dev/null 2>&1 || {
 for sub in BUILD RPMS SOURCES SPECS SRPMS; do
     mkdir -p "${BUILD_DIR}/${sub}"
 done
+cp "${PROJECT_ROOT}/VERSION" "${BUILD_DIR}/SOURCES/VERSION"
 
 # --- source tarball ----------------------------------------------------------
 # Top-level dir must match the spec's %autosetup: Animated-plasma-task-<version>
@@ -56,10 +57,9 @@ tar -czf "$tarball" \
 echo "Source tarball: $(basename "$tarball")"
 
 # --- local spec --------------------------------------------------------------
-# Point Source0 at the local tarball, and pin Version to the CMake version.
+# The spec reads VERSION from SOURCES; only Source0 needs the local tarball.
 spec="${BUILD_DIR}/SPECS/plasma6-applets-animated-taskmanager.spec"
 cp "${PROJECT_ROOT}/plasma6-applets-animated-taskmanager.spec" "$spec"
-sed -i "s|^Version:.*|Version:        ${version}|" "$spec"
 sed -i "s|^Source0:.*|Source0:        ${_pkgname}-${version}.tar.gz|" "$spec"
 
 # --- build -------------------------------------------------------------------

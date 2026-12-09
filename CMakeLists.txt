@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
-project(SkylerPlasmaTaskManager VERSION 1.1.10)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" SKYLER_VERSION)
+project(SkylerPlasmaTaskManager VERSION ${SKYLER_VERSION})
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

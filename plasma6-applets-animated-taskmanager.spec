@@ -1,13 +1,14 @@
 %global debug_package %{nil}
+%global skyler_version %(cat %{_sourcedir}/VERSION)
 
 Name:           plasma6-applets-animated-taskmanager
-Version:        1.1.10
+Version:        %{skyler_version}
 Release:        1%{?dist}
 Summary:        Forked KDE Plasma 6 plasmoids with press / entry / minimize animations
 
 License:        GPL-3.0-only
 URL:            https://github.com/SkyShadowHero/Animated-plasma-task
-Source0:        https://github.com/SkyShadowHero/Animated-plasma-task/archive/refs/tags/1.1.10.tar.gz
+Source0:        https://github.com/SkyShadowHero/Animated-plasma-task/archive/refs/tags/%{skyler_version}.tar.gz
 
 BuildArch:      x86_64
 
@@ -69,6 +70,9 @@ rm -f %{buildroot}%{_datadir}/locale/*.pot
 %{_datadir}/plasma/plasmoids/*
 
 %changelog
+* Wed Dec 09 2026 SkyShadowHero <a1233456333@163.com> - 1.1.11-1
+- Update to 1.1.11
+
 * Wed Dec 09 2026 SkyShadowHero <a1233456333@163.com> - 1.1.10-1
 - Update to 1.1.10
 

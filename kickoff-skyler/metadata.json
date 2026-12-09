@@ -3,12 +3,6 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "a1233456333@163.com",
-                "Name": "SkyShadowHero",
-                "Name[zh_CN]": "天影大侠",
-                "Name[zh_TW]": "天影大俠"
-            },
-            {
                 "Email": "plasma-devel@kde.org",
                 "Name": "Martin Graesslin",
                 "Name[ar]": "مارتن جرايسلين",
@@ -115,6 +109,16 @@
                 "Name[vi]": "Mikel Johnson",
                 "Name[zh_CN]": "Mikel Johnson",
                 "Name[zh_TW]": "Mikel Johnson"
+            },
+            {
+                "Email": "a1233456333@163.com",
+                "Name": "SkyShadowHero",
+                "Name[zh_CN]": "天影大侠",
+                "Name[zh_TW]": "天影大俠"
+            },
+            {
+                "Email": "13278297951@sina.cn",
+                "Name": "KairikiFedora"
             }
         ],
         "BugReportUrl": "https://bugs.kde.org/enter_bug.cgi?product=plasmashell&component=Application%20Launcher%20(Kickoff)",

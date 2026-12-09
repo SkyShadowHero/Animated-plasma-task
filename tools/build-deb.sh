@@ -9,7 +9,7 @@
 #   tools/build-deb.sh                 # build in <project root>/build-deb
 #   BUILD_DIR=/path tools/build-deb.sh # custom build directory
 #
-# Output: <build dir>/plasma6-applets-animated-taskmanager-<version>-Linux.deb
+# Output: <build dir>/plasma6-applets-animated-taskmanager-<version>-ubuntu-<arch>.deb
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -65,6 +65,21 @@ cmake --build "$BUILD_DIR" --parallel "$(nproc)"
 
 # --- package ---------------------------------------------------------------
 (cd "$BUILD_DIR" && cpack -G DEB)
+
+# CPack's default file name ends in "-Linux" and carries no architecture.
+# Use the single VERSION file and the local dpkg architecture instead.
+version="$(<"${PROJECT_ROOT}/VERSION")"
+arch="$(dpkg --print-architecture)"
+generated_deb="$(find "$BUILD_DIR" -maxdepth 1 -name '*.deb' -print -quit)"
+if [[ -z "$generated_deb" ]]; then
+    echo "ERROR: cpack did not produce a .deb" >&2
+    exit 1
+fi
+final_deb="${BUILD_DIR}/plasma6-applets-animated-taskmanager-${version}-ubuntu-${arch}.deb"
+if [[ "$generated_deb" != "$final_deb" ]]; then
+    mv "$generated_deb" "$final_deb"
+fi
+echo "Debian package: $(basename "$final_deb")"
 
 # --- relax pinned dependency versions --------------------------------------
 # dpkg-shlibdeps emits exact pins for private ABI packages, e.g.

@@ -156,7 +156,7 @@ kquitapp6 plasmashell && plasmashell --replace
 
 ### 打包
 
-以下脚本从**本地工作目录**构建（而非 GitHub tag），版本号从 `CMakeLists.txt` 读取：
+以下脚本从**本地工作目录**构建（而非 GitHub tag）。版本号统一放在 `VERSION`，CMake、PKGBUILD 和 RPM spec 都从它读取：
 
 ```bash
 tools/build-deb.sh    # Debian/Ubuntu；需要 file + dpkg-dev，需在目标发行版上运行
