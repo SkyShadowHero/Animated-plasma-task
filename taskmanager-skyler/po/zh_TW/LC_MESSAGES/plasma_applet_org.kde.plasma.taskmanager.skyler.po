@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-08 12:00+0800\n"
 "PO-Revision-Date: 2026-09-06 00:00+0800\n"
@@ -500,6 +500,21 @@ msgctxt "@label:listbox"
 msgid "Animation speed:"
 msgstr "動畫速度："
 
+#: qml/ConfigAppearance.qml:340
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "高光不透明度（深色）："
+
+#: qml/ConfigAppearance.qml:353
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "高光不透明度（淺色）："
+
+#: qml/ConfigAppearance.qml:339
+msgctxt "@label:spinbox"
+msgid "Highlight opacity:"
+msgstr "高光不透明度："
+
 #: qml/ConfigAppearance.qml:320
 msgctxt "@label:listbox"
 msgid "Highlight color:"
@@ -693,6 +708,11 @@ msgstr "當滑鼠停留在工具提示上時隱藏其他視窗"
 msgctxt "@option:check section General"
 msgid "Mute task when clicking indicator"
 msgstr "點擊指示器時將工作項目靜音"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "使用 Windows 11 風格視窗預覽"
 
 #: qml/ConfigAppearance.qml:74
 msgctxt "@option:check section General"

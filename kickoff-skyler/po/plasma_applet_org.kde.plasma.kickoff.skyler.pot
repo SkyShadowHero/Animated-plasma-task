@@ -196,6 +196,21 @@ msgctxt "@item:inlistbox highlight shape"
 msgid "Circle"
 msgstr ""
 
+#: ConfigGeneral.qml:252
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr ""
+
+#: ConfigGeneral.qml:265
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr ""
+
+#: ConfigGeneral.qml:251
+msgctxt "@label:spinbox"
+msgid "Highlight opacity:"
+msgstr ""
+
 #: ConfigGeneral.qml:247
 msgctxt "@label:listbox"
 msgid "Highlight color:"
@@ -239,6 +254,21 @@ msgstr ""
 #: ConfigGeneral.qml:290
 msgctxt "@option:check"
 msgid "Windows 11 Start menu layout (Pinned, All apps, Recommended)"
+msgstr ""
+
+#: ConfigGeneral.qml:331
+msgctxt "@option:check"
+msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
+msgstr ""
+
+#: ConfigGeneral.qml:338
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Popup position:"
+msgstr ""
+
+#: ConfigGeneral.qml:339
+msgctxt "@option:check"
+msgid "Open the launcher centred on the screen edge"
 msgstr ""
 
 #: ConfigGeneral.qml:297
@@ -286,6 +316,11 @@ msgid "%1 pixel"
 msgid_plural "%1 pixels"
 msgstr[0] ""
 msgstr[1] ""
+
+#: ConfigGeneral.qml:372
+msgctxt "@label:spinbox"
+msgid "Card size:"
+msgstr ""
 
 #: ConfigGeneral.qml:338
 msgctxt "@option:check"

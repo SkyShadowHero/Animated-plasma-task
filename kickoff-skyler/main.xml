@@ -98,14 +98,17 @@
             </choices>
             <default>0</default>
         </entry>
-        <entry name="highlightColor" type="Enum">
-            <label>Color of the hover highlight background. 0=White, 1=Black, 2=Automatic (follow the system color scheme).</label>
-            <choices>
-                <choice name="White"/>
-                <choice name="Black"/>
-                <choice name="Automatic"/>
-            </choices>
-            <default>2</default>
+        <entry name="highlightOpacityDark" type="Int">
+            <label>Opacity of the white hover highlight background in a dark color scheme, in percent (0-100).</label>
+            <default>20</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+        <entry name="highlightOpacityLight" type="Int">
+            <label>Opacity of the white hover highlight background in a light color scheme, in percent (0-100).</label>
+            <default>60</default>
+            <min>0</min>
+            <max>100</max>
         </entry>
         <entry name="highlightScale" type="Int">
             <label>Size of the hover highlight background in percent of the icon box (50-200).</label>

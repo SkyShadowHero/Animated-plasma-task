@@ -41,7 +41,8 @@ KCMUtils.SimpleKCM {
     property alias cfg_hoverDirection: hoverDirection.currentIndex
     property alias cfg_useHighlight: useHighlight.checked
     property alias cfg_highlightShape: highlightShape.currentIndex
-    property alias cfg_highlightColor: highlightColor.currentIndex
+    property alias cfg_highlightOpacityDark: highlightOpacityDark.value
+    property alias cfg_highlightOpacityLight: highlightOpacityLight.value
     property alias cfg_highlightScale: highlightScale.value
     property alias cfg_iconScale: iconScale.value
 
@@ -334,16 +335,30 @@ KCMUtils.SimpleKCM {
             ]
         }
 
-        QQC2.ComboBox {
-            id: highlightColor
-            Kirigami.FormData.label: i18nc("@label:listbox", "Highlight color:")
-            Layout.fillWidth: true
+        QQC2.SpinBox {
+            id: highlightOpacityDark
+            Kirigami.FormData.label: i18nc("@label:spinbox", "Highlight opacity (dark):")
             enabled: useCustomDecorations.checked && useHighlight.checked
-            model: [
-                i18nc("@item:inlistbox highlight color", "White"),
-                i18nc("@item:inlistbox highlight color", "Black"),
-                i18nc("@item:inlistbox highlight color follows the system color scheme", "Automatic (follow color scheme)")
-            ]
+            from: 0
+            to: 100
+            stepSize: 5
+            value: 20
+            editable: true
+            textFromValue: function(val) { return val + "%" }
+            valueFromText: function(txt) { return parseInt(txt) || 0 }
+        }
+
+        QQC2.SpinBox {
+            id: highlightOpacityLight
+            Kirigami.FormData.label: i18nc("@label:spinbox", "Highlight opacity (light):")
+            enabled: useCustomDecorations.checked && useHighlight.checked
+            from: 0
+            to: 100
+            stepSize: 5
+            value: 60
+            editable: true
+            textFromValue: function(val) { return val + "%" }
+            valueFromText: function(txt) { return parseInt(txt) || 0 }
         }
 
         QQC2.SpinBox {

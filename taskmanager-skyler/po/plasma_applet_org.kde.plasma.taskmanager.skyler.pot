@@ -457,6 +457,21 @@ msgctxt "@label:listbox"
 msgid "Animation speed:"
 msgstr ""
 
+#: qml/ConfigAppearance.qml:340
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr ""
+
+#: qml/ConfigAppearance.qml:353
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr ""
+
+#: qml/ConfigAppearance.qml:339
+msgctxt "@label:spinbox"
+msgid "Highlight opacity:"
+msgstr ""
+
 #: qml/ConfigAppearance.qml:320
 msgctxt "@label:listbox"
 msgid "Highlight color:"
@@ -645,6 +660,11 @@ msgstr ""
 #: qml/ConfigAppearance.qml:84
 msgctxt "@option:check section General"
 msgid "Mute task when clicking indicator"
+msgstr ""
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
 msgstr ""
 
 #: qml/ConfigAppearance.qml:74

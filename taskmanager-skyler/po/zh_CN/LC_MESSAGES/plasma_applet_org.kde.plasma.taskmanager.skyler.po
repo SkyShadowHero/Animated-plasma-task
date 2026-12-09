@@ -503,6 +503,21 @@ msgctxt "@label:listbox"
 msgid "Animation speed:"
 msgstr "动画速度："
 
+#: qml/ConfigAppearance.qml:340
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "高光不透明度（深色）："
+
+#: qml/ConfigAppearance.qml:353
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "高光不透明度（浅色）："
+
+#: qml/ConfigAppearance.qml:339
+msgctxt "@label:spinbox"
+msgid "Highlight opacity:"
+msgstr "高光不透明度："
+
 #: qml/ConfigAppearance.qml:320
 msgctxt "@label:listbox"
 msgid "Highlight color:"
@@ -696,6 +711,11 @@ msgstr "光标悬停在悬停信息 (工具提示) 上时隐藏其他窗口"
 msgctxt "@option:check section General"
 msgid "Mute task when clicking indicator"
 msgstr "点击指示角标时静音任务"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "使用 Windows 11 风格窗口预览"
 
 #: qml/ConfigAppearance.qml:74
 msgctxt "@option:check section General"

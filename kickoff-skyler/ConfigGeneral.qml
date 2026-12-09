@@ -44,7 +44,8 @@ KCM.SimpleKCM {
     property alias cfg_useCustomDecorations: useCustomDecorationsCheckbox.checked
     property alias cfg_useHighlight: useHighlightCheckbox.checked
     property alias cfg_highlightShape: highlightShapeCombo.currentIndex
-    property alias cfg_highlightColor: highlightColorCombo.currentIndex
+    property alias cfg_highlightOpacityDark: highlightOpacityDarkSpin.value
+    property alias cfg_highlightOpacityLight: highlightOpacityLightSpin.value
     property alias cfg_highlightScale: highlightScaleSpin.value
     property alias cfg_animationSpeed: animationSpeed.currentIndex
     property alias cfg_useFluentStyle: useFluentStyleCheckbox.checked
@@ -246,16 +247,30 @@ KCM.SimpleKCM {
             ]
         }
 
-        QQC2.ComboBox {
-            id: highlightColorCombo
-            Kirigami.FormData.label: i18nc("@label:listbox", "Highlight color:")
-            Layout.fillWidth: true
+        QQC2.SpinBox {
+            id: highlightOpacityDarkSpin
+            Kirigami.FormData.label: i18nc("@label:spinbox", "Highlight opacity (dark):")
             enabled: useCustomDecorationsCheckbox.checked && useHighlightCheckbox.checked
-            model: [
-                i18nc("@item:inlistbox highlight color", "White"),
-                i18nc("@item:inlistbox highlight color", "Black"),
-                i18nc("@item:inlistbox highlight color follows the system color scheme", "Automatic (follow color scheme)")
-            ]
+            from: 0
+            to: 100
+            stepSize: 5
+            value: 20
+            editable: true
+            textFromValue: function(val) { return val + "%" }
+            valueFromText: function(txt) { return parseInt(txt) || 0 }
+        }
+
+        QQC2.SpinBox {
+            id: highlightOpacityLightSpin
+            Kirigami.FormData.label: i18nc("@label:spinbox", "Highlight opacity (light):")
+            enabled: useCustomDecorationsCheckbox.checked && useHighlightCheckbox.checked
+            from: 0
+            to: 100
+            stepSize: 5
+            value: 60
+            editable: true
+            textFromValue: function(val) { return val + "%" }
+            valueFromText: function(txt) { return parseInt(txt) || 0 }
         }
 
         QQC2.SpinBox {
@@ -328,7 +343,7 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: useWin11MenuCheckbox
             Kirigami.FormData.label: i18nc("@label:group prefix for menu layout options", "Menu layout:")
-            text: i18nc("@option:check", "Windows 11 Start menu layout (Pinned, All apps, Recommended)")
+            text: i18nc("@option:check", "Windows 11 Start menu layout (Pinned, All apps, Recent)")
             enabled: useFluentStyleCheckbox.checked
             checked: false
         }

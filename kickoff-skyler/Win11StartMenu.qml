@@ -1509,7 +1509,6 @@ T.Page {
                             TaskHoverMask {
                                 anchors.fill: parent
                                 hovered: letterChip.available && (letterChip.hovered || letterChip.down)
-                                radius: FluentStyle.radiusControl
                             }
                         }
                         // Category mode swaps each letter for the category's own
@@ -1601,7 +1600,6 @@ T.Page {
             anchors.topMargin: categoryHeader.topSpace + 2
             anchors.bottomMargin: 2
             hovered: categoryMouse.containsMouse
-            radius: FluentStyle.radiusControl
         }
 
         Kirigami.Icon {
@@ -1716,47 +1714,40 @@ T.Page {
     }
 
     // ── Shared hover mask ───────────────────────────────────────────────
-    // The recipe from taskmanager's hoverHighlightBg: a flat white or black
-    // fill driven by the shared highlightColor setting (0=White, 1=Black,
-    // 2=Automatic), plus its small soft shadow. Every Win11 row uses this so
-    // the launcher and the taskbar match.
-    //
-    // Dark schemes are the exception: the taskbar recipe paints that mask with
-    // a *black* fill at 85%, which works over a wallpaper but over the menu's
-    // own dark card it read as a black block glued to the row. Dark therefore
-    // ignores the fill choice and uses a faint white lift instead — the same
-    // 10-12% state layer WinUI uses on a dark surface.
+    // Same recipe as the taskbar Task.qml mask: a flat white fill, the whole
+    // Rectangle fading to the configured dark/light opacity, the same soft
+    // shadow and the same 80 ms crossfade. It is scaled by highlightScale and
+    // centred, matching the taskbar icon-block sizing.
     component TaskHoverMask : Rectangle {
         id: mask
         property bool hovered: false
         z: -1
-        radius: FluentStyle.radiusOverlay
+        transformOrigin: Item.Center
+        scale: Tools.highlightRatio(Plasmoid.configuration.highlightScale)
+        readonly property real animMul: Tools.animationMultiplier(Plasmoid.configuration.animationSpeed)
 
-        readonly property int highlightChoice: Plasmoid.configuration?.highlightColor ?? 2
-        readonly property bool usesWhite: Tools.highlightUsesWhite(mask.highlightChoice, FluentStyle.dark)
-        readonly property real hoverOpacity: Tools.highlightAlpha(mask.highlightChoice, FluentStyle.dark, false)
-        color: FluentStyle.dark
-            ? Qt.rgba(1, 1, 1, 0.12)
-            : (mask.usesWhite ? Qt.rgba(1, 1, 1, mask.hoverOpacity) : Qt.rgba(0, 0, 0, mask.hoverOpacity))
-
-        // A real, visible fade in both directions instead of an instant
-        // switch: WinUI brings its state layer in slightly slower than it
-        // takes it away, so the row you are leaving does not blink out.
-        opacity: mask.hovered ? 1 : 0
-        Behavior on opacity {
-            NumberAnimation {
-                duration: mask.hovered ? 200 : 150
-                easing.type: Easing.OutCubic
+        radius: {
+            switch (Plasmoid.configuration.highlightShape) {
+            case 1: return 0; // Rectangle
+            case 2: return width / 2; // Circle
+            default: return Kirigami.Units.smallSpacing; // Rounded Rectangle
             }
+        }
+
+        readonly property real maskOpacity: Tools.highlightOpacity(
+            FluentStyle.dark,
+            Plasmoid.configuration?.highlightOpacityDark,
+            Plasmoid.configuration?.highlightOpacityLight)
+        color: "white"
+        opacity: mask.hovered ? maskOpacity : 0
+        Behavior on opacity {
+            NumberAnimation { duration: 80 * mask.animMul; easing.type: Easing.OutQuad }
         }
         layer.enabled: true
         layer.effect: MultiEffect {
             shadowEnabled: true
             shadowColor: "black"
-            // Was 0.15: at that strength the shadow turned into a grey halo
-            // around a fill that is itself a thin wash. 0.10 still lifts the
-            // mask off the acrylic without darkening its edge.
-            shadowOpacity: 0.10
+            shadowOpacity: 0.15
             shadowBlur: 0.15
             shadowVerticalOffset: 1
             shadowHorizontalOffset: 0
@@ -1764,9 +1755,9 @@ T.Page {
     }
 
     // ── Letter heading (a jump target, not just a label) ────────────────
-    // One row shared by both All apps layouts: full drawer width so the hover
-    // mask spans it edge to edge, the same taskbar-style mask a tile uses,
-    // and a click that opens the A–Z picker.
+    // One row shared by both All apps layouts: full drawer width, with the
+    // same centred taskbar-style mask a tile uses, and a click that opens the
+    // A–Z picker.
     component LetterHeader : Item {
         id: letterRow
         property string letter: ""
@@ -1781,7 +1772,6 @@ T.Page {
             anchors.topMargin: 2
             anchors.bottomMargin: 2
             hovered: letterMouse.containsMouse
-            radius: FluentStyle.radiusControl
         }
 
         Text {
@@ -2233,8 +2223,8 @@ T.Page {
                 NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
             }
 
-            // Same flat white/black mask as the taskbar, including its small
-            // soft shadow. Colour follows the shared highlightColor setting.
+            // Same flat white mask as the taskbar, including its small soft
+            // shadow. Opacity follows the shared dark/light highlight settings.
             TaskHoverMask {
                 anchors.fill: parent
                 hovered: button.hovered
@@ -2379,15 +2369,14 @@ T.Page {
             }
             background: Item {
                 // Same mask as a tile and a letter heading — the taskbar's
-                // white/black wash plus its small soft shadow — instead of the
-                // ink state layer this row used to paint. Inset 2px top and
-                // bottom so neighbouring rows do not fuse into one band.
+                // white wash plus its small soft shadow — instead of the ink
+                // state layer this row used to paint. Inset 2px top and bottom
+                // so neighbouring rows do not fuse into one band.
                 TaskHoverMask {
                     anchors.fill: parent
                     anchors.topMargin: 2
                     anchors.bottomMargin: 2
                     hovered: rowButton.hovered || rowButton.down
-                    radius: FluentStyle.radiusControl
                 }
             }
             contentItem: Item {
@@ -2544,11 +2533,11 @@ T.Page {
             }
 
             // The same mask a tile, an All apps row and a letter heading use —
-            // the taskbar's white/black wash plus its small soft shadow — so a
-            // result row reads as the same kind of surface as everything else
-            // in the menu. A flat ink rectangle here was the odd one out: it
-            // looked like the classic Kicker highlight, which is exactly why
-            // the search list never felt Fluent.
+            // the taskbar's white wash plus its small soft shadow — so a result
+            // row reads as the same kind of surface as everything else in the
+            // menu. A flat ink rectangle here was the odd one out: it looked
+            // like the classic Kicker highlight, which is exactly why the
+            // search list never felt Fluent.
             background: Item {
                 TaskHoverMask {
                     anchors.fill: parent
@@ -2556,7 +2545,6 @@ T.Page {
                     anchors.bottomMargin: 2
                     anchors.leftMargin: 2
                     anchors.rightMargin: 2
-                    radius: FluentStyle.radiusControl
                     // The pre-highlighted first result and plain hover share
                     // one layer: Win11 only ever has one "current" row here.
                     hovered: rowButton.hovered || resultRow.current

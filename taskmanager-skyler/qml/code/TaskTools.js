@@ -14,27 +14,21 @@
 var taskManagerInstanceCount = 0;
 
 // ── Custom decoration: hover/active highlight background ──────────────
-// `highlightColor` is the Enum declared in main.xml:
-// 0=White, 1=Black, 2=Automatic (follow the system colour scheme).
-// Both the active and the hover mask go through these helpers so they can
-// never disagree, and kickoff-skyler/code/tools.js carries the same helpers
-// for the launcher so all three widgets resolve the colour identically.
-function highlightUsesWhite(choice, isDarkTheme) {
-    if (choice === 0) {
-        return true;
-    }
-    if (choice === 1) {
-        return false;
-    }
-    return !isDarkTheme; // Automatic
-}
+// The mask is always white; dark and light schemes each have their own
+// opacity percentage (0-100): dark defaults to 20, light to 60.
+// kickoff-skyler/code/tools.js carries the same helper so the launcher and
+// the taskbar masks always agree.
+const highlightOpacityDarkDefault = 20;
+const highlightOpacityLightDefault = 60;
 
-function highlightAlpha(choice, isDarkTheme, active) {
-    const white = highlightUsesWhite(choice, isDarkTheme);
-    if (active) {
-        return white ? 0.9 : 0.8;
+function highlightOpacity(isDarkTheme, darkPercent, lightPercent) {
+    const percent = isDarkTheme ? darkPercent : lightPercent;
+    const value = Number(percent);
+    if (!isFinite(value)) {
+        const fallback = isDarkTheme ? highlightOpacityDarkDefault : highlightOpacityLightDefault;
+        return fallback / 100;
     }
-    return white ? 0.95 : 0.85;
+    return Math.min(1, Math.max(0, value / 100));
 }
 
 // Size of the mask relative to the icon box, driven by the `highlightScale`

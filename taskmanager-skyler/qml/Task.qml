@@ -112,13 +112,8 @@ FloatingToolTipArea {
     // this, so the two compose instead of double-applying: 100% + hover = 1.10.
     readonly property real hoverScale: 1.10
 
-    // Whether the system colour scheme is dark, used by the "Automatic"
-    // highlight colour. Kirigami.Theme.backgroundColor is the app palette's
-    // window colour, i.e. kdeglobals [Colors:Window] BackgroundNormal, so it
-    // flips when the user switches scheme. (Kirigami.Theme.highlightColor, by
-    // contrast, is NOT wired to the Plasma accent — see Backend::accentColor.)
+    // Light/dark scheme decides which highlight opacity setting is used.
     readonly property bool darkTheme: Kirigami.Theme.backgroundColor.hsvValue < 0.5
-    readonly property bool highlightUsesWhite: TaskManagerApplet.TaskTools.highlightUsesWhite(Plasmoid.configuration.highlightColor, darkTheme)
 
     // Mask size relative to the icon box, from the `highlightScale` setting
     // (percent, 50-200). One property so the active and the hover mask can
@@ -1023,21 +1018,14 @@ FloatingToolTipArea {
             }
         }
 
-        // The fill is opaque and the state alpha rides on `opacity`, so hover
-        // and active share one item and one animation: going from one to the
-        // other is a 5% step rather than a cross-fade. Active is the more
-        // opaque variant; the White/Black/Automatic choice is resolved once
-        // on the task (task.highlightUsesWhite).
-        color: task.highlightUsesWhite ? "white" : "black"
-        readonly property real activeAlpha: TaskManagerApplet.TaskTools.highlightAlpha(
-            Plasmoid.configuration.highlightColor, task.darkTheme, true)
-        readonly property real hoverAlpha: TaskManagerApplet.TaskTools.highlightAlpha(
-            Plasmoid.configuration.highlightColor, task.darkTheme, false)
-
-        // Hover is the slightly stronger variant, so an active task stays at
-        // the active alpha while the pointer is over it — activating a window
-        // under the cursor must not dim the mask.
-        opacity: task.model.IsActive ? activeAlpha : (task.containsMouse ? hoverAlpha : 0)
+        // Flat white fill; hover and active share the opacity selected for
+        // the current light/dark scheme.
+        color: "white"
+        readonly property real maskOpacity: TaskManagerApplet.TaskTools.highlightOpacity(
+            task.darkTheme,
+            Plasmoid.configuration.highlightOpacityDark,
+            Plasmoid.configuration.highlightOpacityLight)
+        opacity: (task.model.IsActive || task.containsMouse) ? maskOpacity : 0
         Behavior on opacity {
             NumberAnimation { duration: 80 * task.animMul; easing.type: Easing.OutQuad }
         }

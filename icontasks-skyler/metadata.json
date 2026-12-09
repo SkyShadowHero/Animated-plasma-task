@@ -3,6 +3,12 @@
     "KPlugin": {
         "Authors": [
             {
+                "Email": "a1233456333@163.com",
+                "Name": "SkyShadowHero",
+                "Name[zh_CN]": "天影大侠",
+                "Name[zh_TW]": "天影大俠"
+            },
+            {
                 "Email": "hein@kde.org",
                 "Name": "Eike Hein",
                 "Name[ar]": "إيكي هين",

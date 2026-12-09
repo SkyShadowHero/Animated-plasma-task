@@ -169,25 +169,20 @@ function handleFavoriteAction(actionId, actionArgument) {
 }
 
 // ── Custom decoration: hover highlight background ─────────────────────
-// Mirrors taskmanager-skyler/qml/code/TaskTools.js: the same Enum from
-// main.xml (0=White, 1=Black, 2=Automatic) and the same mask proportion, so
-// the launcher highlight and the taskbar highlight are indistinguishable.
-function highlightUsesWhite(choice, isDarkTheme) {
-    if (choice === 0) {
-        return true;
-    }
-    if (choice === 1) {
-        return false;
-    }
-    return !isDarkTheme; // Automatic
-}
+// Mirrors taskmanager-skyler/qml/code/TaskTools.js: a white mask whose opacity
+// is configured separately for dark (default 20%) and light (default 60%)
+// schemes, with the same mask proportion, so the launcher and taskbar agree.
+const highlightOpacityDarkDefault = 20;
+const highlightOpacityLightDefault = 60;
 
-function highlightAlpha(choice, isDarkTheme, active) {
-    const white = highlightUsesWhite(choice, isDarkTheme);
-    if (active) {
-        return white ? 0.9 : 0.8;
+function highlightOpacity(isDarkTheme, darkPercent, lightPercent) {
+    const percent = isDarkTheme ? darkPercent : lightPercent;
+    const value = Number(percent);
+    if (!isFinite(value)) {
+        const fallback = isDarkTheme ? highlightOpacityDarkDefault : highlightOpacityLightDefault;
+        return fallback / 100;
     }
-    return white ? 0.95 : 0.85;
+    return Math.min(1, Math.max(0, value / 100));
 }
 
 // Mask size from the `highlightScale` setting (percent, 50-200, default 90).

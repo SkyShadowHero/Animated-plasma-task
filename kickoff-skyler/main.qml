@@ -232,12 +232,9 @@ PlasmoidItem {
         anchor.height = 1;
     }
 
-    // Custom decoration colour, resolved exactly like the task manager (see
-    // Tools.highlightUsesWhite): White / Black / Automatic by colour scheme.
-    // Kirigami.Theme.backgroundColor is the app palette's window colour, i.e.
-    // kdeglobals [Colors:Window], so this follows the system light/dark mode.
+    // Same light/dark source as the taskbar, so both pick the same opacity.
     readonly property bool darkTheme: Kirigami.Theme.backgroundColor.hsvValue < 0.5
-    readonly property bool highlightUsesWhite: Tools.highlightUsesWhite(Plasmoid.configuration.highlightColor, darkTheme)
+
     // Same five-speed multiplier as the task manager, from the same Enum
     // layout in main.xml, so the launcher highlight never runs at a different
     // pace from the taskbar highlight sitting next to it.
@@ -943,14 +940,11 @@ PlasmoidItem {
             width: panelThickness * Tools.highlightRatio(Plasmoid.configuration.highlightScale)
             height: width
             visible: Plasmoid.configuration.useCustomDecorations && Plasmoid.configuration.useHighlight
-            readonly property real maskAlpha: Tools.highlightAlpha(
-                Plasmoid.configuration.highlightColor, kickoff.darkTheme, kickoff.menuOpen)
-            color: kickoff.highlightUsesWhite
-                ? Qt.rgba(1, 1, 1, maskAlpha)
-                : Qt.rgba(0, 0, 0, maskAlpha)
-            Behavior on color {
-                ColorAnimation { duration: 120 * kickoff.animMul; easing.type: Easing.OutQuad }
-            }
+            readonly property real maskOpacity: Tools.highlightOpacity(
+                kickoff.darkTheme,
+                Plasmoid.configuration.highlightOpacityDark,
+                Plasmoid.configuration.highlightOpacityLight)
+            color: "white"
             radius: {
                 switch (Plasmoid.configuration.highlightShape) {
                 case 1: return 0; // Rectangle
@@ -967,10 +961,9 @@ PlasmoidItem {
                 shadowVerticalOffset: 1
                 shadowHorizontalOffset: 0
             }
-            // Pure crossfade, same as the taskbar hover mask. The old Fluent
-            // 0.9 -> 1 grow transform made the launcher pop differently from
-            // the neighbouring tasks, so it is gone.
-            opacity: (compactRoot.containsMouse || kickoff.menuOpen) ? 1 : 0
+            // Same recipe as the taskbar mask: the whole Rectangle (fill and
+            // shadow) fades to the configured opacity, not just the fill alpha.
+            opacity: (compactRoot.containsMouse || kickoff.menuOpen) ? maskOpacity : 0
             Behavior on opacity {
                 NumberAnimation { duration: 80 * kickoff.animMul; easing.type: Easing.OutQuad }
             }
