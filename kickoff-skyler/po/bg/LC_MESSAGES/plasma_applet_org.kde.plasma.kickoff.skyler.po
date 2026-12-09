@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-desktop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:19+0800\n"
+"POT-Creation-Date: 2026-12-09 21:45+0800\n"
 "PO-Revision-Date: 2026-01-19 21:45+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -13,6 +13,406 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.03.70\n"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Плочки на %1 реда, %2 колони"
+
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Компютър"
+
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "История"
+
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "Често използвани"
+
+#: ConfigGeneral.qml:66
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Икона:"
+
+#: ConfigGeneral.qml:72
+msgctxt "@action:button"
+msgid "Change Application Launcher's icon"
+msgstr "Промяна на иконата на стартера на приложения"
+
+#: ConfigGeneral.qml:73
+msgctxt "@info:whatsthis"
+msgid ""
+"Current icon is %1. Click to open menu to change the current icon or reset "
+"to the default icon."
+msgstr ""
+"Текущата икона е %1. Щракнете, за да отворите менюто за промяна на текущата "
+"икона или за връщане на иконата по подразбиране."
+
+#: ConfigGeneral.qml:77
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Името на иконата е „%1“"
+
+#: ConfigGeneral.qml:112
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "Избиране…"
+
+#: ConfigGeneral.qml:114
+msgctxt "@info:whatsthis"
+msgid "Choose an icon for Application Launcher"
+msgstr "Избиране на икона за стартера на приложения"
+
+#: ConfigGeneral.qml:118
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Възстановяване на стандартната икона"
+
+#: ConfigGeneral.qml:124
+msgctxt "@action:inmenu"
+msgid "Remove icon"
+msgstr "Премахване на икона"
+
+#: ConfigGeneral.qml:135
+msgctxt "@label:textbox"
+msgid "Text label:"
+msgstr "Надпис:"
+
+#: ConfigGeneral.qml:137
+msgctxt "@info:placeholder"
+msgid "Type here to add a text label"
+msgstr "Добавете надпис"
+
+#: ConfigGeneral.qml:151
+msgctxt "@action:button"
+msgid "Reset menu label"
+msgstr "Възстановяване на етикета на менюто"
+
+#: ConfigGeneral.qml:164
+msgctxt "@info"
+msgid "A text label cannot be set when the Panel is vertical."
+msgstr "Не може да се зададе текстов етикет, когато панелът е вертикален."
+
+#: ConfigGeneral.qml:176
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Показване на приложения като:"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "Само име"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "Само описание"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "Име (описание)"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "Описание (име)"
+
+#: ConfigGeneral.qml:186
+msgctxt "General options"
+msgid "General:"
+msgstr "Общи:"
+
+#: ConfigGeneral.qml:190
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Сортиране на приложенията по азбучен ред"
+
+#: ConfigGeneral.qml:194
+msgctxt "@info:whatsthis"
+msgid ""
+"This doesn't affect how applications are sorted in either search results or "
+"the favorites page."
+msgstr ""
+"Това не влияе на начина на сортиране на приложенията в резултатите от "
+"търсенето или в страницата с предпочитани."
+
+#: ConfigGeneral.qml:200
+msgctxt "@option:check"
+msgid "Use compact list item style"
+msgstr "Компактен стил на списък"
+
+#: ConfigGeneral.qml:206
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Маркиране на новоинсталирани приложения"
+
+#: ConfigGeneral.qml:211
+msgid "Icon hover effect"
+msgstr "Ефект при показалец отгоре"
+
+#: ConfigGeneral.qml:221
+msgctxt "@option:check"
+msgid "Use KDE theme decorations"
+msgstr "Използване на декорации за теми в KDE"
+
+#: ConfigGeneral.qml:227
+msgctxt "@option:check"
+msgid "Use custom launcher decorations"
+msgstr "Използване на персонализирани декорации за стартираща програма"
+
+#: ConfigGeneral.qml:233
+msgctxt "@option:check"
+msgid "Show highlight background on hover"
+msgstr "Показване на осветения фон при задържане на курсора"
+
+#: ConfigGeneral.qml:240
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Открояване на формата:"
+
+#: ConfigGeneral.qml:244
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded rectangle"
+msgstr "Заоблен правоъгълник"
+
+#: ConfigGeneral.qml:245
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Правоъгълник"
+
+#: ConfigGeneral.qml:246
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Кръг"
+
+#: ConfigGeneral.qml:252
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Непрозрачност на открояването (тъмна):"
+
+#: ConfigGeneral.qml:265
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Непрозрачност на открояването (светла):"
+
+#: ConfigGeneral.qml:278
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Размер на акцента:"
+
+#: ConfigGeneral.qml:291
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Скорост на анимацията:"
+
+#: ConfigGeneral.qml:295
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Много бърза"
+
+#: ConfigGeneral.qml:296
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Бърза"
+
+#: ConfigGeneral.qml:297
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "Нормална"
+
+#: ConfigGeneral.qml:298
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Бавна"
+
+#: ConfigGeneral.qml:299
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Много бавна"
+
+#: ConfigGeneral.qml:309
+msgctxt "@option:check"
+msgid "Use Fluent (Windows 11) styling for the popup"
+msgstr "Използвайте Fluent (Windows 11) стил за изскачащия прозорец"
+
+#: ConfigGeneral.qml:315
+msgctxt "@option:check"
+msgid "Fake acrylic backdrop behind the popup"
+msgstr "Фалшив акрилен фон зад изскачащия прозорец"
+
+#: ConfigGeneral.qml:322
+msgctxt "@label:group prefix for fake acrylic options"
+msgid "Fake acrylic mask:"
+msgstr "Фалшива акрилна маска:"
+
+#: ConfigGeneral.qml:323
+msgctxt "@option:check"
+msgid "Take the corner radius from the Plasma style"
+msgstr "Вземане на радиуса на ъглите от стила на Plasma"
+
+#: ConfigGeneral.qml:330
+msgctxt "@label:spinbox"
+msgid "Corner radius:"
+msgstr "Радиус на ъглите:"
+
+#: ConfigGeneral.qml:339
+msgid "%1 pixel"
+msgid_plural "%1 pixels"
+msgstr[0] "%1 пиксел"
+msgstr[1] "%1 пиксела"
+
+#: ConfigGeneral.qml:345
+msgctxt "@label:group prefix for menu layout options"
+msgid "Menu layout:"
+msgstr "Оформление на менюто:"
+
+#: ConfigGeneral.qml:346
+msgctxt "@option:check"
+msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
+msgstr ""
+"Оформление на менюто „Старт“ на Windows 11 (Закачени, Всички приложения, "
+"Скорошни)"
+
+#: ConfigGeneral.qml:353
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Popup position:"
+msgstr "Позиция на изскачащия прозорец:"
+
+#: ConfigGeneral.qml:354
+msgctxt "@option:check"
+msgid "Open the launcher centred on the screen edge"
+msgstr "Отваряне на стартера в центъра на края на екрана"
+
+#: ConfigGeneral.qml:361
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "All apps:"
+msgstr "Всички приложения:"
+
+#: ConfigGeneral.qml:362
+msgctxt "@option:check"
+msgid "Show as pinned-style cards instead of a list"
+msgstr "Показване като закачени карти вместо списък"
+
+#: ConfigGeneral.qml:369
+msgctxt "@label:listbox"
+msgid "Group by:"
+msgstr "Групиране по:"
+
+#: ConfigGeneral.qml:372
+msgctxt "@item:inlistbox all apps grouping"
+msgid "First letter (A–Z)"
+msgstr "Първа буква (A–Z)"
+
+#: ConfigGeneral.qml:373
+msgctxt "@item:inlistbox all apps grouping"
+msgid "Category"
+msgstr "Категория"
+
+#: ConfigGeneral.qml:379
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Recent:"
+msgstr "Скорошни:"
+
+#: ConfigGeneral.qml:380
+msgctxt "@option:check"
+msgid "Show recently used items above All apps"
+msgstr "Показване на скорошните елементи над „Всички приложения“"
+
+#: ConfigGeneral.qml:387
+msgctxt "@label:spinbox"
+msgid "Card size:"
+msgstr "Размер на картата:"
+
+#: ConfigGeneral.qml:400
+msgctxt "@option:check"
+msgid "Switch sidebar categories when hovering over them"
+msgstr "Превключва категориите на страничната лента при посочване с мишката"
+
+#: ConfigGeneral.qml:406
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
+msgstr "Конфигуриране на приставки за търсене…"
+
+#: ConfigGeneral.qml:416
+msgctxt "@label:group prefix for radio button group"
+msgid "Sidebar position:"
+msgstr "Позиция на плъзгача:"
+
+#: ConfigGeneral.qml:417 ConfigGeneral.qml:425
+msgctxt "@option:radio sidebar position"
+msgid "Right"
+msgstr "Вдясно"
+
+#: ConfigGeneral.qml:417
+msgctxt "option:radio sidebar position"
+msgid "Left"
+msgstr "Вляво"
+
+#: ConfigGeneral.qml:425
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr "Вляво"
+
+#: ConfigGeneral.qml:433
+msgctxt "@title:group prefix for radio button group"
+msgid "Show favorites:"
+msgstr "Показване на Предпочитани:"
+
+#: ConfigGeneral.qml:434
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
+msgid "In a grid"
+msgstr "Плочки"
+
+#: ConfigGeneral.qml:442
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
+msgid "In a list"
+msgstr "Списък"
+
+#: ConfigGeneral.qml:450
+msgctxt "@title:group prefix for radio button group"
+msgid "Show other applications:"
+msgstr "Показване на други приложения:"
+
+#: ConfigGeneral.qml:451
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
+msgid "In a grid"
+msgstr "Плочки"
+
+#: ConfigGeneral.qml:459
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
+msgid "In a list"
+msgstr "Списък"
+
+#: ConfigGeneral.qml:471
+msgctxt "@title:group prefix for radio button group"
+msgid "Show buttons for:"
+msgstr "Показване на бутони за:"
+
+#: ConfigGeneral.qml:472
+msgctxt "@option:radio Show buttons for"
+msgid "Power"
+msgstr "Захранване"
+
+#: ConfigGeneral.qml:481
+msgctxt "@option:radio Show buttons for"
+msgid "Session"
+msgstr "Сесия"
+
+#: ConfigGeneral.qml:490
+msgctxt "@option:radio Show buttons for"
+msgid "Power and session"
+msgstr "Захранване и сесия"
+
+#: ConfigGeneral.qml:499
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Показване на надписите на бутоните за действие"
 
 #: code/tools.js:32
 msgid "Remove from Favorites"
@@ -34,390 +434,6 @@ msgstr "На текущата дейност"
 msgid "Show in Favorites"
 msgstr "Показване в Предпочитани"
 
-#: config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "General"
-msgstr "Общи"
-
-#: ConfigGeneral.qml:61
-msgctxt "@label prefix for icon-only button"
-msgid "Icon:"
-msgstr "Икона:"
-
-#: ConfigGeneral.qml:67
-msgctxt "@action:button"
-msgid "Change Application Launcher's icon"
-msgstr "Промяна на иконата на стартера на приложения"
-
-#: ConfigGeneral.qml:68
-msgctxt "@info:whatsthis"
-msgid ""
-"Current icon is %1. Click to open menu to change the current icon or reset "
-"to the default icon."
-msgstr ""
-"Текущата икона е %1. Щракнете, за да отворите менюто за промяна на текущата "
-"икона или за връщане на иконата по подразбиране."
-
-#: ConfigGeneral.qml:72
-msgctxt "@info:tooltip"
-msgid "Icon name is \"%1\""
-msgstr "Името на иконата е „%1“"
-
-#: ConfigGeneral.qml:107
-msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose…"
-msgstr "Избиране…"
-
-#: ConfigGeneral.qml:109
-msgctxt "@info:whatsthis"
-msgid "Choose an icon for Application Launcher"
-msgstr "Избиране на икона за стартера на приложения"
-
-#: ConfigGeneral.qml:113
-msgctxt "@item:inmenu Reset icon to default"
-msgid "Reset to default icon"
-msgstr "Възстановяване на стандартната икона"
-
-#: ConfigGeneral.qml:119
-msgctxt "@action:inmenu"
-msgid "Remove icon"
-msgstr "Премахване на икона"
-
-#: ConfigGeneral.qml:130
-msgctxt "@label:textbox"
-msgid "Text label:"
-msgstr "Надпис:"
-
-#: ConfigGeneral.qml:132
-msgctxt "@info:placeholder"
-msgid "Type here to add a text label"
-msgstr "Добавете надпис"
-
-#: ConfigGeneral.qml:146
-msgctxt "@action:button"
-msgid "Reset menu label"
-msgstr "Възстановяване на етикета на менюто"
-
-#: ConfigGeneral.qml:159
-msgctxt "@info"
-msgid "A text label cannot be set when the Panel is vertical."
-msgstr "Не може да се зададе текстов етикет, когато панелът е вертикален."
-
-#: ConfigGeneral.qml:171
-msgctxt "@label:listbox"
-msgid "Show applications as:"
-msgstr "Показване на приложения като:"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Name only"
-msgstr "Само име"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Description only"
-msgstr "Само описание"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Name (Description)"
-msgstr "Име (описание)"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Description (Name)"
-msgstr "Описание (име)"
-
-#: ConfigGeneral.qml:181
-msgctxt "General options"
-msgid "General:"
-msgstr "Общи:"
-
-#: ConfigGeneral.qml:185
-msgctxt "@option:check"
-msgid "Sort applications alphabetically"
-msgstr "Сортиране на приложенията по азбучен ред"
-
-#: ConfigGeneral.qml:189
-msgctxt "@info:whatsthis"
-msgid ""
-"This doesn't affect how applications are sorted in either search results or "
-"the favorites page."
-msgstr ""
-"Това не влияе на начина на сортиране на приложенията в резултатите от "
-"търсенето или в страницата с предпочитани."
-
-#: ConfigGeneral.qml:195
-msgctxt "@option:check"
-msgid "Use compact list item style"
-msgstr "Компактен стил на списък"
-
-#: ConfigGeneral.qml:201
-msgctxt "@option:check"
-msgid "Highlight newly-installed applications"
-msgstr "Маркиране на новоинсталирани приложения"
-
-#: ConfigGeneral.qml:206
-msgid "Icon hover effect"
-msgstr "Ефект при показалец отгоре"
-
-#: ConfigGeneral.qml:216
-msgctxt "@option:check"
-msgid "Use KDE theme decorations"
-msgstr "Използване на декорации за теми в KDE"
-
-#: ConfigGeneral.qml:222
-msgctxt "@option:check"
-msgid "Use custom launcher decorations"
-msgstr "Използване на персонализирани декорации за стартираща програма"
-
-#: ConfigGeneral.qml:228
-msgctxt "@option:check"
-msgid "Show highlight background on hover"
-msgstr "Показване на осветения фон при задържане на курсора"
-
-#: ConfigGeneral.qml:235
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "Открояване на формата:"
-
-#: ConfigGeneral.qml:239
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded rectangle"
-msgstr "Заоблен правоъгълник"
-
-#: ConfigGeneral.qml:240
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "Правоъгълник"
-
-#: ConfigGeneral.qml:241
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "Кръг"
-
-#: ConfigGeneral.qml:247
-msgctxt "@label:listbox"
-msgid "Highlight color:"
-msgstr "Цвят на открояване:"
-
-#: ConfigGeneral.qml:251
-msgctxt "@item:inlistbox highlight color"
-msgid "White"
-msgstr "Бял"
-
-#: ConfigGeneral.qml:252
-msgctxt "@item:inlistbox highlight color"
-msgid "Black"
-msgstr "Черно"
-
-#: ConfigGeneral.qml:253
-msgctxt "@item:inlistbox highlight color follows the system color scheme"
-msgid "Automatic (follow color scheme)"
-msgstr "Автоматично (следвайте цветовата схема)"
-
-#: ConfigGeneral.qml:259
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "Размер на акцента:"
-
-#: ConfigGeneral.qml:276
-msgctxt "@option:check"
-msgid "Use Fluent (Windows 11) styling for the popup"
-msgstr "Използвайте Fluent (Windows 11) стил за изскачащия прозорец"
-
-#: ConfigGeneral.qml:282
-msgctxt "@option:check"
-msgid "Fake acrylic backdrop behind the popup"
-msgstr "Фалшив акрилен фон зад изскачащия прозорец"
-
-#: ConfigGeneral.qml:289
-msgctxt "@label:group prefix for menu layout options"
-msgid "Menu layout:"
-msgstr "Оформление на менюто:"
-
-#: ConfigGeneral.qml:290
-msgctxt "@option:check"
-msgid "Windows 11 Start menu layout (Pinned, All apps, Recommended)"
-msgstr ""
-"Оформление на менюто „Старт“ на Windows 11 (Закачени, Всички приложения, "
-"Препоръчани)"
-
-#: ConfigGeneral.qml:297
-msgctxt "@label:group prefix for Win11 menu options"
-msgid "All apps:"
-msgstr "Всички приложения:"
-
-#: ConfigGeneral.qml:298
-msgctxt "@option:check"
-msgid "Show as pinned-style cards instead of a list"
-msgstr "Показване като закачени карти вместо списък"
-
-#: ConfigGeneral.qml:305
-msgctxt "@label:listbox"
-msgid "Group by:"
-msgstr "Групиране по:"
-
-#: ConfigGeneral.qml:308
-msgctxt "@item:inlistbox all apps grouping"
-msgid "First letter (A–Z)"
-msgstr "Първа буква (A–Z)"
-
-#: ConfigGeneral.qml:309
-msgctxt "@item:inlistbox all apps grouping"
-msgid "Category"
-msgstr "Категория"
-
-#: ConfigGeneral.qml:315
-msgctxt "@label:group prefix for fake acrylic options"
-msgid "Fake acrylic mask:"
-msgstr "Фалшива акрилна маска:"
-
-#: ConfigGeneral.qml:316
-msgctxt "@option:check"
-msgid "Take the corner radius from the Plasma style"
-msgstr "Вземане на радиуса на ъглите от стила на Plasma"
-
-#: ConfigGeneral.qml:323
-msgctxt "@label:spinbox"
-msgid "Corner radius:"
-msgstr "Радиус на ъглите:"
-
-#: ConfigGeneral.qml:332
-msgid "%1 pixel"
-msgid_plural "%1 pixels"
-msgstr[0] "%1 пиксел"
-msgstr[1] "%1 пиксела"
-
-#: ConfigGeneral.qml:338
-msgctxt "@option:check"
-msgid "Switch sidebar categories when hovering over them"
-msgstr "Превключва категориите на страничната лента при посочване с мишката"
-
-#: ConfigGeneral.qml:344
-msgctxt "@action:button opens plasmasearch kcm"
-msgid "Configure Search Plugins…"
-msgstr "Конфигуриране на приставки за търсене…"
-
-#: ConfigGeneral.qml:354
-msgctxt "@label:group prefix for radio button group"
-msgid "Sidebar position:"
-msgstr "Позиция на плъзгача:"
-
-#: ConfigGeneral.qml:355 ConfigGeneral.qml:363
-msgctxt "@option:radio sidebar position"
-msgid "Right"
-msgstr "Вдясно"
-
-#: ConfigGeneral.qml:355
-msgctxt "option:radio sidebar position"
-msgid "Left"
-msgstr "Вляво"
-
-#: ConfigGeneral.qml:363
-msgctxt "@option:radio sidebar position"
-msgid "Left"
-msgstr "Вляво"
-
-#: ConfigGeneral.qml:371
-msgctxt "@title:group prefix for radio button group"
-msgid "Show favorites:"
-msgstr "Показване на Предпочитани:"
-
-#: ConfigGeneral.qml:372
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
-msgid "In a grid"
-msgstr "Плочки"
-
-#: ConfigGeneral.qml:380
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
-msgid "In a list"
-msgstr "Списък"
-
-#: ConfigGeneral.qml:388
-msgctxt "@title:group prefix for radio button group"
-msgid "Show other applications:"
-msgstr "Показване на други приложения:"
-
-#: ConfigGeneral.qml:389
-msgctxt ""
-"@option:radio Part of a sentence: 'Show other applications in a grid'"
-msgid "In a grid"
-msgstr "Плочки"
-
-#: ConfigGeneral.qml:397
-msgctxt ""
-"@option:radio Part of a sentence: 'Show other applications in a list'"
-msgid "In a list"
-msgstr "Списък"
-
-#: ConfigGeneral.qml:409
-msgctxt "@title:group prefix for radio button group"
-msgid "Show buttons for:"
-msgstr "Показване на бутони за:"
-
-#: ConfigGeneral.qml:410
-msgctxt "@option:radio Show buttons for"
-msgid "Power"
-msgstr "Захранване"
-
-#: ConfigGeneral.qml:419
-msgctxt "@option:radio Show buttons for"
-msgid "Session"
-msgstr "Сесия"
-
-#: ConfigGeneral.qml:428
-msgctxt "@option:radio Show buttons for"
-msgid "Power and session"
-msgstr "Захранване и сесия"
-
-#: ConfigGeneral.qml:437
-msgctxt "@option:check"
-msgid "Show action button captions"
-msgstr "Показване на надписите на бутоните за действие"
-
-#: Footer.qml:275
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr "Приложения"
-
-#: Footer.qml:291
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr "Места"
-
-#: FullRepresentation.qml:168 Win11StartMenu.qml:2774
-msgctxt "@info:status"
-msgid "No matches"
-msgstr "Няма съвпадения"
-
-#: Header.qml:137
-msgctxt "@action:button icon-only, for tooltip/Accessible"
-msgid "Open user settings"
-msgstr "Отваряне на потребителските настройки"
-
-#: Header.qml:351
-msgctxt ""
-"@action:button Pin widget open if it loses focus, icon-only button, for "
-"tooltip/Accessible"
-msgid "Keep Open"
-msgstr "Задържане отворен"
-
-#: KickoffGridDelegate.qml:69
-msgctxt "@label Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Ново!"
-
-#: KickoffGridDelegate.qml:74
-msgctxt "@label Accessible name for badge"
-msgid "Newly-installed application"
-msgstr "Новоинсталирано приложение"
-
-#: KickoffGridView.qml:116
-msgctxt "@info:whatsthis Accessible description"
-msgid "Grid with %1 rows, %2 columns"
-msgstr "Плочки на %1 реда, %2 колони"
-
 #: KickoffListDelegate.qml:157
 msgctxt "Newly-installed app, badge, keep short"
 msgid "New!"
@@ -431,116 +447,124 @@ msgstr "В тази категория има новоинсталирано п�
 msgid "Newly-installed application"
 msgstr "Новоинсталирано приложение"
 
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Session"
-msgstr "Сесия"
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Общи"
 
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Power"
-msgstr "Захранване"
-
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "More"
-msgstr "Още"
-
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Session and Power"
-msgstr "Сесия и захранване"
-
-#: main.qml:506
+#: main.qml:979
 msgctxt "@action:inmenu launches kmenuedit"
 msgid "Edit Applications…"
 msgstr "Редактиране на приложения…"
 
-#: PlacesPage.qml:68
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr "Компютър"
+#: Header.qml:137
+msgctxt "@action:button icon-only, for tooltip/Accessible"
+msgid "Open user settings"
+msgstr "Отваряне на потребителските настройки"
 
-#: PlacesPage.qml:69
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr "История"
+#: Header.qml:351
+msgctxt ""
+"@action:button Pin widget open if it loses focus, icon-only button, for "
+"tooltip/Accessible"
+msgid "Keep Open"
+msgstr "Задържане отворен"
 
-#: PlacesPage.qml:70
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
-msgstr "Често използвани"
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Приложения"
 
-#: Win11StartMenu.qml:433
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Места"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session"
+msgstr "Сесия"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Power"
+msgstr "Захранване"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "More"
+msgstr "Още"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session and Power"
+msgstr "Сесия и захранване"
+
+#: KickoffGridDelegate.qml:69
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Ново!"
+
+#: KickoffGridDelegate.qml:74
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Новоинсталирано приложение"
+
+#: Win11StartMenu.qml:506
 msgctxt "@info:placeholder Search applications"
 msgid "Search apps, files and settings"
 msgstr "Търсене на приложения, файлове и настройки"
 
-#: Win11StartMenu.qml:568
+#: Win11StartMenu.qml:653
 msgctxt "@action:button"
 msgid "Open user settings"
 msgstr "Отваряне на потребителските настройки"
 
-#: Win11StartMenu.qml:774
+#: Win11StartMenu.qml:861
 msgctxt "@info:tooltip"
 msgid "More power options"
 msgstr "Още опции за захранване"
 
-#: Win11StartMenu.qml:2249
+#: Win11StartMenu.qml:2719
 msgctxt "@title:section pinned applications"
 msgid "Pinned"
 msgstr "Закачени"
 
-#: Win11StartMenu.qml:2283 Win11StartMenu.qml:2709
-msgctxt "@title:section all applications"
-msgid "All apps"
-msgstr "Всички приложения"
-
-#: Win11StartMenu.qml:2701
-msgctxt "@action:button"
-msgid "Back"
-msgstr "Назад"
-
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "Скорост на анимацията:"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "Много бърза"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "Бърза"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "Нормална"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "Бавна"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "Много бавна"
-
-msgctxt "@label:group prefix for Win11 menu options"
-msgid "Recent:"
-msgstr "Скорошни:"
-
-msgctxt "@option:check"
-msgid "Show recently used items above All apps"
-msgstr "Показване на скорошните елементи над „Всички приложения“"
-
+#: Win11StartMenu.qml:2787 Win11StartMenu.qml:3272
 msgctxt "@title:section recently used items"
 msgid "Recent"
 msgstr "Скорошни"
 
-#: Win11StartMenu.qml:3217
+#: Win11StartMenu.qml:2826 Win11StartMenu.qml:3391
+msgctxt "@title:section all applications"
+msgid "All apps"
+msgstr "Всички приложения"
+
+#: Win11StartMenu.qml:3267 Win11StartMenu.qml:3386
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Назад"
+
+#: Win11StartMenu.qml:3342
 msgctxt "@info no recent items yet"
 msgid "No recent items"
 msgstr "Няма скорошни елементи"
+
+#: Win11StartMenu.qml:3546 FullRepresentation.qml:179
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Няма съвпадения"
+
+#~ msgctxt "@item:inlistbox highlight color"
+#~ msgid "White"
+#~ msgstr "Бял"
+
+#~ msgctxt "@item:inlistbox highlight color"
+#~ msgid "Black"
+#~ msgstr "Черно"
+
+#~ msgctxt "@item:inlistbox highlight color follows the system color scheme"
+#~ msgid "Automatic (follow color scheme)"
+#~ msgstr "Автоматично (следвайте цветовата схема)"
 
 #~ msgctxt "@info:usagetip under a checkbox when Touch Mode is on"
 #~ msgid "Automatically disabled when in Touch Mode"
