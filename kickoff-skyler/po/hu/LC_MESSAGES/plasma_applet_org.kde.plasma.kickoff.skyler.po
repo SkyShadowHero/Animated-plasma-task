@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:19+0800\n"
+"POT-Creation-Date: 2026-12-09 21:45+0800\n"
 "PO-Revision-Date: 2026-03-12 21:40+0100\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -13,6 +13,405 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 25.12.2\n"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Rács %1 sorral és %2 oszloppal"
+
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Számítógép"
+
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "Előzmények"
+
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "Gyakran használt"
+
+#: ConfigGeneral.qml:66
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Ikon:"
+
+#: ConfigGeneral.qml:72
+msgctxt "@action:button"
+msgid "Change Application Launcher's icon"
+msgstr "Alkalmazásindító ikonjának módosítása"
+
+#: ConfigGeneral.qml:73
+msgctxt "@info:whatsthis"
+msgid ""
+"Current icon is %1. Click to open menu to change the current icon or reset "
+"to the default icon."
+msgstr ""
+"A jelenlegi ikon a(z) %1. Kattintson a menü megnyitásához a jelenlegi ikon "
+"megváltoztatására vagy az alapértelmezett ikon visszaállítására."
+
+#: ConfigGeneral.qml:77
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Ikonnév: „%1”"
+
+#: ConfigGeneral.qml:112
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "Kiválasztás…"
+
+#: ConfigGeneral.qml:114
+msgctxt "@info:whatsthis"
+msgid "Choose an icon for Application Launcher"
+msgstr "Ikon választása az Alkalmazásindítóhoz"
+
+#: ConfigGeneral.qml:118
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Alapértelmezett ikon visszaállítása"
+
+#: ConfigGeneral.qml:124
+msgctxt "@action:inmenu"
+msgid "Remove icon"
+msgstr "Ikon eltávolítása"
+
+#: ConfigGeneral.qml:135
+msgctxt "@label:textbox"
+msgid "Text label:"
+msgstr "Szövegcímke:"
+
+#: ConfigGeneral.qml:137
+msgctxt "@info:placeholder"
+msgid "Type here to add a text label"
+msgstr "Írjon ide szövegcímke hozzáadásához"
+
+#: ConfigGeneral.qml:151
+msgctxt "@action:button"
+msgid "Reset menu label"
+msgstr "Menücímke visszaállítása"
+
+#: ConfigGeneral.qml:164
+msgctxt "@info"
+msgid "A text label cannot be set when the Panel is vertical."
+msgstr "Nem állítható be szövegcímke függőleges panelhez."
+
+#: ConfigGeneral.qml:176
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Alkalmazások megjelenítése mint:"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "Csak név"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "Csak leírás"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "Név (leírás)"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "Leírás (név)"
+
+#: ConfigGeneral.qml:186
+msgctxt "General options"
+msgid "General:"
+msgstr "Általános:"
+
+#: ConfigGeneral.qml:190
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Alkalmazások rendezése betűrendben"
+
+#: ConfigGeneral.qml:194
+msgctxt "@info:whatsthis"
+msgid ""
+"This doesn't affect how applications are sorted in either search results or "
+"the favorites page."
+msgstr ""
+"Ez nem befolyásolja az alkalmazások rendezését a keresési eredményekben vagy "
+"a kedvencek oldalon."
+
+#: ConfigGeneral.qml:200
+msgctxt "@option:check"
+msgid "Use compact list item style"
+msgstr "Kompakt listaelemstílus használata"
+
+#: ConfigGeneral.qml:206
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Újonnan telepített alkalmazások kiemelése"
+
+#: ConfigGeneral.qml:211
+msgid "Icon hover effect"
+msgstr "Egér föléhúzáskori effektus"
+
+#: ConfigGeneral.qml:221
+msgctxt "@option:check"
+msgid "Use KDE theme decorations"
+msgstr "KDE témadekorációk használata"
+
+#: ConfigGeneral.qml:227
+msgctxt "@option:check"
+msgid "Use custom launcher decorations"
+msgstr "Használjon egyedi indító dekorációkat"
+
+#: ConfigGeneral.qml:233
+msgctxt "@option:check"
+msgid "Show highlight background on hover"
+msgstr "Kiemelés hátterének megjelenítése az egérmutató alatt"
+
+#: ConfigGeneral.qml:240
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Kiemel és formál"
+
+#: ConfigGeneral.qml:244
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded rectangle"
+msgstr "Lekerekített téglalap"
+
+#: ConfigGeneral.qml:245
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Téglalap"
+
+#: ConfigGeneral.qml:246
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Kör"
+
+#: ConfigGeneral.qml:252
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Kiemelés átlátszatlansága (sötét):"
+
+#: ConfigGeneral.qml:265
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Kiemelés átlátszatlansága (világos):"
+
+#: ConfigGeneral.qml:278
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Kiemelés mérete:"
+
+#: ConfigGeneral.qml:291
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Animáció sebessége:"
+
+#: ConfigGeneral.qml:295
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Nagyon gyors"
+
+#: ConfigGeneral.qml:296
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Gyors"
+
+#: ConfigGeneral.qml:297
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "Normál"
+
+#: ConfigGeneral.qml:298
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Lassú"
+
+#: ConfigGeneral.qml:299
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Nagyon lassú"
+
+#: ConfigGeneral.qml:309
+msgctxt "@option:check"
+msgid "Use Fluent (Windows 11) styling for the popup"
+msgstr "Folyékony (Windows 11) stílus használata a felugró ablakhoz"
+
+#: ConfigGeneral.qml:315
+msgctxt "@option:check"
+msgid "Fake acrylic backdrop behind the popup"
+msgstr "Hamis akril háttér az előugró ablak mögött"
+
+#: ConfigGeneral.qml:322
+msgctxt "@label:group prefix for fake acrylic options"
+msgid "Fake acrylic mask:"
+msgstr "Hamis akril maszk:"
+
+#: ConfigGeneral.qml:323
+msgctxt "@option:check"
+msgid "Take the corner radius from the Plasma style"
+msgstr "Saroklekerekítés átvétele a Plasma stílusból"
+
+#: ConfigGeneral.qml:330
+msgctxt "@label:spinbox"
+msgid "Corner radius:"
+msgstr "Saroklekerekítés:"
+
+#: ConfigGeneral.qml:339
+msgid "%1 pixel"
+msgid_plural "%1 pixels"
+msgstr[0] "%1 képpont"
+msgstr[1] "%1 képpont"
+
+#: ConfigGeneral.qml:345
+msgctxt "@label:group prefix for menu layout options"
+msgid "Menu layout:"
+msgstr "Menü elrendezése:"
+
+#: ConfigGeneral.qml:346
+msgctxt "@option:check"
+msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
+msgstr ""
+"Windows 11 Start menü elrendezése (Rögzített, Összes alkalmazás, Legutóbbi)"
+
+#: ConfigGeneral.qml:353
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Popup position:"
+msgstr "Felugró ablak pozíciója:"
+
+#: ConfigGeneral.qml:354
+msgctxt "@option:check"
+msgid "Open the launcher centred on the screen edge"
+msgstr "Az indító megnyitása a képernyő szélének közepén"
+
+#: ConfigGeneral.qml:361
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "All apps:"
+msgstr "Összes alkalmazás:"
+
+#: ConfigGeneral.qml:362
+msgctxt "@option:check"
+msgid "Show as pinned-style cards instead of a list"
+msgstr "Rögzített kártyákként jelenítse meg lista helyett"
+
+#: ConfigGeneral.qml:369
+msgctxt "@label:listbox"
+msgid "Group by:"
+msgstr "Csoportosítás:"
+
+#: ConfigGeneral.qml:372
+msgctxt "@item:inlistbox all apps grouping"
+msgid "First letter (A–Z)"
+msgstr "Első betű (A–Z)"
+
+#: ConfigGeneral.qml:373
+msgctxt "@item:inlistbox all apps grouping"
+msgid "Category"
+msgstr "Kategória"
+
+#: ConfigGeneral.qml:379
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Recent:"
+msgstr "Legutóbbi:"
+
+#: ConfigGeneral.qml:380
+msgctxt "@option:check"
+msgid "Show recently used items above All apps"
+msgstr "A legutóbb használt elemek megjelenítése az Összes alkalmazás felett"
+
+#: ConfigGeneral.qml:387
+msgctxt "@label:spinbox"
+msgid "Card size:"
+msgstr "Kártya mérete:"
+
+#: ConfigGeneral.qml:400
+msgctxt "@option:check"
+msgid "Switch sidebar categories when hovering over them"
+msgstr "Oldalsáv-kategóriák váltása rámutatáskor"
+
+#: ConfigGeneral.qml:406
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
+msgstr "Keresőbővítmények beállítása…"
+
+#: ConfigGeneral.qml:416
+msgctxt "@label:group prefix for radio button group"
+msgid "Sidebar position:"
+msgstr "Oldalsáv pozíció:"
+
+#: ConfigGeneral.qml:417 ConfigGeneral.qml:425
+msgctxt "@option:radio sidebar position"
+msgid "Right"
+msgstr "Jobbra"
+
+#: ConfigGeneral.qml:417
+msgctxt "option:radio sidebar position"
+msgid "Left"
+msgstr "Balra"
+
+#: ConfigGeneral.qml:425
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr "Balra"
+
+#: ConfigGeneral.qml:433
+msgctxt "@title:group prefix for radio button group"
+msgid "Show favorites:"
+msgstr "Kedvencek megjelenítése:"
+
+#: ConfigGeneral.qml:434
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
+msgid "In a grid"
+msgstr "Rácsban"
+
+#: ConfigGeneral.qml:442
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
+msgid "In a list"
+msgstr "Listaként"
+
+#: ConfigGeneral.qml:450
+msgctxt "@title:group prefix for radio button group"
+msgid "Show other applications:"
+msgstr "Egyéb alkalmazások megjelenítése:"
+
+#: ConfigGeneral.qml:451
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
+msgid "In a grid"
+msgstr "Rácsban"
+
+#: ConfigGeneral.qml:459
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
+msgid "In a list"
+msgstr "Listaként"
+
+#: ConfigGeneral.qml:471
+msgctxt "@title:group prefix for radio button group"
+msgid "Show buttons for:"
+msgstr "Gombok megjelenítése ehhez:"
+
+#: ConfigGeneral.qml:472
+msgctxt "@option:radio Show buttons for"
+msgid "Power"
+msgstr "Főkapcsoló"
+
+#: ConfigGeneral.qml:481
+msgctxt "@option:radio Show buttons for"
+msgid "Session"
+msgstr "Munkamenet"
+
+#: ConfigGeneral.qml:490
+msgctxt "@option:radio Show buttons for"
+msgid "Power and session"
+msgstr "Főkapcsoló és munkamenet"
+
+#: ConfigGeneral.qml:499
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Gombfeliratok megjelenítése"
 
 #: code/tools.js:32
 msgid "Remove from Favorites"
@@ -34,389 +433,6 @@ msgstr "A jelenlegi aktivitáson"
 msgid "Show in Favorites"
 msgstr "Megjelenítés a Kedvenceknél"
 
-#: config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "General"
-msgstr "Általános"
-
-#: ConfigGeneral.qml:61
-msgctxt "@label prefix for icon-only button"
-msgid "Icon:"
-msgstr "Ikon:"
-
-#: ConfigGeneral.qml:67
-msgctxt "@action:button"
-msgid "Change Application Launcher's icon"
-msgstr "Alkalmazásindító ikonjának módosítása"
-
-#: ConfigGeneral.qml:68
-msgctxt "@info:whatsthis"
-msgid ""
-"Current icon is %1. Click to open menu to change the current icon or reset "
-"to the default icon."
-msgstr ""
-"A jelenlegi ikon a(z) %1. Kattintson a menü megnyitásához a jelenlegi ikon "
-"megváltoztatására vagy az alapértelmezett ikon visszaállítására."
-
-#: ConfigGeneral.qml:72
-msgctxt "@info:tooltip"
-msgid "Icon name is \"%1\""
-msgstr "Ikonnév: „%1”"
-
-#: ConfigGeneral.qml:107
-msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose…"
-msgstr "Kiválasztás…"
-
-#: ConfigGeneral.qml:109
-msgctxt "@info:whatsthis"
-msgid "Choose an icon for Application Launcher"
-msgstr "Ikon választása az Alkalmazásindítóhoz"
-
-#: ConfigGeneral.qml:113
-msgctxt "@item:inmenu Reset icon to default"
-msgid "Reset to default icon"
-msgstr "Alapértelmezett ikon visszaállítása"
-
-#: ConfigGeneral.qml:119
-msgctxt "@action:inmenu"
-msgid "Remove icon"
-msgstr "Ikon eltávolítása"
-
-#: ConfigGeneral.qml:130
-msgctxt "@label:textbox"
-msgid "Text label:"
-msgstr "Szövegcímke:"
-
-#: ConfigGeneral.qml:132
-msgctxt "@info:placeholder"
-msgid "Type here to add a text label"
-msgstr "Írjon ide szövegcímke hozzáadásához"
-
-#: ConfigGeneral.qml:146
-msgctxt "@action:button"
-msgid "Reset menu label"
-msgstr "Menücímke visszaállítása"
-
-#: ConfigGeneral.qml:159
-msgctxt "@info"
-msgid "A text label cannot be set when the Panel is vertical."
-msgstr "Nem állítható be szövegcímke függőleges panelhez."
-
-#: ConfigGeneral.qml:171
-msgctxt "@label:listbox"
-msgid "Show applications as:"
-msgstr "Alkalmazások megjelenítése mint:"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Name only"
-msgstr "Csak név"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Description only"
-msgstr "Csak leírás"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Name (Description)"
-msgstr "Név (leírás)"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Description (Name)"
-msgstr "Leírás (név)"
-
-#: ConfigGeneral.qml:181
-msgctxt "General options"
-msgid "General:"
-msgstr "Általános:"
-
-#: ConfigGeneral.qml:185
-msgctxt "@option:check"
-msgid "Sort applications alphabetically"
-msgstr "Alkalmazások rendezése betűrendben"
-
-#: ConfigGeneral.qml:189
-msgctxt "@info:whatsthis"
-msgid ""
-"This doesn't affect how applications are sorted in either search results or "
-"the favorites page."
-msgstr ""
-"Ez nem befolyásolja az alkalmazások rendezését a keresési eredményekben vagy"
-" a kedvencek oldalon."
-
-#: ConfigGeneral.qml:195
-msgctxt "@option:check"
-msgid "Use compact list item style"
-msgstr "Kompakt listaelemstílus használata"
-
-#: ConfigGeneral.qml:201
-msgctxt "@option:check"
-msgid "Highlight newly-installed applications"
-msgstr "Újonnan telepített alkalmazások kiemelése"
-
-#: ConfigGeneral.qml:206
-msgid "Icon hover effect"
-msgstr "Egér föléhúzáskori effektus"
-
-#: ConfigGeneral.qml:216
-msgctxt "@option:check"
-msgid "Use KDE theme decorations"
-msgstr "KDE témadekorációk használata"
-
-#: ConfigGeneral.qml:222
-msgctxt "@option:check"
-msgid "Use custom launcher decorations"
-msgstr "Használjon egyedi indító dekorációkat"
-
-#: ConfigGeneral.qml:228
-msgctxt "@option:check"
-msgid "Show highlight background on hover"
-msgstr "Kiemelés hátterének megjelenítése az egérmutató alatt"
-
-#: ConfigGeneral.qml:235
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "Kiemel és formál"
-
-#: ConfigGeneral.qml:239
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded rectangle"
-msgstr "Lekerekített téglalap"
-
-#: ConfigGeneral.qml:240
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "Téglalap"
-
-#: ConfigGeneral.qml:241
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "Kör"
-
-#: ConfigGeneral.qml:247
-msgctxt "@label:listbox"
-msgid "Highlight color:"
-msgstr "Kiemelés színe:"
-
-#: ConfigGeneral.qml:251
-msgctxt "@item:inlistbox highlight color"
-msgid "White"
-msgstr "Fehér"
-
-#: ConfigGeneral.qml:252
-msgctxt "@item:inlistbox highlight color"
-msgid "Black"
-msgstr "Fekete"
-
-#: ConfigGeneral.qml:253
-msgctxt "@item:inlistbox highlight color follows the system color scheme"
-msgid "Automatic (follow color scheme)"
-msgstr "Automatikus (színséma követése)"
-
-#: ConfigGeneral.qml:259
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "Kiemelés mérete:"
-
-#: ConfigGeneral.qml:276
-msgctxt "@option:check"
-msgid "Use Fluent (Windows 11) styling for the popup"
-msgstr "Folyékony (Windows 11) stílus használata a felugró ablakhoz"
-
-#: ConfigGeneral.qml:282
-msgctxt "@option:check"
-msgid "Fake acrylic backdrop behind the popup"
-msgstr "Hamis akril háttér az előugró ablak mögött"
-
-#: ConfigGeneral.qml:289
-msgctxt "@label:group prefix for menu layout options"
-msgid "Menu layout:"
-msgstr "Menü elrendezése:"
-
-#: ConfigGeneral.qml:290
-msgctxt "@option:check"
-msgid "Windows 11 Start menu layout (Pinned, All apps, Recommended)"
-msgstr ""
-"Windows 11 Start menü elrendezése (Rögzített, Összes alkalmazás, Ajánlott)"
-
-#: ConfigGeneral.qml:297
-msgctxt "@label:group prefix for Win11 menu options"
-msgid "All apps:"
-msgstr "Összes alkalmazás:"
-
-#: ConfigGeneral.qml:298
-msgctxt "@option:check"
-msgid "Show as pinned-style cards instead of a list"
-msgstr "Rögzített kártyákként jelenítse meg lista helyett"
-
-#: ConfigGeneral.qml:305
-msgctxt "@label:listbox"
-msgid "Group by:"
-msgstr "Csoportosítás:"
-
-#: ConfigGeneral.qml:308
-msgctxt "@item:inlistbox all apps grouping"
-msgid "First letter (A–Z)"
-msgstr "Első betű (A–Z)"
-
-#: ConfigGeneral.qml:309
-msgctxt "@item:inlistbox all apps grouping"
-msgid "Category"
-msgstr "Kategória"
-
-#: ConfigGeneral.qml:315
-msgctxt "@label:group prefix for fake acrylic options"
-msgid "Fake acrylic mask:"
-msgstr "Hamis akril maszk:"
-
-#: ConfigGeneral.qml:316
-msgctxt "@option:check"
-msgid "Take the corner radius from the Plasma style"
-msgstr "Saroklekerekítés átvétele a Plasma stílusból"
-
-#: ConfigGeneral.qml:323
-msgctxt "@label:spinbox"
-msgid "Corner radius:"
-msgstr "Saroklekerekítés:"
-
-#: ConfigGeneral.qml:332
-msgid "%1 pixel"
-msgid_plural "%1 pixels"
-msgstr[0] "%1 képpont"
-msgstr[1] "%1 képpont"
-
-#: ConfigGeneral.qml:338
-msgctxt "@option:check"
-msgid "Switch sidebar categories when hovering over them"
-msgstr "Oldalsáv-kategóriák váltása rámutatáskor"
-
-#: ConfigGeneral.qml:344
-msgctxt "@action:button opens plasmasearch kcm"
-msgid "Configure Search Plugins…"
-msgstr "Keresőbővítmények beállítása…"
-
-#: ConfigGeneral.qml:354
-msgctxt "@label:group prefix for radio button group"
-msgid "Sidebar position:"
-msgstr "Oldalsáv pozíció:"
-
-#: ConfigGeneral.qml:355 ConfigGeneral.qml:363
-msgctxt "@option:radio sidebar position"
-msgid "Right"
-msgstr "Jobbra"
-
-#: ConfigGeneral.qml:355
-msgctxt "option:radio sidebar position"
-msgid "Left"
-msgstr "Balra"
-
-#: ConfigGeneral.qml:363
-msgctxt "@option:radio sidebar position"
-msgid "Left"
-msgstr "Balra"
-
-#: ConfigGeneral.qml:371
-msgctxt "@title:group prefix for radio button group"
-msgid "Show favorites:"
-msgstr "Kedvencek megjelenítése:"
-
-#: ConfigGeneral.qml:372
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
-msgid "In a grid"
-msgstr "Rácsban"
-
-#: ConfigGeneral.qml:380
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
-msgid "In a list"
-msgstr "Listaként"
-
-#: ConfigGeneral.qml:388
-msgctxt "@title:group prefix for radio button group"
-msgid "Show other applications:"
-msgstr "Egyéb alkalmazások megjelenítése:"
-
-#: ConfigGeneral.qml:389
-msgctxt ""
-"@option:radio Part of a sentence: 'Show other applications in a grid'"
-msgid "In a grid"
-msgstr "Rácsban"
-
-#: ConfigGeneral.qml:397
-msgctxt ""
-"@option:radio Part of a sentence: 'Show other applications in a list'"
-msgid "In a list"
-msgstr "Listaként"
-
-#: ConfigGeneral.qml:409
-msgctxt "@title:group prefix for radio button group"
-msgid "Show buttons for:"
-msgstr "Gombok megjelenítése ehhez:"
-
-#: ConfigGeneral.qml:410
-msgctxt "@option:radio Show buttons for"
-msgid "Power"
-msgstr "Főkapcsoló"
-
-#: ConfigGeneral.qml:419
-msgctxt "@option:radio Show buttons for"
-msgid "Session"
-msgstr "Munkamenet"
-
-#: ConfigGeneral.qml:428
-msgctxt "@option:radio Show buttons for"
-msgid "Power and session"
-msgstr "Főkapcsoló és munkamenet"
-
-#: ConfigGeneral.qml:437
-msgctxt "@option:check"
-msgid "Show action button captions"
-msgstr "Gombfeliratok megjelenítése"
-
-#: Footer.qml:275
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr "Alkalmazások"
-
-#: Footer.qml:291
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr "Helyek"
-
-#: FullRepresentation.qml:168 Win11StartMenu.qml:2774
-msgctxt "@info:status"
-msgid "No matches"
-msgstr "Nincs találat"
-
-#: Header.qml:137
-msgctxt "@action:button icon-only, for tooltip/Accessible"
-msgid "Open user settings"
-msgstr "Felhasználói beállítások megnyitása"
-
-#: Header.qml:351
-msgctxt ""
-"@action:button Pin widget open if it loses focus, icon-only button, for "
-"tooltip/Accessible"
-msgid "Keep Open"
-msgstr "Tartsa nyitva"
-
-#: KickoffGridDelegate.qml:69
-msgctxt "@label Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Új!"
-
-#: KickoffGridDelegate.qml:74
-msgctxt "@label Accessible name for badge"
-msgid "Newly-installed application"
-msgstr "Frissen telepített alkalmazás"
-
-#: KickoffGridView.qml:116
-msgctxt "@info:whatsthis Accessible description"
-msgid "Grid with %1 rows, %2 columns"
-msgstr "Rács %1 sorral és %2 oszloppal"
-
 #: KickoffListDelegate.qml:157
 msgctxt "Newly-installed app, badge, keep short"
 msgid "New!"
@@ -430,116 +446,124 @@ msgstr "Van egy újonnan telepített alkalmazás ebben a kategóriában"
 msgid "Newly-installed application"
 msgstr "Frissen telepített alkalmazás"
 
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Session"
-msgstr "Munkamenet"
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Általános"
 
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Power"
-msgstr "Főkapcsoló"
-
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "More"
-msgstr "Több"
-
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Session and Power"
-msgstr "Munkamenet és teljesítmény"
-
-#: main.qml:506
+#: main.qml:979
 msgctxt "@action:inmenu launches kmenuedit"
 msgid "Edit Applications…"
 msgstr "Alkalmazások szerkesztése…"
 
-#: PlacesPage.qml:68
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr "Számítógép"
+#: Header.qml:137
+msgctxt "@action:button icon-only, for tooltip/Accessible"
+msgid "Open user settings"
+msgstr "Felhasználói beállítások megnyitása"
 
-#: PlacesPage.qml:69
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr "Előzmények"
+#: Header.qml:351
+msgctxt ""
+"@action:button Pin widget open if it loses focus, icon-only button, for "
+"tooltip/Accessible"
+msgid "Keep Open"
+msgstr "Tartsa nyitva"
 
-#: PlacesPage.qml:70
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
-msgstr "Gyakran használt"
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Alkalmazások"
 
-#: Win11StartMenu.qml:433
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Helyek"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session"
+msgstr "Munkamenet"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Power"
+msgstr "Főkapcsoló"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "More"
+msgstr "Több"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session and Power"
+msgstr "Munkamenet és teljesítmény"
+
+#: KickoffGridDelegate.qml:69
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Új!"
+
+#: KickoffGridDelegate.qml:74
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Frissen telepített alkalmazás"
+
+#: Win11StartMenu.qml:506
 msgctxt "@info:placeholder Search applications"
 msgid "Search apps, files and settings"
 msgstr "Alkalmazások, fájlok és beállítások keresése"
 
-#: Win11StartMenu.qml:568
+#: Win11StartMenu.qml:653
 msgctxt "@action:button"
 msgid "Open user settings"
 msgstr "Felhasználói beállítások megnyitása"
 
-#: Win11StartMenu.qml:774
+#: Win11StartMenu.qml:861
 msgctxt "@info:tooltip"
 msgid "More power options"
 msgstr "További energiaellátási beállítások"
 
-#: Win11StartMenu.qml:2249
+#: Win11StartMenu.qml:2719
 msgctxt "@title:section pinned applications"
 msgid "Pinned"
 msgstr "Rögzített"
 
-#: Win11StartMenu.qml:2283 Win11StartMenu.qml:2709
-msgctxt "@title:section all applications"
-msgid "All apps"
-msgstr "Összes alkalmazás"
-
-#: Win11StartMenu.qml:2701
-msgctxt "@action:button"
-msgid "Back"
-msgstr "Vissza"
-
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "Animáció sebessége:"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "Nagyon gyors"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "Gyors"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "Normál"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "Lassú"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "Nagyon lassú"
-
-msgctxt "@label:group prefix for Win11 menu options"
-msgid "Recent:"
-msgstr "Legutóbbi:"
-
-msgctxt "@option:check"
-msgid "Show recently used items above All apps"
-msgstr "A legutóbb használt elemek megjelenítése az Összes alkalmazás felett"
-
+#: Win11StartMenu.qml:2787 Win11StartMenu.qml:3272
 msgctxt "@title:section recently used items"
 msgid "Recent"
 msgstr "Legutóbbi"
 
-#: Win11StartMenu.qml:3217
+#: Win11StartMenu.qml:2826 Win11StartMenu.qml:3391
+msgctxt "@title:section all applications"
+msgid "All apps"
+msgstr "Összes alkalmazás"
+
+#: Win11StartMenu.qml:3267 Win11StartMenu.qml:3386
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Vissza"
+
+#: Win11StartMenu.qml:3342
 msgctxt "@info no recent items yet"
 msgid "No recent items"
 msgstr "Nincsenek legutóbbi elemek"
+
+#: Win11StartMenu.qml:3546 FullRepresentation.qml:179
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Nincs találat"
+
+#~ msgctxt "@item:inlistbox highlight color"
+#~ msgid "White"
+#~ msgstr "Fehér"
+
+#~ msgctxt "@item:inlistbox highlight color"
+#~ msgid "Black"
+#~ msgstr "Fekete"
+
+#~ msgctxt "@item:inlistbox highlight color follows the system color scheme"
+#~ msgid "Automatic (follow color scheme)"
+#~ msgstr "Automatikus (színséma követése)"
 
 #~ msgctxt "@info:usagetip under a checkbox when Touch Mode is on"
 #~ msgid "Automatically disabled when in Touch Mode"

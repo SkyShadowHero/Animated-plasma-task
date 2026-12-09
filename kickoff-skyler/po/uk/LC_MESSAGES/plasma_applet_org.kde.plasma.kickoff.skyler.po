@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.kickoff\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:19+0800\n"
+"POT-Creation-Date: 2026-12-09 21:45+0800\n"
 "PO-Revision-Date: 2026-01-08 08:42+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -11,8 +11,409 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.04.3\n"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Таблиця з %1 рядків, %2 стовпчиків"
+
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Комп'ютер"
+
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "Журнал"
+
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "Часто використовувані"
+
+#: ConfigGeneral.qml:66
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Піктограма:"
+
+#: ConfigGeneral.qml:72
+msgctxt "@action:button"
+msgid "Change Application Launcher's icon"
+msgstr "Змінити піктограму засобу запуску програм"
+
+#: ConfigGeneral.qml:73
+msgctxt "@info:whatsthis"
+msgid ""
+"Current icon is %1. Click to open menu to change the current icon or reset "
+"to the default icon."
+msgstr ""
+"Поточною піктограмою є %1. Натисніть, щоб відкрити меню для зміни поточної "
+"піктограми або відновлення типової піктограми."
+
+#: ConfigGeneral.qml:77
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Назвою піктограми є «%1»"
+
+#: ConfigGeneral.qml:112
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "Вибрати…"
+
+#: ConfigGeneral.qml:114
+msgctxt "@info:whatsthis"
+msgid "Choose an icon for Application Launcher"
+msgstr "Виберіть піктограму засобу запуску програм"
+
+#: ConfigGeneral.qml:118
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Повернутися до типової піктограми"
+
+#: ConfigGeneral.qml:124
+msgctxt "@action:inmenu"
+msgid "Remove icon"
+msgstr "Вилучити піктограму"
+
+#: ConfigGeneral.qml:135
+msgctxt "@label:textbox"
+msgid "Text label:"
+msgstr "Текстова мітка:"
+
+#: ConfigGeneral.qml:137
+msgctxt "@info:placeholder"
+msgid "Type here to add a text label"
+msgstr "Тут ви можете додати текстову мітку"
+
+#: ConfigGeneral.qml:151
+msgctxt "@action:button"
+msgid "Reset menu label"
+msgstr "Відновити мітку меню"
+
+#: ConfigGeneral.qml:164
+msgctxt "@info"
+msgid "A text label cannot be set when the Panel is vertical."
+msgstr "Не можна встановлювати текстову мітку, якщо панель є вертикальною."
+
+#: ConfigGeneral.qml:176
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Показ програм:"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "лише назви"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "лише описи"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "назва (опис)"
+
+#: ConfigGeneral.qml:178
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "опис (назва)"
+
+#: ConfigGeneral.qml:186
+msgctxt "General options"
+msgid "General:"
+msgstr "Загальне:"
+
+#: ConfigGeneral.qml:190
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Впорядкувати програми за абеткою"
+
+#: ConfigGeneral.qml:194
+msgctxt "@info:whatsthis"
+msgid ""
+"This doesn't affect how applications are sorted in either search results or "
+"the favorites page."
+msgstr ""
+"Це не стосуватимуться упорядковування програм у результатах пошуку або на "
+"сторінці улюблених програм."
+
+#: ConfigGeneral.qml:200
+msgctxt "@option:check"
+msgid "Use compact list item style"
+msgstr "Компактний стиль пунктів списку"
+
+#: ConfigGeneral.qml:206
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Підсвічувати нововстановлені програми"
+
+#: ConfigGeneral.qml:211
+msgid "Icon hover effect"
+msgstr "Ефект при наведенні"
+
+#: ConfigGeneral.qml:221
+msgctxt "@option:check"
+msgid "Use KDE theme decorations"
+msgstr "Використовувати оформлення тем kde"
+
+#: ConfigGeneral.qml:227
+msgctxt "@option:check"
+msgid "Use custom launcher decorations"
+msgstr "Використовуйте спеціальні прикраси пускової установки"
+
+#: ConfigGeneral.qml:233
+msgctxt "@option:check"
+msgid "Show highlight background on hover"
+msgstr "Показати фон виділення при наведенні"
+
+#: ConfigGeneral.qml:240
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Виділити форму:"
+
+#: ConfigGeneral.qml:244
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded rectangle"
+msgstr "Округлений прямокутник"
+
+#: ConfigGeneral.qml:245
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Квадрат"
+
+#: ConfigGeneral.qml:246
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Коло"
+
+#: ConfigGeneral.qml:252
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Непрозорість підсвічування (темне):"
+
+#: ConfigGeneral.qml:265
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Непрозорість підсвічування (світле):"
+
+#: ConfigGeneral.qml:278
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Розмір виділення:"
+
+#: ConfigGeneral.qml:291
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Швидкість анімації:"
+
+#: ConfigGeneral.qml:295
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Дуже швидко"
+
+#: ConfigGeneral.qml:296
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Швидко"
+
+#: ConfigGeneral.qml:297
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "Звичайно"
+
+#: ConfigGeneral.qml:298
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Повільно"
+
+#: ConfigGeneral.qml:299
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Дуже повільно"
+
+#: ConfigGeneral.qml:309
+msgctxt "@option:check"
+msgid "Use Fluent (Windows 11) styling for the popup"
+msgstr "Використовуйте стиль Fluent (Windows 11) для спливаючого вікна"
+
+#: ConfigGeneral.qml:315
+msgctxt "@option:check"
+msgid "Fake acrylic backdrop behind the popup"
+msgstr "Імітація акрилового фону за спливаючим вікном"
+
+#: ConfigGeneral.qml:322
+msgctxt "@label:group prefix for fake acrylic options"
+msgid "Fake acrylic mask:"
+msgstr "Імітація акрилової маски:"
+
+#: ConfigGeneral.qml:323
+msgctxt "@option:check"
+msgid "Take the corner radius from the Plasma style"
+msgstr "Узяти радіус кутів зі стилю Plasma"
+
+#: ConfigGeneral.qml:330
+msgctxt "@label:spinbox"
+msgid "Corner radius:"
+msgstr "Радіус кутів:"
+
+#: ConfigGeneral.qml:339
+msgid "%1 pixel"
+msgid_plural "%1 pixels"
+msgstr[0] "%1 піксель"
+msgstr[1] "%1 пікселі"
+msgstr[2] "%1 пікселів"
+msgstr[3] "%1 піксель"
+
+#: ConfigGeneral.qml:345
+msgctxt "@label:group prefix for menu layout options"
+msgid "Menu layout:"
+msgstr "Макет меню:"
+
+#: ConfigGeneral.qml:346
+msgctxt "@option:check"
+msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
+msgstr "Макет меню «Пуск» Windows 11 (Закріплені, Усі програми, Недавні)"
+
+#: ConfigGeneral.qml:353
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Popup position:"
+msgstr "Розташування спливаючого вікна:"
+
+#: ConfigGeneral.qml:354
+msgctxt "@option:check"
+msgid "Open the launcher centred on the screen edge"
+msgstr "Відкривати засіб запуску програм посередині краю екрана"
+
+#: ConfigGeneral.qml:361
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "All apps:"
+msgstr "Усі програми:"
+
+#: ConfigGeneral.qml:362
+msgctxt "@option:check"
+msgid "Show as pinned-style cards instead of a list"
+msgstr "Показувати як закріплені картки замість списку"
+
+#: ConfigGeneral.qml:369
+msgctxt "@label:listbox"
+msgid "Group by:"
+msgstr "Групувати за:"
+
+#: ConfigGeneral.qml:372
+msgctxt "@item:inlistbox all apps grouping"
+msgid "First letter (A–Z)"
+msgstr "Перша літера (A–Z)"
+
+#: ConfigGeneral.qml:373
+msgctxt "@item:inlistbox all apps grouping"
+msgid "Category"
+msgstr "Категорія"
+
+#: ConfigGeneral.qml:379
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Recent:"
+msgstr "Недавні:"
+
+#: ConfigGeneral.qml:380
+msgctxt "@option:check"
+msgid "Show recently used items above All apps"
+msgstr "Показувати недавно використані елементи над «Усі програми»"
+
+#: ConfigGeneral.qml:387
+msgctxt "@label:spinbox"
+msgid "Card size:"
+msgstr "Розмір картки:"
+
+#: ConfigGeneral.qml:400
+msgctxt "@option:check"
+msgid "Switch sidebar categories when hovering over them"
+msgstr "Перемикати категорії бічної панелі, якщо на них наведено вказівник"
+
+#: ConfigGeneral.qml:406
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
+msgstr "Налаштувати додатки пошуку…"
+
+#: ConfigGeneral.qml:416
+msgctxt "@label:group prefix for radio button group"
+msgid "Sidebar position:"
+msgstr "Розташування бічної панелі:"
+
+#: ConfigGeneral.qml:417 ConfigGeneral.qml:425
+msgctxt "@option:radio sidebar position"
+msgid "Right"
+msgstr "Праворуч"
+
+#: ConfigGeneral.qml:417
+msgctxt "option:radio sidebar position"
+msgid "Left"
+msgstr "Ліворуч"
+
+#: ConfigGeneral.qml:425
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr "Ліворуч"
+
+#: ConfigGeneral.qml:433
+msgctxt "@title:group prefix for radio button group"
+msgid "Show favorites:"
+msgstr "Показувати «Улюблені»:"
+
+#: ConfigGeneral.qml:434
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
+msgid "In a grid"
+msgstr "У таблиці"
+
+#: ConfigGeneral.qml:442
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
+msgid "In a list"
+msgstr "У списку"
+
+#: ConfigGeneral.qml:450
+msgctxt "@title:group prefix for radio button group"
+msgid "Show other applications:"
+msgstr "Показати інші програми:"
+
+#: ConfigGeneral.qml:451
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
+msgid "In a grid"
+msgstr "У таблиці"
+
+#: ConfigGeneral.qml:459
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
+msgid "In a list"
+msgstr "У списку"
+
+#: ConfigGeneral.qml:471
+msgctxt "@title:group prefix for radio button group"
+msgid "Show buttons for:"
+msgstr "Показати кнопки:"
+
+#: ConfigGeneral.qml:472
+msgctxt "@option:radio Show buttons for"
+msgid "Power"
+msgstr "Живлення"
+
+#: ConfigGeneral.qml:481
+msgctxt "@option:radio Show buttons for"
+msgid "Session"
+msgstr "Сеанс"
+
+#: ConfigGeneral.qml:490
+msgctxt "@option:radio Show buttons for"
+msgid "Power and session"
+msgstr "Живлення і сеансу"
+
+#: ConfigGeneral.qml:499
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Показати підписи до кнопок дій"
 
 #: code/tools.js:32
 msgid "Remove from Favorites"
@@ -34,391 +435,6 @@ msgstr "На поточному просторі дій"
 msgid "Show in Favorites"
 msgstr "Показати в «Улюбленому»"
 
-#: config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "General"
-msgstr "Загальне"
-
-#: ConfigGeneral.qml:61
-msgctxt "@label prefix for icon-only button"
-msgid "Icon:"
-msgstr "Піктограма:"
-
-#: ConfigGeneral.qml:67
-msgctxt "@action:button"
-msgid "Change Application Launcher's icon"
-msgstr "Змінити піктограму засобу запуску програм"
-
-#: ConfigGeneral.qml:68
-msgctxt "@info:whatsthis"
-msgid ""
-"Current icon is %1. Click to open menu to change the current icon or reset "
-"to the default icon."
-msgstr ""
-"Поточною піктограмою є %1. Натисніть, щоб відкрити меню для зміни поточної "
-"піктограми або відновлення типової піктограми."
-
-#: ConfigGeneral.qml:72
-msgctxt "@info:tooltip"
-msgid "Icon name is \"%1\""
-msgstr "Назвою піктограми є «%1»"
-
-#: ConfigGeneral.qml:107
-msgctxt "@item:inmenu Open icon chooser dialog"
-msgid "Choose…"
-msgstr "Вибрати…"
-
-#: ConfigGeneral.qml:109
-msgctxt "@info:whatsthis"
-msgid "Choose an icon for Application Launcher"
-msgstr "Виберіть піктограму засобу запуску програм"
-
-#: ConfigGeneral.qml:113
-msgctxt "@item:inmenu Reset icon to default"
-msgid "Reset to default icon"
-msgstr "Повернутися до типової піктограми"
-
-#: ConfigGeneral.qml:119
-msgctxt "@action:inmenu"
-msgid "Remove icon"
-msgstr "Вилучити піктограму"
-
-#: ConfigGeneral.qml:130
-msgctxt "@label:textbox"
-msgid "Text label:"
-msgstr "Текстова мітка:"
-
-#: ConfigGeneral.qml:132
-msgctxt "@info:placeholder"
-msgid "Type here to add a text label"
-msgstr "Тут ви можете додати текстову мітку"
-
-#: ConfigGeneral.qml:146
-msgctxt "@action:button"
-msgid "Reset menu label"
-msgstr "Відновити мітку меню"
-
-#: ConfigGeneral.qml:159
-msgctxt "@info"
-msgid "A text label cannot be set when the Panel is vertical."
-msgstr "Не можна встановлювати текстову мітку, якщо панель є вертикальною."
-
-#: ConfigGeneral.qml:171
-msgctxt "@label:listbox"
-msgid "Show applications as:"
-msgstr "Показ програм:"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Name only"
-msgstr "лише назви"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Description only"
-msgstr "лише описи"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Name (Description)"
-msgstr "назва (опис)"
-
-#: ConfigGeneral.qml:173
-msgctxt "@item:inlistbox"
-msgid "Description (Name)"
-msgstr "опис (назва)"
-
-#: ConfigGeneral.qml:181
-msgctxt "General options"
-msgid "General:"
-msgstr "Загальне:"
-
-#: ConfigGeneral.qml:185
-msgctxt "@option:check"
-msgid "Sort applications alphabetically"
-msgstr "Впорядкувати програми за абеткою"
-
-#: ConfigGeneral.qml:189
-msgctxt "@info:whatsthis"
-msgid ""
-"This doesn't affect how applications are sorted in either search results or "
-"the favorites page."
-msgstr ""
-"Це не стосуватимуться упорядковування програм у результатах пошуку або на "
-"сторінці улюблених програм."
-
-#: ConfigGeneral.qml:195
-msgctxt "@option:check"
-msgid "Use compact list item style"
-msgstr "Компактний стиль пунктів списку"
-
-#: ConfigGeneral.qml:201
-msgctxt "@option:check"
-msgid "Highlight newly-installed applications"
-msgstr "Підсвічувати нововстановлені програми"
-
-#: ConfigGeneral.qml:206
-msgid "Icon hover effect"
-msgstr "Ефект при наведенні"
-
-#: ConfigGeneral.qml:216
-msgctxt "@option:check"
-msgid "Use KDE theme decorations"
-msgstr "Використовувати оформлення тем kde"
-
-#: ConfigGeneral.qml:222
-msgctxt "@option:check"
-msgid "Use custom launcher decorations"
-msgstr "Використовуйте спеціальні прикраси пускової установки"
-
-#: ConfigGeneral.qml:228
-msgctxt "@option:check"
-msgid "Show highlight background on hover"
-msgstr "Показати фон виділення при наведенні"
-
-#: ConfigGeneral.qml:235
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "Виділити форму:"
-
-#: ConfigGeneral.qml:239
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded rectangle"
-msgstr "Округлений прямокутник"
-
-#: ConfigGeneral.qml:240
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "Квадрат"
-
-#: ConfigGeneral.qml:241
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "Коло"
-
-#: ConfigGeneral.qml:247
-msgctxt "@label:listbox"
-msgid "Highlight color:"
-msgstr "Колір підсвічування:"
-
-#: ConfigGeneral.qml:251
-msgctxt "@item:inlistbox highlight color"
-msgid "White"
-msgstr "Білий"
-
-#: ConfigGeneral.qml:252
-msgctxt "@item:inlistbox highlight color"
-msgid "Black"
-msgstr "Чорний"
-
-#: ConfigGeneral.qml:253
-msgctxt "@item:inlistbox highlight color follows the system color scheme"
-msgid "Automatic (follow color scheme)"
-msgstr "Автоматично (дотримуйтесь колірної схеми)"
-
-#: ConfigGeneral.qml:259
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "Розмір виділення:"
-
-#: ConfigGeneral.qml:276
-msgctxt "@option:check"
-msgid "Use Fluent (Windows 11) styling for the popup"
-msgstr "Використовуйте стиль Fluent (Windows 11) для спливаючого вікна"
-
-#: ConfigGeneral.qml:282
-msgctxt "@option:check"
-msgid "Fake acrylic backdrop behind the popup"
-msgstr "Імітація акрилового фону за спливаючим вікном"
-
-#: ConfigGeneral.qml:289
-msgctxt "@label:group prefix for menu layout options"
-msgid "Menu layout:"
-msgstr "Макет меню:"
-
-#: ConfigGeneral.qml:290
-msgctxt "@option:check"
-msgid "Windows 11 Start menu layout (Pinned, All apps, Recommended)"
-msgstr ""
-"Макет меню «Пуск» Windows 11 (Закріплені, Усі програми, Рекомендовані)"
-
-#: ConfigGeneral.qml:297
-msgctxt "@label:group prefix for Win11 menu options"
-msgid "All apps:"
-msgstr "Усі програми:"
-
-#: ConfigGeneral.qml:298
-msgctxt "@option:check"
-msgid "Show as pinned-style cards instead of a list"
-msgstr "Показувати як закріплені картки замість списку"
-
-#: ConfigGeneral.qml:305
-msgctxt "@label:listbox"
-msgid "Group by:"
-msgstr "Групувати за:"
-
-#: ConfigGeneral.qml:308
-msgctxt "@item:inlistbox all apps grouping"
-msgid "First letter (A–Z)"
-msgstr "Перша літера (A–Z)"
-
-#: ConfigGeneral.qml:309
-msgctxt "@item:inlistbox all apps grouping"
-msgid "Category"
-msgstr "Категорія"
-
-#: ConfigGeneral.qml:315
-msgctxt "@label:group prefix for fake acrylic options"
-msgid "Fake acrylic mask:"
-msgstr "Імітація акрилової маски:"
-
-#: ConfigGeneral.qml:316
-msgctxt "@option:check"
-msgid "Take the corner radius from the Plasma style"
-msgstr "Узяти радіус кутів зі стилю Plasma"
-
-#: ConfigGeneral.qml:323
-msgctxt "@label:spinbox"
-msgid "Corner radius:"
-msgstr "Радіус кутів:"
-
-#: ConfigGeneral.qml:332
-msgid "%1 pixel"
-msgid_plural "%1 pixels"
-msgstr[0] "%1 піксель"
-msgstr[1] "%1 пікселі"
-msgstr[2] "%1 пікселів"
-msgstr[3] "%1 піксель"
-
-#: ConfigGeneral.qml:338
-msgctxt "@option:check"
-msgid "Switch sidebar categories when hovering over them"
-msgstr "Перемикати категорії бічної панелі, якщо на них наведено вказівник"
-
-#: ConfigGeneral.qml:344
-msgctxt "@action:button opens plasmasearch kcm"
-msgid "Configure Search Plugins…"
-msgstr "Налаштувати додатки пошуку…"
-
-#: ConfigGeneral.qml:354
-msgctxt "@label:group prefix for radio button group"
-msgid "Sidebar position:"
-msgstr "Розташування бічної панелі:"
-
-#: ConfigGeneral.qml:355 ConfigGeneral.qml:363
-msgctxt "@option:radio sidebar position"
-msgid "Right"
-msgstr "Праворуч"
-
-#: ConfigGeneral.qml:355
-msgctxt "option:radio sidebar position"
-msgid "Left"
-msgstr "Ліворуч"
-
-#: ConfigGeneral.qml:363
-msgctxt "@option:radio sidebar position"
-msgid "Left"
-msgstr "Ліворуч"
-
-#: ConfigGeneral.qml:371
-msgctxt "@title:group prefix for radio button group"
-msgid "Show favorites:"
-msgstr "Показувати «Улюблені»:"
-
-#: ConfigGeneral.qml:372
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
-msgid "In a grid"
-msgstr "У таблиці"
-
-#: ConfigGeneral.qml:380
-msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
-msgid "In a list"
-msgstr "У списку"
-
-#: ConfigGeneral.qml:388
-msgctxt "@title:group prefix for radio button group"
-msgid "Show other applications:"
-msgstr "Показати інші програми:"
-
-#: ConfigGeneral.qml:389
-msgctxt ""
-"@option:radio Part of a sentence: 'Show other applications in a grid'"
-msgid "In a grid"
-msgstr "У таблиці"
-
-#: ConfigGeneral.qml:397
-msgctxt ""
-"@option:radio Part of a sentence: 'Show other applications in a list'"
-msgid "In a list"
-msgstr "У списку"
-
-#: ConfigGeneral.qml:409
-msgctxt "@title:group prefix for radio button group"
-msgid "Show buttons for:"
-msgstr "Показати кнопки:"
-
-#: ConfigGeneral.qml:410
-msgctxt "@option:radio Show buttons for"
-msgid "Power"
-msgstr "Живлення"
-
-#: ConfigGeneral.qml:419
-msgctxt "@option:radio Show buttons for"
-msgid "Session"
-msgstr "Сеанс"
-
-#: ConfigGeneral.qml:428
-msgctxt "@option:radio Show buttons for"
-msgid "Power and session"
-msgstr "Живлення і сеансу"
-
-#: ConfigGeneral.qml:437
-msgctxt "@option:check"
-msgid "Show action button captions"
-msgstr "Показати підписи до кнопок дій"
-
-#: Footer.qml:275
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr "Програми"
-
-#: Footer.qml:291
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr "Місця"
-
-#: FullRepresentation.qml:168 Win11StartMenu.qml:2774
-msgctxt "@info:status"
-msgid "No matches"
-msgstr "Немає відповідників"
-
-#: Header.qml:137
-msgctxt "@action:button icon-only, for tooltip/Accessible"
-msgid "Open user settings"
-msgstr "Відкрити налаштування користувача"
-
-#: Header.qml:351
-msgctxt ""
-"@action:button Pin widget open if it loses focus, icon-only button, for "
-"tooltip/Accessible"
-msgid "Keep Open"
-msgstr "Тримати відкритим"
-
-#: KickoffGridDelegate.qml:69
-msgctxt "@label Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Нове!"
-
-#: KickoffGridDelegate.qml:74
-msgctxt "@label Accessible name for badge"
-msgid "Newly-installed application"
-msgstr "Нововстановлена програма"
-
-#: KickoffGridView.qml:116
-msgctxt "@info:whatsthis Accessible description"
-msgid "Grid with %1 rows, %2 columns"
-msgstr "Таблиця з %1 рядків, %2 стовпчиків"
-
 #: KickoffListDelegate.qml:157
 msgctxt "Newly-installed app, badge, keep short"
 msgid "New!"
@@ -432,116 +448,124 @@ msgstr "У цій категорії є нововстановлена прог�
 msgid "Newly-installed application"
 msgstr "Нововстановлена програма"
 
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Session"
-msgstr "Сеанс"
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Загальне"
 
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Power"
-msgstr "Живлення"
-
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "More"
-msgstr "Інше"
-
-#: LeaveButtons.qml:190
-msgctxt "@title:menu menubutton"
-msgid "Session and Power"
-msgstr "Сеанс і живлення"
-
-#: main.qml:506
+#: main.qml:979
 msgctxt "@action:inmenu launches kmenuedit"
 msgid "Edit Applications…"
 msgstr "Змінити список програм…"
 
-#: PlacesPage.qml:68
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr "Комп'ютер"
+#: Header.qml:137
+msgctxt "@action:button icon-only, for tooltip/Accessible"
+msgid "Open user settings"
+msgstr "Відкрити налаштування користувача"
 
-#: PlacesPage.qml:69
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr "Журнал"
+#: Header.qml:351
+msgctxt ""
+"@action:button Pin widget open if it loses focus, icon-only button, for "
+"tooltip/Accessible"
+msgid "Keep Open"
+msgstr "Тримати відкритим"
 
-#: PlacesPage.qml:70
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
-msgstr "Часто використовувані"
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Програми"
 
-#: Win11StartMenu.qml:433
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Місця"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session"
+msgstr "Сеанс"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Power"
+msgstr "Живлення"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "More"
+msgstr "Інше"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session and Power"
+msgstr "Сеанс і живлення"
+
+#: KickoffGridDelegate.qml:69
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Нове!"
+
+#: KickoffGridDelegate.qml:74
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Нововстановлена програма"
+
+#: Win11StartMenu.qml:506
 msgctxt "@info:placeholder Search applications"
 msgid "Search apps, files and settings"
 msgstr "Пошук програм, файлів і налаштувань"
 
-#: Win11StartMenu.qml:568
+#: Win11StartMenu.qml:653
 msgctxt "@action:button"
 msgid "Open user settings"
 msgstr "Відкрити налаштування користувача"
 
-#: Win11StartMenu.qml:774
+#: Win11StartMenu.qml:861
 msgctxt "@info:tooltip"
 msgid "More power options"
 msgstr "Додаткові параметри живлення"
 
-#: Win11StartMenu.qml:2249
+#: Win11StartMenu.qml:2719
 msgctxt "@title:section pinned applications"
 msgid "Pinned"
 msgstr "Закріплені"
 
-#: Win11StartMenu.qml:2283 Win11StartMenu.qml:2709
-msgctxt "@title:section all applications"
-msgid "All apps"
-msgstr "Усі програми"
-
-#: Win11StartMenu.qml:2701
-msgctxt "@action:button"
-msgid "Back"
-msgstr "Назад"
-
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "Швидкість анімації:"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "Дуже швидко"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "Швидко"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "Звичайно"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "Повільно"
-
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "Дуже повільно"
-
-msgctxt "@label:group prefix for Win11 menu options"
-msgid "Recent:"
-msgstr "Недавні:"
-
-msgctxt "@option:check"
-msgid "Show recently used items above All apps"
-msgstr "Показувати недавно використані елементи над «Усі програми»"
-
+#: Win11StartMenu.qml:2787 Win11StartMenu.qml:3272
 msgctxt "@title:section recently used items"
 msgid "Recent"
 msgstr "Недавні"
 
-#: Win11StartMenu.qml:3217
+#: Win11StartMenu.qml:2826 Win11StartMenu.qml:3391
+msgctxt "@title:section all applications"
+msgid "All apps"
+msgstr "Усі програми"
+
+#: Win11StartMenu.qml:3267 Win11StartMenu.qml:3386
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Назад"
+
+#: Win11StartMenu.qml:3342
 msgctxt "@info no recent items yet"
 msgid "No recent items"
 msgstr "Немає недавніх елементів"
+
+#: Win11StartMenu.qml:3546 FullRepresentation.qml:179
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Немає відповідників"
+
+#~ msgctxt "@item:inlistbox highlight color"
+#~ msgid "White"
+#~ msgstr "Білий"
+
+#~ msgctxt "@item:inlistbox highlight color"
+#~ msgid "Black"
+#~ msgstr "Чорний"
+
+#~ msgctxt "@item:inlistbox highlight color follows the system color scheme"
+#~ msgid "Automatic (follow color scheme)"
+#~ msgstr "Автоматично (дотримуйтесь колірної схеми)"
 
 #~ msgctxt "@info:usagetip under a checkbox when Touch Mode is on"
 #~ msgid "Automatically disabled when in Touch Mode"
