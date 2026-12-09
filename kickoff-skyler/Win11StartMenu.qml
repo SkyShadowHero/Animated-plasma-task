@@ -1507,7 +1507,6 @@ T.Page {
                         // shared recipe.
                         background: Item {
                             TaskHoverMask {
-                                anchors.fill: parent
                                 hovered: letterChip.available && (letterChip.hovered || letterChip.down)
                             }
                         }
@@ -1596,9 +1595,8 @@ T.Page {
         // mask, hand cursor — clicking it opens the jump sheet, which in this
         // mode lists the categories instead of the alphabet.
         TaskHoverMask {
-            anchors.fill: parent
-            anchors.topMargin: categoryHeader.topSpace + 2
-            anchors.bottomMargin: 2
+            insetTop: categoryHeader.topSpace + 2
+            insetBottom: 2
             hovered: categoryMouse.containsMouse
         }
 
@@ -1716,15 +1714,28 @@ T.Page {
     // ── Shared hover mask ───────────────────────────────────────────────
     // Same recipe as the taskbar Task.qml mask: a flat white fill, the whole
     // Rectangle fading to the configured dark/light opacity, the same soft
-    // shadow and the same 80 ms crossfade. It is scaled by highlightScale and
-    // centred, matching the taskbar icon-block sizing.
+    // shadow and the same 80 ms crossfade. highlightScale shrinks the mask
+    // inside its cell; values above 100% simply fill the cell instead of
+    // spilling over and getting cut by the surrounding scroll surface.
     component TaskHoverMask : Rectangle {
         id: mask
         property bool hovered: false
+        // Extra breathing room requested by each caller. The mask itself is
+        // clamped to the delegate, so highlightScale > 100% fills the cell
+        // instead of overflowing and being clipped by the scroll surface.
+        property real insetLeft: 0
+        property real insetRight: 0
+        property real insetTop: 0
+        property real insetBottom: 0
         z: -1
-        transformOrigin: Item.Center
-        scale: Tools.highlightRatio(Plasmoid.configuration.highlightScale)
         readonly property real animMul: Tools.animationMultiplier(Plasmoid.configuration.animationSpeed)
+        readonly property real ratio: Tools.highlightRatio(Plasmoid.configuration.highlightScale)
+        readonly property real availWidth: parent ? Math.max(0, parent.width - insetLeft - insetRight) : 0
+        readonly property real availHeight: parent ? Math.max(0, parent.height - insetTop - insetBottom) : 0
+        width: availWidth * Math.min(1, ratio)
+        height: availHeight * Math.min(1, ratio)
+        x: parent ? insetLeft + (availWidth - width) / 2 : 0
+        y: parent ? insetTop + (availHeight - height) / 2 : 0
 
         radius: {
             switch (Plasmoid.configuration.highlightShape) {
@@ -1768,9 +1779,8 @@ T.Page {
         height: implicitHeight
 
         TaskHoverMask {
-            anchors.fill: parent
-            anchors.topMargin: 2
-            anchors.bottomMargin: 2
+            insetTop: 2
+            insetBottom: 2
             hovered: letterMouse.containsMouse
         }
 
@@ -2225,8 +2235,12 @@ T.Page {
 
             // Same flat white mask as the taskbar, including its small soft
             // shadow. Opacity follows the shared dark/light highlight settings.
+            // The first grid column sits flush with the clipped scroll surface,
+            // so keep the mask a couple of pixels off the parent edge or its
+            // left side (and the shadow) gets cut.
             TaskHoverMask {
-                anchors.fill: parent
+                insetLeft: 2
+                insetRight: 2
                 hovered: button.hovered
             }
 
@@ -2370,12 +2384,14 @@ T.Page {
             background: Item {
                 // Same mask as a tile and a letter heading — the taskbar's
                 // white wash plus its small soft shadow — instead of the ink
-                // state layer this row used to paint. Inset 2px top and bottom
-                // so neighbouring rows do not fuse into one band.
+                // state layer this row used to paint. Inset 2px on every side
+                // so neighbouring rows do not fuse and the mask's soft shadow
+                // is not cut by the clipped list edge.
                 TaskHoverMask {
-                    anchors.fill: parent
-                    anchors.topMargin: 2
-                    anchors.bottomMargin: 2
+                    insetTop: 2
+                    insetBottom: 2
+                    insetLeft: 2
+                    insetRight: 2
                     hovered: rowButton.hovered || rowButton.down
                 }
             }
@@ -2540,11 +2556,10 @@ T.Page {
             // search list never felt Fluent.
             background: Item {
                 TaskHoverMask {
-                    anchors.fill: parent
-                    anchors.topMargin: 2
-                    anchors.bottomMargin: 2
-                    anchors.leftMargin: 2
-                    anchors.rightMargin: 2
+                    insetTop: 2
+                    insetBottom: 2
+                    insetLeft: 2
+                    insetRight: 2
                     // The pre-highlighted first result and plain hover share
                     // one layer: Win11 only ever has one "current" row here.
                     hovered: rowButton.hovered || resultRow.current
