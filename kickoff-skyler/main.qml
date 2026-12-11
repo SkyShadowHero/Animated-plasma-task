@@ -89,6 +89,14 @@ PlasmoidItem {
     readonly property bool menuOpen: separateWin11Menu ? win11MenuOpen : expanded
 
     onSeparateWin11MenuChanged: {
+        // The global shortcut (Super) emits Plasmoid.activated(). By default
+        // Plasma turns that into an `expanded` toggle, which would pop the
+        // shell's (empty) AppletPopup in this mode. Disable that auto-toggle
+        // and handle the shortcut ourselves in onActivated below. Classic mode
+        // keeps Plasma's native expanded toggling.
+        // NOTE: expanded / activationTogglesExpanded are properties of the
+        // PlasmoidItem root (kickoff), not of the Plasmoid attached property.
+        kickoff.activationTogglesExpanded = !separateWin11Menu;
         if (separateWin11Menu) {
             // The shell's AppletPopup and the separate window are exclusive.
             expanded = false;
@@ -974,6 +982,41 @@ PlasmoidItem {
         id: processRunner
     }
 
+    // Global shortcuts (Super / Alt+F1) emit Plasmoid.activated(). In the
+    // separate Win11 window mode the shell's AppletPopup is deliberately empty
+    // (see emptyRepresentationComponent), so we disabled Plasma's automatic
+    // expanded toggle there (see onSeparateWin11MenuChanged) and drive the real
+    // menu window straight from this signal. Classic mode keeps Plasma's native
+    // behaviour, so skip it here.
+    // The global shortcut emits Plasmoid.activated() (a Plasma::Applet signal),
+    // so this Connections must target the Plasmoid attached property.
+    Connections {
+        target: Plasmoid
+        function onActivated(): void {
+            if (!kickoff.separateWin11Menu) {
+                return;
+            }
+            if (kickoff.menuOpen) {
+                kickoff.closeMenu();
+            } else {
+                kickoff.openMenu();
+            }
+        }
+    }
+
+    // `expanded` lives on the PlasmoidItem root (kickoff), not on Plasmoid.
+    // Whatever toggles it (framework default on global shortcut, stale state),
+    // the shell AppletPopup is an empty Item in this mode and must never show —
+    // otherwise it steals focus and the real window auto-closes on deactivate.
+    Connections {
+        target: kickoff
+        function onExpandedChanged(): void {
+            if (kickoff.separateWin11Menu && kickoff.expanded) {
+                kickoff.expanded = false;
+            }
+        }
+    }
+
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
             text: i18nc("@action:inmenu launches kmenuedit", "Edit Applications…") // qmllint disable unqualified
@@ -984,7 +1027,12 @@ PlasmoidItem {
     ]
 
     Component.onCompleted: {
-        Plasmoid.activationTogglesExpanded = true
+        kickoff.activationTogglesExpanded = !kickoff.separateWin11Menu
+        // Clear any stale expanded/empty-popup state left over from a previous
+        // setup so the shell popup can't shadow the real Win11 window.
+        if (separateWin11Menu) {
+            kickoff.expanded = false;
+        }
         win11ResizeOverlay = win11ResizeOverlayComponent.createObject(win11MenuWindow.contentItem)
     }
 } // root
