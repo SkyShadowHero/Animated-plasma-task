@@ -42,7 +42,7 @@ jobs:
             libksysguard-dev plasma-workspace-dev
 
       - name: Build .deb
-        run: tools/build-deb.sh
+        run: bash tools/build-deb.sh
 
       - name: Upload .deb
         uses: actions/upload-artifact@v4
@@ -74,7 +74,7 @@ jobs:
             libksysguard-devel plasma-workspace-devel
 
       - name: Build .rpm
-        run: tools/build-rpm.sh
+        run: bash tools/build-rpm.sh
 
       - name: Upload .rpm
         uses: actions/upload-artifact@v4
@@ -112,7 +112,7 @@ jobs:
 
       - name: Build .pkg.tar.zst
         # makepkg refuses to run as root, so use the unprivileged builder user.
-        run: runuser -u builder -- env HOME=/home/builder "$GITHUB_WORKSPACE/tools/build-arch.sh"
+        run: runuser -u builder -- env HOME=/home/builder bash "$GITHUB_WORKSPACE/tools/build-arch.sh"
 
       - name: Upload .pkg.tar.zst
         uses: actions/upload-artifact@v4
