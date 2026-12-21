@@ -20,8 +20,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    name: Verify VERSION matches tag
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag against VERSION
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(<VERSION)"
+          tag="${GITHUB_REF_NAME}"
+          if [[ "$tag" != "$version" ]]; then
+            echo "::error::Tag '$tag' does not match VERSION '$version'"
+            exit 1
+          fi
+          if [[ ! -f "release-notes/${tag}.md" ]]; then
+            echo "::error::Missing release notes: release-notes/${tag}.md"
+            exit 1
+          fi
+          echo "Tag $tag matches VERSION $version"
+
   deb:
     name: DEB (Ubuntu 26.04 / amd64)
+    needs: verify
     runs-on: ubuntu-26.04
     env:
       DEBIAN_FRONTEND: noninteractive
@@ -53,6 +75,7 @@ jobs:
 
   rpm:
     name: RPM (Fedora 43 / x86_64)
+    needs: verify
     runs-on: ubuntu-26.04
     container: fedora:43
     steps:
@@ -85,6 +108,7 @@ jobs:
 
   arch:
     name: Arch (.pkg.tar.zst / x86_64)
+    needs: verify
     runs-on: ubuntu-26.04
     container: archlinux:base-devel
     steps:
@@ -97,13 +121,18 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install build dependencies
+        # Full PKGBUILD depends + makedepends: makepkg validates runtime
+        # dependencies even when no --syncdeps is passed, and the container
+        # has no desktop profile to pull the runtime-only packages in.
         run: |
           pacman -S --needed --noconfirm \
             base-devel fakeroot zstd gettext cmake extra-cmake-modules \
             qt6-base qt6-declarative \
-            ki18n knotifications kservice kwindowsystem kconfig kio kitemmodels \
-            libplasma plasma-activities plasma-activities-stats libksysguard \
-            plasma-workspace
+            plasma-workspace plasma5support libplasma plasma-activities \
+            plasma-activities-stats libksysguard \
+            kservice ki18n knotifications kiconthemes ksvg kio krunner \
+            kdeclarative kcoreaddons kconfig kwindowsystem kglobalaccel \
+            kcmutils kitemmodels kirigami kirigami-addons kpipewire plasma-pa
 
       - name: Prepare non-root builder
         run: |
@@ -129,6 +158,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
       - name: Download packages
         uses: actions/download-artifact@v4
         with:
@@ -146,9 +177,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="${GITHUB_REF_NAME}"
+          notes_file="release-notes/${tag}.md"
+          if [[ ! -f "$notes_file" ]]; then
+            echo "::error::Missing release notes: $notes_file"
+            exit 1
+          fi
+
           if gh release view "$tag" >/dev/null 2>&1; then
-            # Keep any hand-written bilingual release notes; just refresh assets.
             gh release upload "$tag" dist/* --clobber
+            gh release edit "$tag" --notes-file "$notes_file"
           else
-            gh release create "$tag" dist/* --title "$tag" --generate-notes
+            gh release create "$tag" dist/* --title "$tag" --notes-file "$notes_file"
           fi
