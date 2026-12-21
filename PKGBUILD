@@ -49,6 +49,9 @@ source=(
 # ${pkgver} tag exists upstream to replace SKIP with the real checksum.
 sha256sums=('SKIP')
 
+# Do not emit a separate -debug package: releases ship only the applet package.
+options=('!debug')
+
 build() {
     cmake -B build -S "${_pkgname}-${pkgver}" \
         -DCMAKE_BUILD_TYPE=None \
