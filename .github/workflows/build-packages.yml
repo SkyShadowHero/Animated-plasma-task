@@ -103,7 +103,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rpm-fedora-x86_64
-          path: build-rpm/RPMS/*/*.rpm
+          # No directory wildcard before the filename: upload-artifact keeps
+          # the hierarchy after the first wildcard, so `RPMS/*/*.rpm` would
+          # land as `x86_64/foo.rpm` instead of a flat file.
+          path: build-rpm/RPMS/x86_64/*.rpm
           if-no-files-found: error
 
   arch:
@@ -169,6 +172,10 @@ jobs:
       - name: Generate checksums
         run: |
           cd dist
+          # Defensive: flatten any artifact that was stored in a subdirectory
+          # so `gh release upload dist/*` can pick it up as well.
+          find . -mindepth 2 -type f -exec mv -n {} . \;
+          find . -mindepth 1 -type d -empty -delete
           sha256sum *.deb *.rpm *.pkg.tar.zst > SHA256SUMS
           cat SHA256SUMS
 
