@@ -87,7 +87,9 @@ T.Page {
         anchors.bottom: parent.bottom
         anchors.rightMargin: -Math.round(implicitWidth / 4)
         anchors.bottomMargin: -Math.round(implicitWidth / 4)
-        implicitWidth: Math.round(Math.min(parent.width, parent.height) * 0.5)
+        // Slightly smaller than the classic delegates' 0.5 ratio: the Win11
+        // card icon is already large, so a half-size badge looks oversized.
+        implicitWidth: Math.round(Math.min(parent.width, parent.height) * 0.36)
         implicitHeight: implicitWidth
         source: "flatpak-discover"
         fallback: "folder-flatpak"
