@@ -224,6 +224,8 @@ T.Page {
             letterSheet.sheetOpen = false;
             root.contentScale = 1;
             root.contentOpacity = 1;
+            root.pageScale = 1;
+            root.pageOpacity = 1;
             root.pickerActive = false;
             // A grouping swap caught mid-flight would leave the drawer faded
             // out; settle it on the mode that was actually chosen.
@@ -242,8 +244,9 @@ T.Page {
                 suppressTextSwitch = false;
             } else {
                 // Always open on the Home page, even if the last session was
-                // left on All apps or an empty search result.
-                root.showHome();
+                // left on All apps or an empty search result. Reset instantly:
+                // opening the launcher must not replay a page transition.
+                root.resetToHome();
                 // ...and always at its top. The applet is only hidden between
                 // opens, so the page keeps the scroll offset it had when it was
                 // closed; Win11 starts at the top every single time.
@@ -277,22 +280,111 @@ T.Page {
         }
     }
 
-    // Every page change goes through the same shrink/fade. The stack view's
-    // own slide transition is disabled (see its replaceEnter/Exits), so this
-    // is the only motion the user sees.
+    // Every page change goes through the same shrink/fade, except the Recent
+    // page, which slides.
     function zoomToPage(component): void {
-        if (pageZoomAnim.running) {
+        if (pageZoomAnim.running || slideRunning || stackView.busy) {
             return;
         }
         root.pageSwitchTarget = component;
         pageZoomAnim.restart();
     }
 
+    // Horizontal slide for the Recent page. A snapshot of the outgoing page
+    // slides out while the new page (already the current item, so it takes
+    // input and hover normally) slides in — both pages move at once and
+    // nothing fades. This is done with plain transforms instead of StackView's
+    // replace transition: that transition swallowed hover events and forced
+    // offscreen group-opacity passes, which is what made the old slide stutter.
+    function slideToPage(component, forward): void {
+        if (pageZoomAnim.running || slideRunning || stackView.busy) {
+            return;
+        }
+        slideRunning = true;
+        // Hide the page's scrollbar for the duration of the switch so it is
+        // not baked into the outgoing snapshot and does not flash on the
+        // incoming page. The bar's opacity Behavior is disabled while
+        // pageSwitching is set, so this takes effect instantly — no delay
+        // before the slide starts.
+        root.pageSwitching = true;
+        const distance = Math.max(1, Math.round(stackView.width));
+        const dir = forward ? 1 : -1;
+        const start = function(ghostResult) {
+            if (!root.slideRunning) {
+                return;
+            }
+            // Recent is pushed on top of Home instead of replacing it: the
+            // Home item (pinned tiles, recent strip, All apps drawer) is heavy
+            // to rebuild, and recreating it on the way back stalled the first
+            // frames of the return slide. With push/pop Home stays alive
+            // underneath and the return is as smooth as the entry.
+            if (forward) {
+                stackView.push(component);
+            } else if (stackView.depth > 1) {
+                stackView.pop();
+            } else {
+                stackView.replace(component);
+            }
+            slideGhostResult = ghostResult;
+            if (ghostResult) {
+                slideGhost.source = ghostResult.url;
+                slideGhostLayer.shift = 0;
+                slideGhostLayer.visible = true;
+            } else {
+                slideGhostLayer.visible = false;
+            }
+            root.slideGhostTargetShift = -dir * distance;
+            root.pageShift = dir * distance;
+            pageSlideAnim.restart();
+        };
+        const oldItem = stackView.currentItem;
+        if (oldItem) {
+            oldItem.grabToImage(function(result) {
+                start(result || null);
+            });
+        } else {
+            start(null);
+        }
+    }
+    property bool pageSwitching: false
+    property bool pageSlideForward: true
+    property bool slideRunning: false
+    property real pageShift: 0
+    property real slideGhostTargetShift: 0
+    property var slideGhostResult: null
+
     function showHome(): void {
         if (stackView.currentItem && stackView.currentItem.objectName === "win11Home") {
             return;
         }
-        zoomToPage(homeComponent);
+        // Returning from Recent mirrors its entry: a horizontal slide, not
+        // the shrink/grow used by the other pages.
+        if (stackView.currentItem && stackView.currentItem.objectName === "win11Recent") {
+            slideToPage(homeComponent, false);
+        } else {
+            zoomToPage(homeComponent);
+        }
+    }
+
+    // Reset to Home without any transition. Used when the menu opens, so a
+    // session left on another page does not replay the page animation.
+    function resetToHome(): void {
+        pageZoomAnim.stop();
+        pageSlideAnim.stop();
+        slideRunning = false;
+        pageSwitching = false;
+        root.pageShift = 0;
+        root.pageScale = 1;
+        root.pageOpacity = 1;
+        slideGhostLayer.visible = false;
+        slideGhost.source = "";
+        slideGhostResult = null;
+        if (stackView.depth > 1) {
+            stackView.pop();
+        }
+        if (!stackView.currentItem || stackView.currentItem.objectName !== "win11Home") {
+            stackView.replace(homeComponent);
+        }
     }
 
     function showAllApps(): void {
@@ -309,7 +401,7 @@ T.Page {
         suppressTextSwitch = true;
         searchFieldItem.text = "";
         suppressTextSwitch = false;
-        zoomToPage(recentComponent);
+        slideToPage(recentComponent, true);
     }
 
     function showSearch(): void {
@@ -352,7 +444,7 @@ T.Page {
         // With the focus on the page the popup's own CloseOnEscape never sees
         // the key, so closing has to be handled here as well.
         if (event.key === Qt.Key_Escape) {
-            kickoff.closeMenu();
+            root.handleEscape();
             event.accepted = true;
             return;
         }
@@ -362,6 +454,16 @@ T.Page {
             root.focusSearchField(ch);
             event.accepted = true;
         }
+    }
+
+    // Escape walks back out of the launcher one step at a time: the Recent
+    // page returns to Home first, and only a second Escape closes the menu.
+    function handleEscape(): void {
+        if (stackView.currentItem && stackView.currentItem.objectName === "win11Recent") {
+            root.showHome();
+            return;
+        }
+        kickoff.closeMenu();
     }
 
     function focusSearchField(seedText): void {
@@ -478,9 +580,9 @@ T.Page {
     // the instant the sheet comes up.
     property bool pickerActive: false
 
-    // Page-switch zoom (Home / All apps / Recent / Search): the outgoing page
-    // shrinks to 0.8 and fades out, the new one grows back in — the same
-    // gesture the All apps grouping swap uses.
+    // Page-switch zoom (Home / All apps / Search): the outgoing page shrinks
+    // to 0.8 and fades out, the new one grows back in — the same gesture the
+    // All apps grouping swap uses.
     property real pageScale: 1
     property real pageOpacity: 1
     property Component pageSwitchTarget: null
@@ -524,7 +626,7 @@ T.Page {
                     if (text.length > 0) {
                         text = "";
                     } else {
-                        kickoff.closeMenu();
+                        root.handleEscape();
                     }
                 }
                 // Return launches whatever is highlighted — the first result
@@ -554,16 +656,32 @@ T.Page {
             initialItem: homeComponent
             // Driven by pageZoomAnim instead of the stack view's slide: the
             // whole page area shrinks and fades on every page change.
+            clip: true
             opacity: root.pageOpacity
-            transform: Scale {
-                origin.x: stackView.width / 2
-                origin.y: stackView.height / 2
-                xScale: root.pageScale
-                yScale: root.pageScale
-            }
-            // No built-in slide/fade: pageZoomAnim owns the transition.
+            // Page changes are animated by pageZoomAnim / pageSlideAnim, so
+            // StackView's own replace transition stays empty. Keeping it out
+            // of the way also avoids a Qt transition bug that dropped hover
+            // events and made the page slide stutter.
+            transform: [
+                Scale {
+                    origin.x: stackView.width / 2
+                    origin.y: stackView.height / 2
+                    xScale: root.pageScale
+                    yScale: root.pageScale
+                },
+                Translate {
+                    x: root.pageShift
+                }
+            ]
             replaceEnter: Transition {}
             replaceExit: Transition {}
+            // Recent is pushed over Home so Home survives the round trip; all
+            // page motion is owned by pageZoomAnim / pageSlideAnim, so the
+            // stack's own push/pop transitions stay empty too.
+            pushEnter: Transition {}
+            pushExit: Transition {}
+            popEnter: Transition {}
+            popExit: Transition {}
         }
 
         Rectangle {
@@ -678,7 +796,6 @@ T.Page {
         id: cluster
         readonly property int buttonSize: Math.round(root.u * 1.7)
         readonly property int iconSize: Math.round(root.u * 0.9)
-        readonly property int menuWidth: Math.round(root.u * 11)
 
         // favoriteId strings Kicker.SystemModel uses; ConfigGeneral's presets
         // use the same ones. Order matters: it is the button order on screen.
@@ -687,10 +804,6 @@ T.Page {
 
         property var surfaceActions: []
         property var overflowActions: []
-        // Milliseconds timestamp of the last time the overflow flyout closed.
-        // A press on the ellipsis dismisses the flyout before the click is
-        // delivered, so the click needs to know it was a dismissal.
-        property double lastCloseTime: 0
 
         implicitWidth: buttonRow.implicitWidth
         implicitHeight: buttonSize
@@ -831,31 +944,15 @@ T.Page {
                 background: FluentHighlight {
                     hovered: overflowButton.hovered
                     pressed: overflowButton.down
-                    selected: powerMenu.opened
+                    selected: powerMenu.status === PlasmaExtras.Menu.Open || overflowButton.down
                     radius: width / 2
                     flatStates: true
                 }
-                // Toggle without replaying the entrance animation. The flyout
-                // closes on press-outside, and the press that lands on this
-                // button counts as outside — so by the time onClicked runs the
-                // menu is already closed and a naive open() played the spring
-                // a second time. Remember when the flyout closed and treat any
-                // click that lands immediately after as the dismissal it
-                // already was.
-                onPressedChanged: {
-                    if (overflowButton.pressed && powerMenu.opened) {
-                        powerMenu.close();
-                    }
-                }
-                onClicked: {
-                    if (powerMenu.opened) {
-                        powerMenu.close();
-                        return;
-                    }
-                    if (Date.now() - cluster.lastCloseTime < 300) {
-                        return;
-                    }
-                    powerMenu.open();
+                // Use the platform Plasma menu, exactly like the classic
+                // LeaveButtons row, instead of a self-drawn flyout.
+                onPressed: {
+                    powerMenu.visualParent = overflowButton;
+                    powerMenu.openRelative();
                 }
                 FluentToolTip {
                     visible: parent.hovered
@@ -864,155 +961,42 @@ T.Page {
             }
         }
 
-        // A Fluent flyout instead of the Plasma platform menu: rounded card,
-        // hairline edge and the same translucent state layer everywhere else.
-        // It sits above the footer and opens upward from the ellipsis button.
-        T.Popup {
+        Instantiator {
+            model: cluster.overflowActions
+            delegate: PlasmaExtras.MenuItem {
+                required property var modelData
+                text: String(modelData.label ?? "")
+                icon: modelData.decoration ?? null
+                onClicked: cluster.trigger(modelData)
+            }
+            onObjectAdded: (index, object) => powerMenu.addMenuItem(object)
+            onObjectRemoved: (index, object) => powerMenu.removeMenuItem(object)
+        }
+
+        PlasmaExtras.Menu {
             id: powerMenu
-            z: 10
-            width: cluster.menuWidth
-            height: powerMenuContent.implicitHeight + 2 * FluentStyle.spacingXSmall
-            // WinUI flyouts keep a 4px gutter between the card edge and the
-            // first / last row, which is what the rounded wash insets into.
-            padding: FluentStyle.spacingXSmall
-            modal: false
-            // Recorded on the tick `opened` drops, which is the press that
-            // dismissed it — before the button's click handler runs.
-            onOpenedChanged: {
-                if (!powerMenu.opened) {
-                    cluster.lastCloseTime = Date.now();
-                }
-            }
-            focus: true
-            closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutside
-            // Live inside the card, not in the window overlay. The overlay
-            // belongs to the applet dialog window, whose origin is offset from
-            // the card's content area, so mapping the button into it put the
-            // flyout in the wrong corner.
-            //
-            // The parent is the page itself, not its `contentItem`: that
-            // content item is a ColumnLayout, and a Layout lays out every
-            // child item it finds — the flyout's own content item included —
-            // so on the next relayout the flyout was re-flowed into the
-            // column. The page is a plain Control, so the position assigned
-            // here stays put.
-            parent: root
-            // Gap between the ellipsis's top edge and the flyout's bottom edge.
-            // WinUI's is 4px, but that leaves the flyout sitting right on the
-            // footer; opening it a little higher keeps it clear of the power
-            // buttons while still reading as anchored to the ellipsis.
-            readonly property int cornerGutter: FluentStyle.spacingMedium
-
-            // Offset of the ellipsis's top-left corner inside the page,
-            // accumulated by hand instead of with mapToItem(). The loop reads
-            // the x / y of every item on the way, which is what makes the
-            // bindings below depend on the footer's layout: mapToItem() does
-            // the same walk in C++ and files no dependency at all, so a
-            // mapping on its own is evaluated once and then cached — the
-            // flyout then keeps the position it had when the card was a
-            // different height, which is exactly the drift after a resize.
-            function cornerOffset(horizontal) {
-                let offset = 0;
-                let node = overflowButton;
-                while (node && node !== parent) {
-                    offset += horizontal ? node.x : node.y;
-                    node = node.parent;
-                }
-                return offset;
-            }
-
-            x: {
-                if (!parent) {
-                    return 0;
-                }
-                const cardWidth = parent.width;
-                // Right edges line up with the ellipsis, so the flyout sits in
-                // the corner instead of centring on it.
-                const wanted = cornerOffset(true) + overflowButton.width - width;
-                return Math.max(FluentStyle.spacingSmall,
-                                Math.min(wanted, cardWidth - width - FluentStyle.spacingSmall));
-            }
-            y: {
-                if (!parent) {
-                    return 0;
-                }
-                const cardHeight = parent.height;
-                // Measured from the bottom edge up. The footer is pinned to
-                // that edge, so the gap under the ellipsis is a constant of
-                // the layout, while the button's distance from the top grows
-                // and shrinks with the window. Building the position from the
-                // bottom therefore keeps the flyout glued to the corner at any
-                // height: card bottom → gap → ellipsis → gutter → flyout.
-                const gapBelowButton = Math.max(0,
-                    cardHeight - (cornerOffset(false) + overflowButton.height));
-                return Math.max(FluentStyle.spacingSmall,
-                                cardHeight - gapBelowButton
-                                - overflowButton.height - cornerGutter - height);
-            }
-            // The flyout grows from the ellipsis corner, so BottomRight is
-            // the anchor when it opens upward (the common case).
-            transformOrigin: Item.BottomRight
-            // Fluent flyout entrance: a short fade plus a barely-there scale
-            // from 96%. No spring, no overshoot — WinUI surfaces appear, they
-            // do not bounce.
-            enter: Transition {
-                ParallelAnimation {
-                    NumberAnimation {
-                        property: "opacity"; from: 0; to: 1
-                        duration: FluentStyle.durationNormal; easing.type: Easing.OutCubic
-                    }
-                    NumberAnimation {
-                        property: "scale"; from: 0.96; to: 1
-                        duration: FluentStyle.durationNormal; easing.type: Easing.OutCubic
-                    }
-                }
-            }
-            exit: Transition {
-                ParallelAnimation {
-                    NumberAnimation {
-                        property: "opacity"; from: 1; to: 0
-                        duration: FluentStyle.durationFast; easing.type: Easing.InQuad
-                    }
-                    NumberAnimation {
-                        property: "scale"; from: 1; to: 0.98
-                        duration: FluentStyle.durationFast; easing.type: Easing.InQuad
-                    }
-                }
-            }
-            background: FluentFlyoutSurface {}
-            contentItem: Column {
-                id: powerMenuContent
-                spacing: 0
-                Repeater {
-                    model: cluster.overflowActions
-                    delegate: FluentMenuItem {
-                        required property var modelData
-                        required property int index
-                        // Width comes from the popup, not from the Column: a
-                        // Column sizes itself to its children, so binding the
-                        // children back to it would be circular.
-                        width: powerMenu.availableWidth
-                        text: String(modelData.label ?? "")
-                        iconSource: String(modelData.decoration ?? "")
-                        onClicked: {
-                            powerMenu.close();
-                            cluster.trigger(modelData);
-                        }
-                    }
+            placement: {
+                switch (Plasmoid.location) {
+                case PlasmaCore.Types.LeftEdge:
+                case PlasmaCore.Types.RightEdge:
+                case PlasmaCore.Types.TopEdge:
+                    return PlasmaExtras.Menu.BottomPosedRightAlignedPopup;
+                case PlasmaCore.Types.BottomEdge:
+                default:
+                    return PlasmaExtras.Menu.TopPosedRightAlignedPopup;
                 }
             }
         }
     }
 
-    // ── Right-click action menu (self-drawn Fluent flyout) ──────────────
+    // ── Right-click action menu ─────────────────────────────────────────
     // Kicker's model already carries the action list the classic delegate
     // shows (Add to Desktop, Edit Application, …). We merge in the
-    // add/remove-favourite action and render everything as our own popup so
-    // it matches the power flyout instead of using the platform menu.
+    // add/remove-favourite action and show it through the platform Plasma
+    // menu, the same one the classic delegate uses.
     property var actionEntries: []
     property var actionModel: null
     property int actionRow: -1
-    property Item actionAnchor: null
 
     function flattenActions(list) {
         const out = [];
@@ -1073,159 +1057,43 @@ T.Page {
         root.actionEntries = entries;
         root.actionModel = model;
         root.actionRow = row;
-        root.actionAnchor = anchor;
-        appActionMenu.openAt(x, y);
+        appActionMenu.visualParent = anchor;
+        appActionMenu.open(x, y);
     }
 
-    T.Popup {
+    Instantiator {
+        active: root.actionEntries.length > 0
+        model: root.actionEntries
+        delegate: PlasmaExtras.MenuItem {
+            id: actionMenuItem
+            required property var modelData
+            readonly property bool isTitle: modelData.type === "title"
+            text: String(modelData.text ?? "")
+            enabled: modelData.type !== "title" && (modelData.enabled ?? true)
+            separator: modelData.type === "separator"
+            section: actionMenuItem.isTitle
+            icon: modelData.icon ?? null
+            checkable: modelData.checkable ?? false
+            checked: modelData.checked ?? false
+            onClicked: {
+                const triggered = Tools.triggerAction(
+                    root.actionModel,
+                    root.actionRow,
+                    modelData.actionId,
+                    modelData.actionArgument
+                );
+                if (triggered && kickoff.hideOnWindowDeactivate) {
+                    kickoff.closeMenu();
+                }
+            }
+        }
+        onObjectAdded: (index, object) => appActionMenu.addMenuItem(object)
+        onObjectRemoved: (index, object) => appActionMenu.removeMenuItem(object)
+    }
+
+    PlasmaExtras.Menu {
         id: appActionMenu
-        z: 10
-        width: Math.round(root.u * 12)
-        height: appActionContent.implicitHeight + 2 * FluentStyle.spacingXSmall
-        padding: FluentStyle.spacingXSmall
-        modal: false
-        focus: true
-        closePolicy: T.Popup.CloseOnEscape | T.Popup.CloseOnPressOutside
-        parent: QQC2.Overlay.overlay
-        transformOrigin: Item.TopLeft
-
-        property real localX: 0
-        property real localY: 0
-
-        function openAt(px, py) {
-            localX = px;
-            localY = py;
-            // `opened` is read-only on Qt 6 Popup; use the imperative API.
-            open();
-        }
-
-        x: {
-            if (!parent || !root.actionAnchor) {
-                return 0;
-            }
-            const p = root.actionAnchor.mapToItem(parent, localX, localY);
-            const maxX = Math.max(FluentStyle.spacingLarge, parent.width - width - FluentStyle.spacingLarge);
-            return Math.min(Math.max(FluentStyle.spacingLarge, p.x), maxX);
-        }
-        y: {
-            if (!parent || !root.actionAnchor) {
-                return 0;
-            }
-            const p = root.actionAnchor.mapToItem(parent, localX, localY);
-            if (p.y + height > parent.height - FluentStyle.spacingLarge) {
-                // Flip above the pointer when the menu would run off-screen.
-                return Math.max(FluentStyle.spacingLarge, p.y - height);
-            }
-            return Math.min(p.y, Math.max(FluentStyle.spacingLarge,
-                                         parent.height - height - FluentStyle.spacingLarge));
-        }
-
-        enter: Transition {
-            ParallelAnimation {
-                NumberAnimation {
-                    property: "opacity"; from: 0; to: 1
-                    duration: FluentStyle.durationNormal; easing.type: Easing.OutCubic
-                }
-                NumberAnimation {
-                    property: "scale"; from: 0.96; to: 1
-                    duration: FluentStyle.durationNormal; easing.type: Easing.OutCubic
-                }
-            }
-        }
-        exit: Transition {
-            ParallelAnimation {
-                NumberAnimation {
-                    property: "opacity"; from: 1; to: 0
-                    duration: FluentStyle.durationFast; easing.type: Easing.InQuad
-                }
-                NumberAnimation {
-                    property: "scale"; from: 1; to: 0.98
-                    duration: FluentStyle.durationFast; easing.type: Easing.InQuad
-                }
-            }
-        }
-
-        background: FluentFlyoutSurface {}
-
-        contentItem: Column {
-            id: appActionContent
-            // Bind to the popup's inner width instead of implicitWidth: the
-            // rows bind their width back to this, so an implicitWidth would
-            // be a circular binding.
-            width: appActionMenu.availableWidth
-            spacing: 0
-            Repeater {
-                model: root.actionEntries
-                delegate: Item {
-                    id: actionEntry
-                    required property var modelData
-                    required property int index
-                    readonly property bool isSeparator: modelData.type === "separator"
-                    readonly property bool isTitle: modelData.type === "title"
-                    readonly property bool isAction: !isSeparator && !isTitle
-                    width: appActionContent.width
-                    height: isSeparator
-                        // A bare hairline: the rows above and below already
-                        // carry their own padding, so giving the rule a slot
-                        // of its own doubled the gap it was meant to divide.
-                        ? FluentStyle.strokeWidth
-                        : isTitle
-                            ? Math.round(root.u * 1.6)
-                            : actionRowItem.implicitHeight
-
-                    Rectangle {
-                        visible: actionEntry.isSeparator
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.leftMargin: FluentStyle.spacingLarge
-                        anchors.rightMargin: FluentStyle.spacingLarge
-                        anchors.verticalCenter: parent.verticalCenter
-                        height: FluentStyle.strokeWidth
-                        color: FluentStyle.divider
-                    }
-
-                    Text {
-                        visible: actionEntry.isTitle
-                        anchors.left: parent.left
-                        // Lines up with the labels below it: the flyout's own
-                        // 4px gutter plus the row's 12px padding.
-                        anchors.leftMargin: FluentStyle.spacingLarge
-                        anchors.right: parent.right
-                        anchors.rightMargin: FluentStyle.spacingLarge
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: actionEntry.modelData.text ?? ""
-                        font.family: Kirigami.Theme.defaultFont.family
-                        font.weight: Font.Medium
-                        font.pointSize: Math.max(1, Kirigami.Theme.defaultFont.pointSize - 1)
-                        color: FluentStyle.textSecondary
-                        elide: Text.ElideRight
-                    }
-
-                    FluentMenuItem {
-                        id: actionRowItem
-                        visible: actionEntry.isAction
-                        width: actionEntry.width
-                        text: String(actionEntry.modelData.text ?? "")
-                        iconSource: String(actionEntry.modelData.icon ?? "")
-                        enabled: actionEntry.modelData.enabled ?? true
-                        showCheck: actionEntry.modelData.checkable === true
-                                   && actionEntry.modelData.checked === true
-                        onClicked: {
-                            const triggered = Tools.triggerAction(
-                                root.actionModel,
-                                root.actionRow,
-                                actionEntry.modelData.actionId,
-                                actionEntry.modelData.actionArgument
-                            );
-                            appActionMenu.close();
-                            if (triggered && kickoff.hideOnWindowDeactivate) {
-                                kickoff.closeMenu();
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        placement: PlasmaExtras.Menu.BottomPosedLeftAlignedPopup
     }
 
     // ── Grouping swap ───────────────────────────────────────────────────
@@ -1272,6 +1140,74 @@ T.Page {
     }
 
 
+    // Snapshot of the outgoing page, shown over the stack while it slides out.
+    // It is a plain texture and takes no input, so hover and clicks reach the
+    // incoming page underneath immediately.
+    Item {
+        id: slideGhostLayer
+        parent: root
+        // Offset of the stack view inside the page, accumulated by hand.
+        // mapToItem() is wrong twice here: it maps through the stack view's
+        // own slide translate (so the snapshot's x cancelled the slide), and
+        // it registers no binding dependency, so the mapping was cached as
+        // (0, 0) from before the first layout pass and pinned the snapshot to
+        // the top of the card — over the search box. Reading x / y on every
+        // item up the chain keeps the binding live across layouts.
+        x: {
+            let offset = 0;
+            let node = stackView;
+            while (node && node !== root) {
+                offset += node.x;
+                node = node.parent;
+            }
+            return offset;
+        }
+        y: {
+            let offset = 0;
+            let node = stackView;
+            while (node && node !== root) {
+                offset += node.y;
+                node = node.parent;
+            }
+            return offset;
+        }
+        width: stackView.width
+        height: stackView.height
+        visible: false
+        enabled: false
+        z: 50
+        property real shift: 0
+        transform: Translate { x: slideGhostLayer.shift }
+        Image {
+            id: slideGhost
+            anchors.fill: parent
+            fillMode: Image.Stretch
+            smooth: true
+        }
+    }
+
+    // Recent slide: the outgoing snapshot and the incoming page travel
+    // together across the full page width. Only transforms are animated, so
+    // there is no opacity offscreen pass and no pause in the middle.
+    ParallelAnimation {
+        id: pageSlideAnim
+        NumberAnimation {
+            target: root; property: "pageShift"; to: 0
+            duration: 360; easing.type: Easing.OutCubic
+        }
+        NumberAnimation {
+            target: slideGhostLayer; property: "shift"; to: root.slideGhostTargetShift
+            duration: 360; easing.type: Easing.OutCubic
+        }
+        onFinished: {
+            root.slideRunning = false;
+            root.pageSwitching = false;
+            slideGhostLayer.visible = false;
+            slideGhost.source = "";
+            root.slideGhostResult = null;
+        }
+    }
+
     // Page-switch shrink: sink the current page to 0.8 and fade it out, swap
     // the page while nothing is visible, then grow the new one back.
     SequentialAnimation {
@@ -1289,6 +1225,11 @@ T.Page {
         ScriptAction {
             script: {
                 if (root.pageSwitchTarget) {
+                    // Collapse any pushed Recent page first so the stack never
+                    // accumulates duplicate Home items behind the new page.
+                    if (stackView.depth > 1) {
+                        stackView.pop();
+                    }
                     stackView.replace(root.pageSwitchTarget);
                 }
             }
@@ -1502,6 +1443,10 @@ T.Page {
                         height: Math.round(root.u * 2.9)
                         enabled: letterChip.available
                         hoverEnabled: true
+                        scale: letterChip.down ? 0.9 : 1
+                        Behavior on scale {
+                            NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+                        }
                         // Same mask as a tile / letter row, not a separate
                         // state-layer wash: the sheet has no surface of its
                         // own, so the hover feedback has to come from the one
@@ -1591,6 +1536,10 @@ T.Page {
         width: parent ? parent.width : 0
         implicitHeight: Math.round(root.u * 1.9) + topSpace
         height: implicitHeight
+        scale: categoryMouse.pressed ? 0.98 : 1
+        Behavior on scale {
+            NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+        }
 
         // Same interactive heading as a letter row: full width, shared hover
         // mask, hand cursor — clicking it opens the jump sheet, which in this
@@ -1661,6 +1610,11 @@ T.Page {
 
         implicitHeight: Math.round(u * 1.9) + topSpace
         width: parent ? parent.width : 0
+        scale: header.hasAction
+            && (headerMouse.pressed || actionButton.down || iconActionButton.down) ? 0.98 : 1
+        Behavior on scale {
+            NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+        }
 
         // Headers with an action are clickable across the whole row, not
         // only on the action button at the right edge. The small action
@@ -1805,6 +1759,10 @@ T.Page {
         width: parent ? parent.width : 0
         implicitHeight: Math.round(root.u * 1.8)
         height: implicitHeight
+        scale: letterMouse.pressed ? 0.98 : 1
+        Behavior on scale {
+            NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+        }
 
         TaskHoverMask {
             fullWidth: true
@@ -1835,122 +1793,6 @@ T.Page {
         }
     }
 
-    // ── Menu row (Fluent / WinUI MenuFlyoutItem) ────────────────────────
-    // A 32px row with 12px side padding, a 16px glyph 12px before the label,
-    // and a 4px-rounded state layer inset 4px from the flyout edge. There is
-    // no per-row card and no bounce: the whole interaction is one translucent
-    // wash that fades in over ~100ms, which is what makes a WinUI menu read as
-    // a quiet list instead of a stack of buttons.
-    component FluentMenuItem : T.ItemDelegate {
-        id: menuRow
-        // `text` comes from AbstractButton (it is FINAL there, so it must not
-        // be redeclared); the row simply uses it as the label.
-        property string iconSource: ""
-        property bool showCheck: false
-
-        // WinUI's control height, but never shorter than the text needs — a
-        // larger system font must not clip the row.
-        readonly property int rowHeight: Math.max(FluentStyle.controlHeight,
-            Math.round(root.u * 1.75))
-        readonly property int iconSize: Math.round(root.u * 0.9)
-        readonly property int sidePadding: FluentStyle.spacingMedium
-        readonly property int iconGap: FluentStyle.spacingMedium
-
-        width: parent ? parent.width : 0
-        implicitHeight: rowHeight
-        height: implicitHeight
-        leftPadding: menuRow.sidePadding
-        rightPadding: menuRow.sidePadding
-        // The 32px height already leaves the air the row needs, so the label
-        // is simply centred instead of being pushed down by padding.
-        topPadding: 0
-        bottomPadding: 0
-        hoverEnabled: true
-
-        background: Item {
-            Rectangle {
-                // Inset from the flyout edge: WinUI's wash is a rounded chip
-                // floating inside the menu, never a full-bleed band.
-                anchors.fill: parent
-                anchors.leftMargin: FluentStyle.spacingXSmall
-                anchors.rightMargin: FluentStyle.spacingXSmall
-                radius: FluentStyle.radiusControl
-                color: FluentStyle.stateColor(menuRow.down
-                    ? FluentStyle.alphaPressed
-                    : (menuRow.hovered ? FluentStyle.alphaHover : 0))
-                Behavior on color {
-                    ColorAnimation {
-                        duration: FluentStyle.durationFast
-                        easing.type: FluentStyle.easingSoft
-                    }
-                }
-            }
-        }
-
-        contentItem: RowLayout {
-            spacing: menuRow.iconGap
-            // Fixed cell so every label starts on the same column even when an
-            // action has no icon of its own.
-            Item {
-                Layout.preferredWidth: menuRow.iconSize
-                Layout.preferredHeight: menuRow.iconSize
-                Kirigami.Icon {
-                    visible: menuRow.iconSource.length > 0
-                    anchors.fill: parent
-                    source: menuRow.iconSource
-                    color: FluentStyle.textPrimary
-                    opacity: menuRow.enabled ? 1 : 0.4
-                    animated: false
-                    selected: false
-                }
-            }
-            Text {
-                Layout.fillWidth: true
-                text: menuRow.text
-                font.family: Kirigami.Theme.defaultFont.family
-                font.pointSize: Kirigami.Theme.defaultFont.pointSize
-                font.weight: Font.Medium
-                color: FluentStyle.textPrimary
-                opacity: menuRow.enabled ? 1 : 0.4
-                elide: Text.ElideRight
-            }
-            Kirigami.Icon {
-                visible: menuRow.showCheck
-                source: "checkmark-symbolic"
-                Layout.preferredWidth: menuRow.iconSize
-                Layout.preferredHeight: menuRow.iconSize
-                color: FluentStyle.accent
-                animated: false
-                selected: false
-            }
-        }
-    }
-
-    // ── Flyout surface ──────────────────────────────────────────────────
-    // WinUI's menu flyout card: 8px corners, an "acrylic in app" fill one
-    // step above the surface it opens over, a hairline edge, and a soft
-    // shadow. No accent bar and no outline offset.
-    component FluentFlyoutSurface : Rectangle {
-        radius: FluentStyle.radiusOverlay
-        color: FluentStyle.flyoutFill
-        border.width: FluentStyle.strokeWidth
-        border.color: FluentStyle.flyoutStroke
-        antialiasing: true
-        layer.enabled: true
-        layer.effect: MultiEffect {
-            shadowEnabled: true
-            shadowColor: "black"
-            // Softer than it started: 0.5/0.24 pooled into a black skirt along
-            // the bottom edge that was heavier than the hairline it was meant
-            // to support. The fill is opaque now, so less shadow is needed to
-            // separate the menu from the card.
-            shadowOpacity: FluentStyle.dark ? 0.36 : 0.16
-            shadowBlur: 0.5
-            shadowVerticalOffset: 3
-            shadowHorizontalOffset: 0
-        }
-    }
-
     // Shared wheel handling for every Win11 scroll surface. The classic views
     // already use Kirigami.WheelHandler with this step size; the Win11 pages
     // only had Flickable's built-in wheel flicking plus a /2 step on the tiny
@@ -1964,9 +1806,10 @@ T.Page {
 
     // ── Minimal overlay scrollbar ───────────────────────────────────────
     // Win11 does not use a Plasma scrollbar here: no track, no arrows, no
-    // frame — just a short rounded thumb that sits faintly on the edge and
-    // strengthens while the content moves or the pointer is near it. It stays
-    // 4px wide so it reads as a hint rather than a control, and it is
+    // frame — just a rounded thumb that sits on the edge. It is hidden while
+    // the content is at rest and fades in only while the content is being
+    // scrolled or the pointer reaches the right edge (or rests on the thumb).
+    // It stays 4px wide so it reads as a hint rather than a control, and it is
     // draggable for mouse users.
     component SmallScrollBar : Item {
         id: bar
@@ -1977,10 +1820,10 @@ T.Page {
             ? Math.max(0, bar.flickable.contentHeight - bar.flickable.height)
             : 0
         readonly property bool needed: bar.maxOffset > 0.5
-        // A fixed, deliberately short thumb: Win11's Start menu uses a stub
-        // that only signals "there is more below", not a proportional
-        // elevator that grows with the content.
-        readonly property int thumbLength: Math.round(root.u * 1.4)
+        // Win11's Start menu uses a short stub rather than a full-height
+        // proportional elevator, but the old 1.4u stub read as a dot; 2.6u
+        // still signals "there is more" without looking like a track.
+        readonly property int thumbLength: Math.round(root.u * 2.6)
         // Pressing the bar itself stretches the stub: a press no longer jumps
         // the view, so the pointer feedback has to come from the bar. Both
         // the height *and* the position come from this one animated value —
@@ -2002,11 +1845,39 @@ T.Page {
         implicitWidth: bar.thickness
         visible: bar.needed
 
-        // A hairline presence at rest — Win11 keeps its bar faintly visible so
-        // you can tell the list continues — that firms up on hover or while
-        // the content is moving.
-        readonly property real emphasis: ((bar.flickable && bar.flickable.movingVertically)
-            || thumbArea.containsMouse || thumbArea.pressed) ? 1.0 : 0.55
+        // "Scrolling" covers both flicking and direct contentY changes (wheel
+        // handler, thumb drag), and lingers briefly after the last change so
+        // the bar fades out only once the motion has actually settled.
+        property bool scrolling: false
+        Timer {
+            id: scrollHideTimer
+            interval: 700
+            onTriggered: bar.scrolling = false
+        }
+        Connections {
+            target: bar.flickable
+            function onContentYChanged(): void {
+                bar.scrolling = true;
+                scrollHideTimer.restart();
+            }
+            function onMovementEnded(): void {
+                scrollHideTimer.restart();
+            }
+        }
+
+        // Hidden at rest, and hidden during page switches (entering/leaving
+        // Recent) so the bar fades away before the page slides and never ends
+        // up baked into the outgoing snapshot.
+        readonly property bool revealed: bar.needed && !root.pageSwitching
+            && (bar.scrolling
+                || (bar.flickable && bar.flickable.movingVertically)
+                || revealArea.containsMouse || thumbArea.containsMouse
+                || thumbArea.pressed)
+        opacity: bar.revealed ? 1 : 0
+        Behavior on opacity {
+            enabled: !root.pageSwitching
+            NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
+        }
 
         Rectangle {
             id: thumb
@@ -2021,17 +1892,27 @@ T.Page {
             y: bar.scrollProgress * (bar.height - bar.thumbBaseHeight)
                 + bar.thumbBaseHeight / 2 - thumb.height / 2
             radius: width / 2
-            // Deeper on press, a touch lighter on hover, faint at rest.
+            // Deeper on press, a touch lighter on hover.
             color: thumbArea.pressed
                 ? (FluentStyle.dark ? Qt.rgba(1, 1, 1, 0.62) : Qt.rgba(0, 0, 0, 0.55))
                 : (FluentStyle.dark ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(0, 0, 0, 0.34))
-            opacity: bar.emphasis
             Behavior on color {
                 ColorAnimation { duration: 140; easing.type: Easing.OutCubic }
             }
-            Behavior on opacity {
-                NumberAnimation { duration: 160; easing.type: Easing.OutCubic }
-            }
+        }
+
+        // Wide hover strip along the right edge: "the pointer reached the
+        // right side" is a comfortable target instead of the 4px bar itself.
+        // No buttons are accepted, so it never steals a click from a tile.
+        MouseArea {
+            id: revealArea
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: Math.round(root.u * 1.2)
+            hoverEnabled: true
+            acceptedButtons: Qt.NoButton
+            enabled: bar.needed
         }
 
         MouseArea {
@@ -3319,11 +3200,16 @@ T.Page {
                 spacing: FluentStyle.spacingSmall
 
                 Item {
+                    id: recentHeaderRow
                     Layout.fillWidth: true
                     // Same row height and hover mask geometry as the home
                     // SectionHeader, so "Recent" hovers identically outside
                     // and inside the page.
                     implicitHeight: Math.round(root.u * 1.9)
+                    scale: (recentHeaderMouse.pressed || recentBackButton.down) ? 0.98 : 1
+                    Behavior on scale {
+                        NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+                    }
 
                     // The whole header row is a back target: clicking the
                     // arrow, the title or the empty space between them all
@@ -3471,6 +3357,10 @@ T.Page {
                     // Same row height and hover mask geometry as the home
                     // SectionHeader.
                     implicitHeight: Math.round(root.u * 1.9)
+                    scale: (allAppsHeaderMouse.pressed || backButton.down) ? 0.98 : 1
+                    Behavior on scale {
+                        NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+                    }
 
                     // Same full-row back target as the Recent page header.
                     TaskHoverMask {
