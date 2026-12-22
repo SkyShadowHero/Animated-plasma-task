@@ -148,6 +148,11 @@ msgctxt "@option:check"
 msgid "Highlight newly-installed applications"
 msgstr "突顯新安裝的應用程式"
 
+#: ConfigGeneral.qml:208
+msgctxt "@option:check"
+msgid "Show Flatpak emblem on application icons"
+msgstr "在應用程式圖示上顯示 Flatpak 徽標"
+
 #: ConfigGeneral.qml:211
 msgid "Icon hover effect"
 msgstr "圖示懸停效果"

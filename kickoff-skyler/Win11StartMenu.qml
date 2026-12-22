@@ -745,12 +745,51 @@ T.Page {
                 background: Item {}
                 contentItem: RowLayout {
                     spacing: FluentStyle.spacingSmall
-                    KirigamiComponents.Avatar {
-                        Layout.preferredWidth: Math.round(root.u * 1.5)
-                        Layout.preferredHeight: Layout.preferredWidth
-                        name: kuser.fullName
-                        source: kuser.faceIconUrl
-                        cache: false
+                    Item {
+                        readonly property int avatarSize: Math.round(root.u * 1.5)
+                        Layout.preferredWidth: avatarSize + 4
+                        Layout.preferredHeight: avatarSize + 4
+                        KirigamiComponents.Avatar {
+                            anchors.centerIn: parent
+                            width: parent.avatarSize
+                            height: width
+                            name: kuser.fullName
+                            source: kuser.faceIconUrl
+                            cache: false
+                        }
+                        // Soft accent halo + ring on hover: a gentle scale/fade
+                        // so the avatar reads as the clickable user entry
+                        // without painting a whole button background.
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: width / 2
+                            color: "transparent"
+                            border.width: 4
+                            border.color: FluentStyle.withAlpha(FluentStyle.accent, 0.22)
+                            opacity: userButton.hovered || userButton.down ? 1 : 0
+                            scale: userButton.hovered || userButton.down ? 1 : 0.9
+                            Behavior on opacity {
+                                NumberAnimation { duration: FluentStyle.durationNormal; easing.type: FluentStyle.easingSoft }
+                            }
+                            Behavior on scale {
+                                NumberAnimation { duration: FluentStyle.durationNormal; easing.type: FluentStyle.easingSoft }
+                            }
+                        }
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: width / 2
+                            color: "transparent"
+                            border.width: 2
+                            border.color: FluentStyle.accent
+                            opacity: userButton.hovered || userButton.down ? 1 : 0
+                            scale: userButton.hovered || userButton.down ? 1 : 0.9
+                            Behavior on opacity {
+                                NumberAnimation { duration: FluentStyle.durationNormal; easing.type: FluentStyle.easingSoft }
+                            }
+                            Behavior on scale {
+                                NumberAnimation { duration: FluentStyle.durationNormal; easing.type: FluentStyle.easingSoft }
+                            }
+                        }
                     }
                     PC3.Label {
                         Layout.fillWidth: true
@@ -890,7 +929,7 @@ T.Page {
         RowLayout {
             id: buttonRow
             anchors.fill: parent
-            spacing: 0
+            spacing: FluentStyle.spacingXSmall
 
             Repeater {
                 model: cluster.surfaceActions
@@ -911,6 +950,10 @@ T.Page {
                         anchors.centerIn: parent
                         animated: false
                         selected: false
+                        scale: powerButton.down ? 0.88 : 1
+                        Behavior on scale {
+                            NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+                        }
                     }
                     background: FluentHighlight {
                         hovered: powerButton.hovered
@@ -940,6 +983,10 @@ T.Page {
                     anchors.centerIn: parent
                     animated: false
                     selected: false
+                    scale: overflowButton.down ? 0.88 : 1
+                    Behavior on scale {
+                        NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
+                    }
                 }
                 background: FluentHighlight {
                     hovered: overflowButton.hovered
@@ -975,17 +1022,10 @@ T.Page {
 
         PlasmaExtras.Menu {
             id: powerMenu
-            placement: {
-                switch (Plasmoid.location) {
-                case PlasmaCore.Types.LeftEdge:
-                case PlasmaCore.Types.RightEdge:
-                case PlasmaCore.Types.TopEdge:
-                    return PlasmaExtras.Menu.BottomPosedRightAlignedPopup;
-                case PlasmaCore.Types.BottomEdge:
-                default:
-                    return PlasmaExtras.Menu.TopPosedRightAlignedPopup;
-                }
-            }
+            // The cluster sits at the bottom-right of the card, so the flyout
+            // always opens upward with its right edge aligned to the ellipsis
+            // button, whatever edge the panel is docked to.
+            placement: PlasmaExtras.Menu.TopPosedRightAlignedPopup
         }
     }
 
@@ -3011,7 +3051,7 @@ T.Page {
             function sectionY(letter: string): real {
                 for (let i = 0; i < appsCardsHost.sections.length; ++i) {
                     if (appsCardsHost.sections[i].letter === letter) {
-                        const item = contentColumn.children[i];
+                        const item = cardsRepeater.itemAt(i);
                         return item ? item.y : 0;
                     }
                 }
@@ -3023,6 +3063,7 @@ T.Page {
                 width: parent.width
                 spacing: 0
                 Repeater {
+                    id: cardsRepeater
                     model: appsCardsHost.sections
                     delegate: Column {
                         required property var modelData
@@ -3192,6 +3233,7 @@ T.Page {
             }
 
             ColumnLayout {
+                id: recentLayout
                 anchors.fill: parent
                 anchors.leftMargin: FluentStyle.spacingLarge
                 anchors.rightMargin: FluentStyle.spacingLarge
