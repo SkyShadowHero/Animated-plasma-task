@@ -1594,6 +1594,9 @@ T.Page {
         // mask, hand cursor — clicking it opens the jump sheet, which in this
         // mode lists the categories instead of the alphabet.
         TaskHoverMask {
+            fullWidth: true
+            insetLeft: 2
+            insetRight: 2
             insetTop: categoryHeader.topSpace + 2
             insetBottom: 2
             hovered: categoryMouse.containsMouse
@@ -1657,6 +1660,36 @@ T.Page {
         implicitHeight: Math.round(u * 1.9) + topSpace
         width: parent ? parent.width : 0
 
+        // Headers with an action are clickable across the whole row, not
+        // only on the action button at the right edge. The small action
+        // button keeps its own hover feedback, so the row mask steps aside
+        // while the pointer is over it.
+        TaskHoverMask {
+            visible: header.hasAction
+            fullWidth: true
+            // Small horizontal inset keeps the rounded corners and soft
+            // shadow off the clipped scroll edge; 5px top/bottom hugs the
+            // caption without filling the full heading height. topSpace is
+            // extra air above the row, so split it into the vertical insets
+            // to keep the mask the same height as a plain 1.9u header (the
+            // Recent page's back header).
+            insetLeft: 2
+            insetRight: 2
+            insetTop: 3 + Math.round(header.topSpace / 2)
+            insetBottom: 3 + Math.round(header.topSpace / 2)
+            hovered: header.hasAction && (headerMouse.containsMouse
+                || actionButton.hovered || iconActionButton.hovered)
+        }
+
+        MouseArea {
+            id: headerMouse
+            anchors.fill: parent
+            enabled: header.hasAction
+            hoverEnabled: header.hasAction
+            cursorShape: header.hasAction ? Qt.PointingHandCursor : Qt.ArrowCursor
+            onClicked: header.actionTriggered()
+        }
+
         PC3.Label {
             id: titleLabel
             x: header.hMargin
@@ -1677,12 +1710,7 @@ T.Page {
             icon.name: "go-next"
             display: PC3.AbstractButton.TextBesideIcon
             flat: true
-            background: FluentHighlight {
-                hovered: actionButton.hovered
-                pressed: actionButton.down
-                radius: FluentStyle.radiusControl
-                flatStates: true
-            }
+            background: Item {}
             onClicked: header.actionTriggered()
         }
 
@@ -1700,12 +1728,7 @@ T.Page {
             icon.width: Math.round(u * 0.9)
             icon.height: Math.round(u * 0.9)
             flat: true
-            background: FluentHighlight {
-                hovered: iconActionButton.hovered
-                pressed: iconActionButton.down
-                radius: FluentStyle.radiusControl
-                flatStates: true
-            }
+            background: Item {}
             onClicked: header.actionTriggered()
         }
     }
@@ -1726,12 +1749,16 @@ T.Page {
         property real insetRight: 0
         property real insetTop: 0
         property real insetBottom: 0
+        // Full-width rows (section headings, subpage headers) must not be
+        // narrowed by highlightScale, otherwise the mask stops short of the
+        // text on the left and the action button on the right.
+        property bool fullWidth: false
         z: -1
         readonly property real animMul: Tools.animationMultiplier(Plasmoid.configuration.animationSpeed)
         readonly property real ratio: Tools.highlightRatio(Plasmoid.configuration.highlightScale)
         readonly property real availWidth: parent ? Math.max(0, parent.width - insetLeft - insetRight) : 0
         readonly property real availHeight: parent ? Math.max(0, parent.height - insetTop - insetBottom) : 0
-        width: availWidth * Math.min(1, ratio)
+        width: availWidth * (mask.fullWidth ? 1 : Math.min(1, ratio))
         height: availHeight * Math.min(1, ratio)
         x: parent ? insetLeft + (availWidth - width) / 2 : 0
         y: parent ? insetTop + (availHeight - height) / 2 : 0
@@ -1778,6 +1805,9 @@ T.Page {
         height: implicitHeight
 
         TaskHoverMask {
+            fullWidth: true
+            insetLeft: 2
+            insetRight: 2
             insetTop: 2
             insetBottom: 2
             hovered: letterMouse.containsMouse
@@ -3286,30 +3316,59 @@ T.Page {
                 anchors.bottomMargin: 0
                 spacing: FluentStyle.spacingSmall
 
-                RowLayout {
+                Item {
                     Layout.fillWidth: true
-                    PC3.ToolButton {
-                        id: recentBackButton
-                        // Back arrow only — no word next to it.
-                        icon.name: "go-previous"
-                        display: PC3.AbstractButton.IconOnly
-                        implicitWidth: Math.round(root.u * 1.7)
-                        implicitHeight: Math.round(root.u * 1.7)
-                        icon.width: Math.round(root.u * 0.9)
-                        icon.height: Math.round(root.u * 0.9)
-                        flat: true
-                        background: FluentHighlight { hovered: recentBackButton.hovered; pressed: recentBackButton.down; radius: FluentStyle.radiusControl; flatStates: true }
-                        onClicked: root.showHome()
-                        FluentToolTip {
-                            visible: recentBackButton.hovered
-                            text: i18nc("@action:button", "Back") // qmllint disable unqualified
-                        }
+                    // Same row height and hover mask geometry as the home
+                    // SectionHeader, so "Recent" hovers identically outside
+                    // and inside the page.
+                    implicitHeight: Math.round(root.u * 1.9)
+
+                    // The whole header row is a back target: clicking the
+                    // arrow, the title or the empty space between them all
+                    // return to the home page.
+                    TaskHoverMask {
+                        fullWidth: true
+                        insetLeft: 2
+                        insetRight: 2
+                        insetTop: 3
+                        insetBottom: 3
+                        hovered: recentHeaderMouse.containsMouse || recentBackButton.hovered
                     }
-                    Item { Layout.fillWidth: true }
-                    PC3.Label {
-                        text: i18nc("@title:section recently used items", "Recent") // qmllint disable unqualified
-                        color: FluentStyle.textPrimary
-                        font.bold: true
+
+                    MouseArea {
+                        id: recentHeaderMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.showHome()
+                    }
+
+                    RowLayout {
+                        anchors.fill: parent
+                        PC3.ToolButton {
+                            id: recentBackButton
+                            // Back arrow only — no word next to it.
+                            icon.name: "go-previous"
+                            display: PC3.AbstractButton.IconOnly
+                            implicitWidth: Math.round(root.u * 1.7)
+                            implicitHeight: Math.round(root.u * 1.7)
+                            icon.width: Math.round(root.u * 0.9)
+                            icon.height: Math.round(root.u * 0.9)
+                            flat: true
+                            background: Item {}
+                            onClicked: root.showHome()
+                            FluentToolTip {
+                                visible: recentBackButton.hovered
+                                text: i18nc("@action:button", "Back") // qmllint disable unqualified
+                            }
+                        }
+                        Item { Layout.fillWidth: true }
+                        PC3.Label {
+                            Layout.rightMargin: FluentStyle.spacingMedium
+                            text: i18nc("@title:section recently used items", "Recent") // qmllint disable unqualified
+                            color: FluentStyle.textPrimary
+                            font.bold: true
+                        }
                     }
                 }
 
@@ -3405,30 +3464,56 @@ T.Page {
                 anchors.bottomMargin: 0
                 spacing: FluentStyle.spacingSmall
 
-                RowLayout {
+                Item {
                     Layout.fillWidth: true
-                    PC3.ToolButton {
-                        id: backButton
-                        // Back arrow only — no word next to it.
-                        icon.name: "go-previous"
-                        display: PC3.AbstractButton.IconOnly
-                        implicitWidth: Math.round(root.u * 1.7)
-                        implicitHeight: Math.round(root.u * 1.7)
-                        icon.width: Math.round(root.u * 0.9)
-                        icon.height: Math.round(root.u * 0.9)
-                        flat: true
-                        background: FluentHighlight { hovered: backButton.hovered; pressed: backButton.down; radius: FluentStyle.radiusControl; flatStates: true }
-                        onClicked: root.showHome()
-                        FluentToolTip {
-                            visible: backButton.hovered
-                            text: i18nc("@action:button", "Back") // qmllint disable unqualified
-                        }
+                    // Same row height and hover mask geometry as the home
+                    // SectionHeader.
+                    implicitHeight: Math.round(root.u * 1.9)
+
+                    // Same full-row back target as the Recent page header.
+                    TaskHoverMask {
+                        fullWidth: true
+                        insetLeft: 2
+                        insetRight: 2
+                        insetTop: 3
+                        insetBottom: 3
+                        hovered: allAppsHeaderMouse.containsMouse || backButton.hovered
                     }
-                    Item { Layout.fillWidth: true }
-                    PC3.Label {
-                        text: i18nc("@title:section all applications", "All apps") // qmllint disable unqualified
-                        color: FluentStyle.textPrimary
-                        font.bold: true
+
+                    MouseArea {
+                        id: allAppsHeaderMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.showHome()
+                    }
+
+                    RowLayout {
+                        anchors.fill: parent
+                        PC3.ToolButton {
+                            id: backButton
+                            // Back arrow only — no word next to it.
+                            icon.name: "go-previous"
+                            display: PC3.AbstractButton.IconOnly
+                            implicitWidth: Math.round(root.u * 1.7)
+                            implicitHeight: Math.round(root.u * 1.7)
+                            icon.width: Math.round(root.u * 0.9)
+                            icon.height: Math.round(root.u * 0.9)
+                            flat: true
+                            background: Item {}
+                            onClicked: root.showHome()
+                            FluentToolTip {
+                                visible: backButton.hovered
+                                text: i18nc("@action:button", "Back") // qmllint disable unqualified
+                            }
+                        }
+                        Item { Layout.fillWidth: true }
+                        PC3.Label {
+                            Layout.rightMargin: FluentStyle.spacingMedium
+                            text: i18nc("@title:section all applications", "All apps") // qmllint disable unqualified
+                            color: FluentStyle.textPrimary
+                            font.bold: true
+                        }
                     }
                 }
 
