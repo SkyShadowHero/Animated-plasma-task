@@ -295,8 +295,10 @@ ColumnLayout {
             // shadow can cover up the highlight
             anchors.margins: Kirigami.Units.smallSpacing * 2
 
-            active: root.visible
-                && root.width > 0 && root.height > 0
+            // Do not gate on root.visible: the delegate loads as soon as the
+            // task is hovered so the screencast can start during the tooltip's
+            // show delay and the preview is ready when the popup appears.
+            active: root.width > 0 && root.height > 0
                 && Plasmoid.configuration.showToolTips
                 && !toolTipDelegate.isLauncher
                 && thumbnailSourceItem.winId !== undefined

@@ -118,7 +118,7 @@ Loader {
         id: crossfadeSnapshotFade
         target: crossfadeSnapshot
         property: "opacity"
-        to: 0
+        to: 0.4
         duration: 160 * (toolTipDelegate.parentTask ? toolTipDelegate.parentTask.animMul : 1)
         easing.type: Easing.OutQuad
         onFinished: crossfadeSnapshot.visible = false
