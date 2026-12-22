@@ -52,7 +52,7 @@ KCM.SimpleKCM {
     property alias cfg_useFluentStyle: useFluentStyleCheckbox.checked
     property alias cfg_useWin11Menu: useWin11MenuCheckbox.checked
     property alias cfg_win11CenterPopup: win11CenterPopupCheckbox.checked
-    property alias cfg_win11AppsAsCards: win11AppsAsCardsCheckbox.checked
+    property bool cfg_win11AppsAsCards: true
     property alias cfg_win11AllAppsGrouping: win11AllAppsGroupingCombo.currentIndex
     property alias cfg_win11ShowRecent: win11ShowRecentCheckbox.checked
     property alias cfg_win11CardScale: win11CardScaleSpin.value
@@ -329,12 +329,17 @@ KCM.SimpleKCM {
             checked: false
         }
 
-        QQC2.CheckBox {
-            id: win11AppsAsCardsCheckbox
+        QQC2.ComboBox {
+            id: win11AppsAsCardsCombo
             Kirigami.FormData.label: i18nc("@label:group prefix for Win11 menu options", "All apps:")
-            text: i18nc("@option:check", "Show as pinned-style cards instead of a list")
             enabled: useFluentStyleCheckbox.checked && useWin11MenuCheckbox.checked
-            checked: false
+            // 0 = cards (default), 1 = list; stored as the bool win11AppsAsCards.
+            currentIndex: cfg_win11AppsAsCards ? 0 : 1
+            onActivated: cfg_win11AppsAsCards = currentIndex === 0
+            model: [
+                i18nc("@item:inlistbox all apps layout", "Cards"), // qmllint disable unqualified
+                i18nc("@item:inlistbox all apps layout", "List") // qmllint disable unqualified
+            ]
         }
 
         QQC2.ComboBox {

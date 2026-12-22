@@ -193,7 +193,7 @@ T.Page {
     // All apps drawer style: Pinned-style cards or compact list rows. Lives on
     // the page rather than on the home item so the category drawer — declared
     // at page scope — can read it too.
-    readonly property bool appsAsCards: (Plasmoid.configuration?.win11AppsAsCards ?? false)
+    readonly property bool appsAsCards: (Plasmoid.configuration?.win11AppsAsCards ?? true)
 
     implicitWidth: menuWidth
     implicitHeight: menuHeight

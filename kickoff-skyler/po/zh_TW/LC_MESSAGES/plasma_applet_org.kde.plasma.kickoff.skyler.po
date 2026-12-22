@@ -292,6 +292,16 @@ msgctxt "@label:group prefix for Win11 menu options"
 msgid "All apps:"
 msgstr "所有應用程式："
 
+#: ConfigGeneral.qml:339
+msgctxt "@item:inlistbox all apps layout"
+msgid "Cards"
+msgstr "卡片"
+
+#: ConfigGeneral.qml:340
+msgctxt "@item:inlistbox all apps layout"
+msgid "List"
+msgstr "清單"
+
 #: ConfigGeneral.qml:362
 msgctxt "@option:check"
 msgid "Show as pinned-style cards instead of a list"

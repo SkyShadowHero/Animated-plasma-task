@@ -156,8 +156,8 @@
             <default>false</default>
         </entry>
         <entry name="win11AppsAsCards" type="Bool">
-            <label>Whether the All apps section of the Windows 11 menu uses a card grid like Pinned instead of the default single-row categorized list.</label>
-            <default>false</default>
+            <label>Whether the All apps section of the Windows 11 menu uses a card grid like Pinned instead of a single-row list.</label>
+            <default>true</default>
         </entry>
         <entry name="win11AllAppsGrouping" type="Enum">
             <label>How the All apps section of the Windows 11 menu is grouped: 0 = by the first letter of the name, 1 = by the freedesktop category. The category list comes from the system menu file, the same one the classic sidebar uses.</label>
