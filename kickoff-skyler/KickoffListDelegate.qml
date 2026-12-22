@@ -75,6 +75,19 @@ AbstractKickoffItemDelegate {
             animated: false
             selected: root.iconAndLabelsShouldlookSelected
             source: root.removalPlaceholderActive ? "list-remove" : (root.decoration || root.icon.name || root.icon.source)
+
+            Kirigami.Icon {
+                visible: root.isFlatpak && (Plasmoid.configuration?.showFlatpakEmblem ?? false) && !root.removalPlaceholderActive
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.rightMargin: -Math.round(implicitWidth / 4)
+                anchors.bottomMargin: -Math.round(implicitWidth / 4)
+                implicitWidth: Math.round(Math.min(root.icon.width, root.icon.height) * 0.5)
+                implicitHeight: implicitWidth
+                source: "flatpak-discover"
+                fallback: "folder-flatpak"
+                roundToIconSize: false
+            }
         }
 
         Item {

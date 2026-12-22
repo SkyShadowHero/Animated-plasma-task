@@ -38,6 +38,7 @@ KCM.SimpleKCM {
     property alias cfg_showActionButtonCaptions: showActionButtonCaptions.checked
     property alias cfg_compactMode: compactModeCheckbox.checked
     property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
+    property alias cfg_showFlatpakEmblem: showFlatpakEmblemCheckbox.checked
     property alias cfg_hoverEffect: hoverEffectCheckbox.checked
     property alias cfg_switchCategoryOnHover: switchCategoryOnHoverCheckbox.checked
     property alias cfg_useThemeDecorations: useThemeDecorationsCheckbox.checked
@@ -204,6 +205,11 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: highlightNewlyInstalledAppsCheckbox
             text: i18nc("@option:check", "Highlight newly-installed applications") // qmllint disable unqualified
+        }
+
+        QQC2.CheckBox {
+            id: showFlatpakEmblemCheckbox
+            text: i18nc("@option:check", "Show Flatpak emblem on application icons") // qmllint disable unqualified
         }
 
         QQC2.CheckBox {

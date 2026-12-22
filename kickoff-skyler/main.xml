@@ -77,6 +77,10 @@
             <label>Whether to highlight newly-installed applications</label>
             <default>true</default>
         </entry>
+        <entry name="showFlatpakEmblem" type="Bool">
+            <label>Whether to show the Flatpak emblem on Flatpak application icons</label>
+            <default>false</default>
+        </entry>
         <entry name="useThemeDecorations" type="Bool">
             <label>Whether to use the KDE theme decorations on the panel icon.</label>
             <default>true</default>
