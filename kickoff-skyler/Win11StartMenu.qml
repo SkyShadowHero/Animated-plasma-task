@@ -67,7 +67,8 @@ T.Page {
     // The mode is a setting (ConfigGeneral → "Group by"), not a control in
     // the menu: a switch inside the drawer was hard to see and hit, and the
     // preference belongs with the other layout options anyway.
-    readonly property string configuredGrouping: "alpha"
+    readonly property string configuredGrouping:
+        (Plasmoid.configuration?.win11AllAppsGrouping ?? 0) === 1 ? "category" : "alpha"
     // Plain property, not a binding: the swap animation assigns it halfway
     // through its own timeline, and a binding would be broken by that first
     // assignment. The setting is mirrored in on completion and on change.
@@ -143,6 +144,17 @@ T.Page {
         function onRefreshed(): void {
             root.appsModelRowChanged()
             root.categoryRevision++
+        }
+    }
+
+    // The grouping now comes from the configuration dialog. Mirror it in
+    // through the same staged swap the in-menu control used, so the drawer
+    // still cross-fades instead of snapping if the setting changes while the
+    // menu happens to be open.
+    Connections {
+        target: Plasmoid.configuration
+        function onWin11AllAppsGroupingChanged(): void {
+            root.setAllAppsGrouping(root.configuredGrouping);
         }
     }
 
