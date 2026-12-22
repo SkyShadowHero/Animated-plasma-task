@@ -55,7 +55,7 @@ Loader {
     // share the same binding path (the Win11 delegate uses it for card aspect).
     property rect windowGeometry: Qt.rect(0, 0, 0, 0)
     // This number controls the overall size of the window tooltips
-    readonly property int tooltipInstanceMaximumWidth: Plasmoid.configuration.miniTooltip ? Kirigami.Units.gridUnit * 12 : Kirigami.Units.gridUnit * 16
+    readonly property int tooltipInstanceMaximumWidth: Kirigami.Units.gridUnit * 16
 
     // These properties are required to make tooltip interactive when there is a player but no window is present.
     readonly property Mpris.PlayerContainer playerData: mpris2Source.playerForLauncherUrl(launcherUrl, pidParent)
@@ -64,7 +64,10 @@ Loader {
     LayoutMirroring.childrenInherit: true
 
     active: !blockingUpdates && rootIndex !== undefined && ((parentTask && parentTask.containsMouse) || Window.visibility !== Window.Hidden)
-    asynchronous: true
+    // Load synchronously so a switch between this delegate and the Win11
+    // preview delegate has the new implicit size before updateSize() runs;
+    // an async load left a blank frame and started the resize animation late.
+    asynchronous: false
 
     // Shared max width for horizontal group delegates — all become the same width.
     property real groupMaxWidth: 0
@@ -121,13 +124,8 @@ Loader {
                    ? toolTipDelegate.tooltipInstanceMaximumWidth + (toolTipDelegate.isWin && Plasmoid.configuration.showToolTips ? 0 : Kirigami.Units.gridUnit)
                    : groupToolTipListView.contentWidth
 
-                // Mini mode: use actual content width for horizontal groups to avoid huge blanks.
-                // Default mode: use estimatedWidth as floor (original KDE behaviour).
-                let targetWidth = Plasmoid.configuration.miniTooltip
-                    ? (groupToolTipListView.orientation == ListView.Vertical
-                        ? Math.max(delegateModel.estimatedWidth, listContentWidth)
-                        : (listContentWidth || delegateModel.estimatedWidth))
-                    : Math.max(delegateModel.estimatedWidth, listContentWidth)
+                // Use estimatedWidth as floor (original KDE behaviour).
+                let targetWidth = Math.max(delegateModel.estimatedWidth, listContentWidth)
                 return leftPadding + rightPadding + Math.min(maximumWidth, targetWidth)
             }
 

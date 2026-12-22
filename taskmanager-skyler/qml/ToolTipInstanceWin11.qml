@@ -230,14 +230,23 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: winTitle.implicitHeight
 
+                // Space kept free at the right of the title for the close
+                // button; animated so the title shifts over smoothly instead
+                // of the button sliding in.
+                property real closeButtonReserve: tileHover.hovered
+                    ? closeButton.width + Kirigami.Units.smallSpacing
+                    : 0
+                Behavior on closeButtonReserve {
+                    NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutQuad }
+                }
+
                 PlasmaComponents3.Label {
                     id: winTitle
                     anchors {
                         left: parent.left
                         right: parent.right
                         verticalCenter: parent.verticalCenter
-                        rightMargin: closeButton.width
-                            + (closeButton.visible ? Kirigami.Units.smallSpacing : 0)
+                        rightMargin: textWrapper.closeButtonReserve
                     }
                     maximumLineCount: 1
                     wrapMode: Text.NoWrap
@@ -251,27 +260,23 @@ Item {
                     textFormat: Text.PlainText
                 }
 
-                // Win11 close button: collapses to width 0 when idle (title
-                // spans full width); expands + fades in at the far right on
-                // tile hover. Background transparent by default, red on hover,
-                // darker red on press.
+                // Win11 close button: always sits at its final spot and only
+                // fades in place on tile hover — no sliding in from the right.
+                // Background transparent by default, subtle mask on hover,
+                // stronger on press.
                 Item {
                     id: closeButton
                     anchors {
                         right: parent.right
                         verticalCenter: parent.verticalCenter
                     }
-                    width: tileHover.hovered ? Kirigami.Units.iconSizes.smallMedium : 0
+                    width: Kirigami.Units.iconSizes.smallMedium
                     height: Kirigami.Units.iconSizes.smallMedium
-                    visible: width > 0 || tileHover.hovered
+                    visible: tileHover.hovered || opacity > 0
                     opacity: tileHover.hovered ? 1 : 0
                     enabled: tileHover.hovered
-                    clip: true
 
                     Behavior on opacity {
-                        NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutQuad }
-                    }
-                    Behavior on width {
                         NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutQuad }
                     }
 

@@ -177,7 +177,10 @@ Loader {
     onRootIndexChanged: {
         const row = rootIndex !== undefined ? rootIndex.row : -1;
         if (row !== lastRootRow) {
-            if (visible && Window.visibility !== Window.Hidden) {
+            // primeContentFade() sets contentOpacity before the new delegate is
+            // made visible by showToolTip(), so accept that pending fade even
+            // while visible is still false.
+            if ((visible && Window.visibility !== Window.Hidden) || contentOpacity < 1) {
                 // Keep a little of the old preview while the new one fades in,
                 // instead of blanking the popup. Force the start at 40% even if
                 // the fade-out timer won the race, so the new preview always
@@ -240,7 +243,10 @@ Loader {
     LayoutMirroring.childrenInherit: true
 
     active: !blockingUpdates && rootIndex !== undefined && ((parentTask && parentTask.containsMouse) || Window.visibility !== Window.Hidden)
-    asynchronous: true
+    // Load synchronously so a switch between this delegate and the pinned text
+    // tooltip has the new implicit size before updateSize() runs; an async
+    // load left a blank frame and started the resize animation late.
+    asynchronous: false
 
     sourceComponent: isGroup ? groupToolTip : singleTooltip
 

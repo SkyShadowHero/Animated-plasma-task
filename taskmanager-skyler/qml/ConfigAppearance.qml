@@ -31,7 +31,6 @@ KCMUtils.SimpleKCM {
     property alias cfg_forceStripes: forceStripes.checked
     property alias cfg_taskMaxWidth: taskMaxWidth.currentIndex
     property int cfg_iconSpacing: 0
-    property alias cfg_miniTooltip: miniTooltip.checked
     property alias cfg_useCustomDecorations: useCustomDecorations.checked
     property alias cfg_useThemeDecorations: useThemeDecorations.checked
     property alias cfg_useCustomIndicator: useCustomIndicator.checked
@@ -221,12 +220,6 @@ KCMUtils.SimpleKCM {
 
         Item {
             Kirigami.FormData.isSection: true
-        }
-
-        QQC2.CheckBox {
-            id: miniTooltip
-            Kirigami.FormData.label: i18nc("@label for checkbox", "Mini Tooltip:")
-            text: i18nc("@option:check section Mini Tooltip", "Use compact tooltip style")
         }
 
         QQC2.CheckBox {

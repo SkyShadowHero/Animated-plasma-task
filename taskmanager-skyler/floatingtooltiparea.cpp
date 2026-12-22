@@ -158,14 +158,17 @@ void FloatingToolTipArea::showToolTip()
 
     dlg->setHideTimeout(m_timeout);
     dlg->setOwner(this);
-    // Anchor the popup to the shared slide anchor when one is set, so
-    // main.qml can animate the whole popup between task buttons.
-    dlg->setVisualParent(m_positionAnchor ? m_positionAnchor.data() : this);
-    dlg->setMainItem(mainItem());
+    // Configure everything that affects updateSize() *before* switching the
+    // main item: setMainItem() emits mainItemChanged, which resizes the dialog
+    // immediately. Setting animateResize/margin afterwards made a preview card
+    // -> text tooltip switch snap to the new size instead of animating.
     dlg->setInteractive(m_interactive);
     dlg->setMargin(m_margin);
     dlg->setAnimateResize(m_animateResize);
     dlg->setResizeDuration(m_resizeDuration);
+    // Anchor the popup to the shared slide anchor when one is set, so
+    // main.qml can animate the whole popup between task buttons.
+    dlg->setVisualParent(m_positionAnchor ? m_positionAnchor.data() : this);
 
     switch (location) {
     case Plasma::Types::Floating:
@@ -192,6 +195,7 @@ void FloatingToolTipArea::showToolTip()
         break;
     }
 
+    dlg->setMainItem(mainItem());
     dlg->setVisible(true);
     dlg->keepalive();
 }

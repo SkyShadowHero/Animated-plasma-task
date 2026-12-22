@@ -224,10 +224,6 @@
       <min>20</min>
       <max>150</max>
     </entry>
-    <entry name="miniTooltip" type="Bool">
-      <label>Whether to use compact mini tooltips. Off = default Plasma style, On = smaller compact style.</label>
-      <default>false</default>
-    </entry>
     <entry name="useThemeDecorations" type="Bool">
       <label>Whether to use KDE theme decorations (hover/active state backgrounds). Turn off to use custom animations instead.</label>
       <default>true</default>
