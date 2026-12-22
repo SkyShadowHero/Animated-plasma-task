@@ -50,15 +50,12 @@ KCM.SimpleKCM {
     property alias cfg_highlightScale: highlightScaleSpin.value
     property alias cfg_animationSpeed: animationSpeed.currentIndex
     property alias cfg_useFluentStyle: useFluentStyleCheckbox.checked
-    property alias cfg_useAcrylic: useAcrylicCheckbox.checked
     property alias cfg_useWin11Menu: useWin11MenuCheckbox.checked
     property alias cfg_win11CenterPopup: win11CenterPopupCheckbox.checked
     property alias cfg_win11AppsAsCards: win11AppsAsCardsCheckbox.checked
     property alias cfg_win11AllAppsGrouping: win11AllAppsGroupingCombo.currentIndex
     property alias cfg_win11ShowRecent: win11ShowRecentCheckbox.checked
     property alias cfg_win11CardScale: win11CardScaleSpin.value
-    property alias cfg_acrylicFollowsTheme: acrylicFollowsThemeCheckbox.checked
-    property alias cfg_acrylicRadius: acrylicRadiusSpin.value
 
     Kirigami.FormLayout {
         QQC2.Button {
@@ -314,36 +311,6 @@ KCM.SimpleKCM {
             id: useFluentStyleCheckbox
             text: i18nc("@option:check", "Use Fluent (Windows 11) styling for the popup")
             checked: false
-        }
-
-        QQC2.CheckBox {
-            id: useAcrylicCheckbox
-            text: i18nc("@option:check", "Fake acrylic backdrop behind the popup")
-            enabled: useFluentStyleCheckbox.checked
-            checked: false
-        }
-
-        QQC2.CheckBox {
-            id: acrylicFollowsThemeCheckbox
-            Kirigami.FormData.label: i18nc("@label:group prefix for fake acrylic options", "Fake acrylic mask:")
-            text: i18nc("@option:check", "Take the corner radius from the Plasma style")
-            enabled: useFluentStyleCheckbox.checked && useAcrylicCheckbox.checked
-            checked: true
-        }
-
-        QQC2.SpinBox {
-            id: acrylicRadiusSpin
-            Kirigami.FormData.label: i18nc("@label:spinbox", "Corner radius:")
-            // Only meaningful once the mask stops following the style, and only
-            // when there is a mask at all.
-            enabled: useFluentStyleCheckbox.checked && useAcrylicCheckbox.checked && !acrylicFollowsThemeCheckbox.checked
-            from: 0
-            to: 64
-            stepSize: 1
-            editable: true
-            value: 12
-            textFromValue: function(val) { return i18np("%1 pixel", "%1 pixels", val) }
-            valueFromText: function(txt) { return parseInt(txt) || 0 }
         }
 
         QQC2.CheckBox {

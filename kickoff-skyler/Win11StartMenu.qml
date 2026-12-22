@@ -75,6 +75,25 @@ T.Page {
     property string allAppsGrouping: "alpha"
     readonly property bool appsByCategory: root.allAppsGrouping === "category"
 
+    // Same switch as the classic Kickoff delegates: draw the Flatpak emblem on
+    // application icons. Tiles and rows carry the app URL, so the emblem only
+    // appears on real Flatpak .desktop entries, never on web/other results.
+    readonly property bool showFlatpakEmblem: Plasmoid.configuration?.showFlatpakEmblem ?? false
+
+    component FlatpakEmblem : Kirigami.Icon {
+        property bool shown: false
+        visible: shown
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: -Math.round(implicitWidth / 4)
+        anchors.bottomMargin: -Math.round(implicitWidth / 4)
+        implicitWidth: Math.round(Math.min(parent.width, parent.height) * 0.5)
+        implicitHeight: implicitWidth
+        source: "flatpak-discover"
+        fallback: "folder-flatpak"
+        roundToIconSize: false
+    }
+
     // ── Grouping swap ───────────────────────────────────────────────────
     // Changing the grouping rebuilds the whole All apps view, so the change
     // is staged instead of snapping: the old drawer sinks to 0.8 and fades
@@ -137,15 +156,6 @@ T.Page {
         }
     }
 
-    // The page sits inside the theme's frame margins. Negative insets push
-    // the acrylic backdrop out over the real card edge (positive insets would
-    // pull it inward and leave an untouched ring); the content itself keeps
-    // normal padding and lays itself out inside the card.
-    leftInset: -kickoff.backgroundMetrics.leftPadding
-    rightInset: -kickoff.backgroundMetrics.rightPadding
-    topInset: -kickoff.backgroundMetrics.topPadding
-    bottomInset: -kickoff.backgroundMetrics.bottomPadding
-
     // Layout metrics, scaled from gridUnit so the menu keeps Win11's
     // proportions at any Plasma scale factor. gridUnit is 18 at 100%.
     readonly property real u: Kirigami.Units.gridUnit
@@ -156,8 +166,9 @@ T.Page {
     readonly property real cardScale: Math.max(0.5, Math.min(2.0,
         (Plasmoid.configuration?.win11CardScale ?? 100) / 100))
     readonly property int tileWidth: Math.round(u * 4.6 * cardScale)
-    readonly property int tileHeight: Math.round(u * 5 * cardScale)
-    readonly property int iconSize: Math.round(u * 2.2 * cardScale)
+    // Height accounts for the larger default icon plus a two-line caption.
+    readonly property int tileHeight: Math.round(u * 5.3 * cardScale)
+    readonly property int iconSize: Math.round(u * 2.6 * cardScale)
 
     // Optional Recent block above All apps. It reads Plasma's own
     // RecentUsageModel, the same History list Kickoff shows in Places; the
@@ -186,13 +197,6 @@ T.Page {
     implicitHeight: menuHeight
     Layout.minimumWidth: menuWidth
     Layout.minimumHeight: menuHeight
-
-    // The "fake acrylic" card: a colour cast plus grain drawn by QML, not a
-    // real compositor blur. The Win11 menu is always a frosted card; the
-    // separate option only governs the classic layout.
-    background: FluentAcrylic {
-        opacity: 1
-    }
 
     KCoreAddons.KUser {
         id: kuser
@@ -531,8 +535,7 @@ T.Page {
         }
 
         // Full-bleed rules: negative layout margins cancel the theme's
-        // content padding so the hairlines reach the card edges, matching
-        // the acrylic background the negative insets pushed out above.
+        // content padding so the hairlines reach the card edges.
         Rectangle {
             Layout.fillWidth: true
             Layout.leftMargin: -kickoff.backgroundMetrics.leftPadding
@@ -577,9 +580,8 @@ T.Page {
             // Footer band: one flat, semi-transparent ink overlay — the card,
             // a shade darker, nothing more. The negative margins mirror the
             // rules above so the band reaches every card edge, and the bottom
-            // ones also swallow the page's padding ring: stopping at the
-            // content edge left a pale acrylic strip that made the band look
-            // like it floated a few pixels above the bottom of the card.
+            // ones also swallow the page's padding ring so the band sits flush
+            // with the bottom of the card.
             Rectangle {
                 id: footerBand
                 anchors.left: parent.left
@@ -589,17 +591,14 @@ T.Page {
                 anchors.leftMargin: -kickoff.backgroundMetrics.leftPadding
                 anchors.rightMargin: -kickoff.backgroundMetrics.rightPadding
                 anchors.bottomMargin: -kickoff.backgroundMetrics.bottomPadding
-                // Same radius the fake-acrylic card is drawn with, so the
-                // corners follow the card instead of poking past it.
-                readonly property int cardRadius: (Plasmoid.configuration?.acrylicFollowsTheme ?? true)
-                    ? Kirigami.Units.cornerRadius
-                    : (Plasmoid.configuration?.acrylicRadius ?? 12)
-                bottomLeftRadius: footerBand.cardRadius
-                bottomRightRadius: footerBand.cardRadius
+                // Same radius the popup card is drawn with, so the corners
+                // follow the card instead of poking past it.
+                bottomLeftRadius: Kirigami.Units.cornerRadius
+                bottomRightRadius: Kirigami.Units.cornerRadius
                 antialiasing: true
                 // A white wash, not an ink one: the bar should read as the
-                // brightest part of the card. Layering black over the frosted
-                // background turned it grey, which is what it looked like.
+                // brightest part of the card. Layering black over the card
+                // turned it grey, which is what it looked like.
                 color: FluentStyle.dark
                     ? Qt.rgba(1, 1, 1, 0.05)
                     : Qt.rgba(1, 1, 1, 0.38)
@@ -2165,6 +2164,10 @@ T.Page {
         // alphabetical card drawer rebuilds its delegates from a plain object,
         // so that one carries the same `url` field (see rebuildSections).
         readonly property url appUrl: tile.model?.url ?? ""
+        readonly property bool isFlatpak: {
+            const desktopFile = tile.appUrl.toString();
+            return desktopFile.endsWith(".desktop") && desktopFile.includes("/flatpak/");
+        }
 
         // Two lines is the cap, but the card only grows as tall as the name
         // actually needs: a one-line label keeps a compact tile, a two-line
@@ -2263,6 +2266,10 @@ T.Page {
                         source: tile.appDecoration
                         animated: false
                         selected: false
+
+                        FlatpakEmblem {
+                            shown: tile.isFlatpak && root.showFlatpakEmblem
+                        }
                     }
                     Text {
                         width: contentBlock.width
@@ -2359,6 +2366,10 @@ T.Page {
         }
         readonly property var appDecoration: row.model?.decoration ?? ""
         readonly property url appUrl: row.model?.url ?? ""
+        readonly property bool isFlatpak: {
+            const desktopFile = row.appUrl.toString();
+            return desktopFile.endsWith(".desktop") && desktopFile.includes("/flatpak/");
+        }
 
         // Tile metrics, expressed as a list cell: the horizontal inset puts
         // the icon on the same column the letter headings start on. No
@@ -2415,6 +2426,10 @@ T.Page {
                         Layout.alignment: Qt.AlignVCenter
                         animated: false
                         selected: false
+
+                        FlatpakEmblem {
+                            shown: row.isFlatpak && root.showFlatpakEmblem
+                        }
                     }
                     ColumnLayout {
                         Layout.fillWidth: true
@@ -2505,6 +2520,10 @@ T.Page {
         // .desktop entry; web/calculator/etc. matches leave it empty and are
         // simply not draggable.
         readonly property url appUrl: resultRow.model?.url ?? ""
+        readonly property bool isFlatpak: {
+            const desktopFile = resultRow.appUrl.toString();
+            return desktopFile.endsWith(".desktop") && desktopFile.includes("/flatpak/");
+        }
         readonly property int rowHeight: Math.round(root.u * 2.4)
 
         // The page's Return handler drives `currentItem.action.trigger()`, so
@@ -2580,6 +2599,10 @@ T.Page {
                         Layout.alignment: Qt.AlignVCenter
                         animated: false
                         selected: false
+
+                        FlatpakEmblem {
+                            shown: resultRow.isFlatpak && root.showFlatpakEmblem
+                        }
                     }
                     ColumnLayout {
                         Layout.fillWidth: true
