@@ -13,11 +13,41 @@ PipeWire.PipeWireSourceItem {
 
     readonly property alias hasThumbnail: pipeWireSourceItem.ready
 
-    anchors.fill: parent
-    nodeId: waylandItem.nodeId
+    // Hold off requesting the screencast until the window id has been stable
+    // for a moment. A window can vanish (closed, or a reused ListView delegate
+    // switching to another window) right as the model changes; requesting
+    // immediately then races KWin and logs
+    //   error creating screencast "Could not find window id {...}"
+    // The Loader also keeps a request from being created with no uuid at all.
+    property var pendingUuid: thumbnailSourceItem.winId ?? ""
+    property var settledUuid: ""
 
-    TaskManager.ScreencastingRequest {
-        id: waylandItem
-        uuid: thumbnailSourceItem.winId
+    onPendingUuidChanged: {
+        if (pendingUuid === "") {
+            settleTimer.stop()
+            settledUuid = ""
+        } else if (pendingUuid !== settledUuid) {
+            settleTimer.restart()
+        }
     }
+
+    Component.onCompleted: if (pendingUuid !== "") settleTimer.start()
+
+    Timer {
+        id: settleTimer
+        interval: 80
+        onTriggered: pipeWireSourceItem.settledUuid = pipeWireSourceItem.pendingUuid
+    }
+
+    anchors.fill: parent
+
+    Loader {
+        id: screencastLoader
+        active: pipeWireSourceItem.settledUuid !== ""
+        sourceComponent: TaskManager.ScreencastingRequest {
+            uuid: pipeWireSourceItem.settledUuid
+        }
+    }
+
+    nodeId: screencastLoader.item ? screencastLoader.item.nodeId : 0
 }

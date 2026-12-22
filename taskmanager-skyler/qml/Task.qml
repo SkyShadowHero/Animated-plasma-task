@@ -401,6 +401,18 @@ FloatingToolTipArea {
         }
     }
 
+    // A pinned app that starts a window (e.g. launched from a keyboard
+    // shortcut while its tooltip is open) switches mainItem from the text
+    // tooltip to the preview delegate. Hand the new delegate to the open
+    // popup right away; otherwise the stale text tooltip stays up empty until
+    // the user closes and reopens it.
+    onMainItemChanged: {
+        if (toolTipOpen) {
+            updateMainItemBindings();
+            showToolTip();
+        }
+    }
+
     onContainsMouseChanged: {
         if (containsMouse) {
             task.forceActiveFocus(Qt.MouseFocusReason);

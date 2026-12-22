@@ -256,7 +256,7 @@ Item {
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize
                     text: root.title
                     color: Kirigami.Theme.textColor
-                    font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask.model.IsActive && root.index == tasksModel.activeTask.row
+                    font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask?.model?.IsActive && root.index == tasksModel.activeTask.row
                     textFormat: Text.PlainText
                 }
 
@@ -343,9 +343,11 @@ Item {
                 anchors.margins: 0
 
                 active: root.visible
+                    && root.width > 0 && root.height > 0
                     && Plasmoid.configuration.showToolTips
                     && !toolTipDelegate.isLauncher
                     && thumbnailSourceItem.winId !== undefined
+                    && thumbnailSourceItem.winId !== ""
                     && !albumArtImage.visible
                     && root.index !== -1
                 asynchronous: true

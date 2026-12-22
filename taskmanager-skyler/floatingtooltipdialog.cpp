@@ -95,7 +95,11 @@ void FloatingToolTipDialog::updateSize()
     const int targetWidth = popupSize.width();
     const int targetHeight = popupSize.height();
 
-    if (m_animateResize && isVisible() && width() > 0 && height() > 0
+    // Animate whenever the popup is already on screen, not just on a
+    // task-to-task switch: a group tooltip also changes size while it stays
+    // open when a window joins or leaves the app, and its edges should travel
+    // the same way instead of snapping.
+    if (isVisible() && width() > 0 && height() > 0
             && (qAbs(width() - targetWidth) > 1 || qAbs(height() - targetHeight) > 1)) {
         // Both edges and the height travel together between two previews.
         m_widthAnimation->stop();

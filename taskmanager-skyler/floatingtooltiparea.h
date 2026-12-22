@@ -45,8 +45,8 @@ class FloatingToolTipArea : public QQuickItem
     Q_PROPERTY(int timeout MEMBER m_timeout WRITE setTimeout)
 
     Q_PROPERTY(int margin READ margin WRITE setMargin NOTIFY marginChanged)
-    // Window-to-window preview switches animate the popup width; every other
-    // tooltip (pinned apps, the first preview) is sized immediately.
+    // Kept for QML compatibility; the popup animates every size change while
+    // it is visible (task switches, previews and group window count changes).
     Q_PROPERTY(bool animateResize MEMBER m_animateResize WRITE setAnimateResize)
     // Duration of that width animation, scaled by the applet's 5-speed setting.
     Q_PROPERTY(int resizeDuration MEMBER m_resizeDuration WRITE setResizeDuration)

@@ -143,7 +143,7 @@ ColumnLayout {
                           ? "" : root.title
                     color: (headerHoverHandler.visible && headerHoverHighlight.pressed) ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                     opacity: 0.75
-                    font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask.model.IsActive && root.index == tasksModel.activeTask.row
+                    font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask?.model?.IsActive && root.index == tasksModel.activeTask.row
                     visible: root.orientation === ListView.Horizontal || text.length !== 0
                     textFormat: Text.PlainText
                 }
@@ -295,9 +295,12 @@ ColumnLayout {
             // shadow can cover up the highlight
             anchors.margins: Kirigami.Units.smallSpacing * 2
 
-            active: Plasmoid.configuration.showToolTips
+            active: root.visible
+                && root.width > 0 && root.height > 0
+                && Plasmoid.configuration.showToolTips
                 && !toolTipDelegate.isLauncher
                 && thumbnailSourceItem.winId !== undefined
+                && thumbnailSourceItem.winId !== ""
                 && !albumArtImage.visible
                 && root.index !== -1
             asynchronous: true

@@ -344,7 +344,7 @@ Loader {
                     return found
                 }
 
-                Component.onCompleted: if (parentTask.model.IsActive) {
+                Component.onCompleted: if (parentTask?.model?.IsActive) {
                     groupToolTipListView.positionViewAtIndex(tasksModel.activeTask.row, ListView.Center)
                 }
             }
@@ -360,7 +360,7 @@ Loader {
 
                 rootIndex: toolTipDelegate.rootIndex
                 onRootIndexChanged: {
-                    if (parentTask.model.IsActive) {
+                    if (parentTask?.model?.IsActive) {
                             groupToolTipListView.positionViewAtIndex(tasksModel.activeTask.row, ListView.Center)
                     } else {
                         groupToolTipListView.positionViewAtBeginning() // Fix a visual glitch (when the mouse moves from a tooltip with a moved scrollbar to another tooltip without a scrollbar)
