@@ -174,6 +174,14 @@ Loader {
         contentOpacity = 0.4;
     }
 
+    // When the tooltip itself appears, fade the preview in from 40% instead of
+    // from 0 (or popping in at full opacity), so the window preview never
+    // starts fully hidden.
+    function appearContent(): void {
+        primeContentFade();
+        contentFadeInAnim.restart();
+    }
+
     onRootIndexChanged: {
         const row = rootIndex !== undefined ? rootIndex.row : -1;
         if (row !== lastRootRow) {
@@ -199,6 +207,7 @@ Loader {
         id: contentFadeInAnim
         target: toolTipDelegate
         property: "contentOpacity"
+        from: 0.4
         to: 1
         duration: 160 * (toolTipDelegate.parentTask ? toolTipDelegate.parentTask.animMul : 1)
         easing.type: Easing.OutQuad

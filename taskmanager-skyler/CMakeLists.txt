@@ -13,6 +13,7 @@ plasma_add_applet(org.kde.plasma.taskmanager.skyler
         qml/MouseHandler.qml
         qml/PipeWireThumbnail.qml
         qml/PlayerController.qml
+        qml/PlayerControllerWin11.qml
         qml/PulseAudio.qml
         qml/ScrollableTextWrapper.qml
         qml/TaskBadgeOverlay.qml

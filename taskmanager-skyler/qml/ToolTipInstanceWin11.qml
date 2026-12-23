@@ -81,6 +81,24 @@ Item {
     readonly property int thumbnailWidth: Math.round(Math.max(toolTipDelegate.thumbnailMinimumWidth,
         Math.min(toolTipDelegate.thumbnailMaximumWidth, toolTipDelegate.thumbnailHeight * thumbnailAspect)))
 
+    // A player that is merely "Stopped" is the leftover Chromium keeps after
+    // a tab played audio; its empty track would show an empty controls row.
+    readonly property bool playerAvailable: {
+        const player = toolTipDelegate.playerData;
+        return player != null && player.playbackStatus !== Mpris.PlaybackStatus.Stopped;
+    }
+
+    // MPRIS playback controls overlaid on the preview like the stock Plasma
+    // task manager tooltip (see PlayerControllerWin11.qml). Only one card
+    // carries them: the window whose title holds the current track, or the
+    // first card when no title matches.
+    readonly property bool playerControlsVisible: (toolTipDelegate.parentTask?.tooltipControlsEnabled
+        && root.playerAvailable
+        && ((root.hasTrackInATitle && albumArtImage.available)
+            || (!root.hasTrackInATitle && root.index === 0))) ?? false
+    // Win11 style hover fade shared by the close button and media overlay.
+    readonly property int hoverFadeDuration: 180
+
     implicitWidth: thumbnailWidth + padLeft + padRight
     implicitHeight: contentColumn.implicitHeight + padTop + padBottom
 
@@ -277,7 +295,7 @@ Item {
                     enabled: tileHover.hovered
 
                     Behavior on opacity {
-                        NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutQuad }
+                        NumberAnimation { duration: root.hoverFadeDuration; easing.type: Easing.OutCubic }
                     }
 
                     property bool hovered: closeMouseArea.containsMouse
@@ -414,6 +432,46 @@ Item {
                     rootTask: toolTipDelegate.parentTask
                     modelIndex: root.submodelIndex
                     winId: thumbnailSourceItem.winId
+                    // Highlighting is driven by previewHover below, which
+                    // stays hovered over the media controls.
+                    trackHover: false
+                }
+            }
+
+            // Track the whole preview surface for the "hide other windows"
+            // highlight. HoverHandler is passive, so it keeps reporting hover
+            // while the pointer is over the media controls that sit on top of
+            // the click area; the click MouseArea above would lose hover there
+            // and cancel the highlight.
+            HoverHandler {
+                id: previewHover
+                enabled: thumbnailSourceItem.winId !== undefined && thumbnailSourceItem.winId !== ""
+
+                onHoveredChanged: {
+                    if (enabled) {
+                        tasks.windowsHovered([String(thumbnailSourceItem.winId)], hovered);
+                    }
+                }
+                onEnabledChanged: {
+                    if (!enabled && hovered) {
+                        tasks.windowsHovered([String(thumbnailSourceItem.winId)], false);
+                    }
+                }
+            }
+
+            // Win11 media controls: centered over the lower part of the preview
+            // and fading in on hover, so the card height never changes.
+            Loader {
+                id: playerController
+                anchors.fill: parent
+                active: root.playerControlsVisible
+                source: "PlayerControllerWin11.qml"
+                visible: opacity > 0
+                enabled: root.playerControlsVisible && tileHover.hovered
+                opacity: (root.playerControlsVisible && tileHover.hovered) ? 1 : 0
+
+                Behavior on opacity {
+                    NumberAnimation { duration: root.hoverFadeDuration; easing.type: Easing.OutCubic }
                 }
             }
         }

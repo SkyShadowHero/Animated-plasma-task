@@ -396,7 +396,7 @@ FloatingToolTipArea {
         } else {
             tasksRoot.toolTipAreaItem = task;
             if (task.mainItem === win11ToolTipDelegate) {
-                win11ToolTipDelegate.resetContentOpacity();
+                win11ToolTipDelegate.appearContent();
             }
         }
     }

@@ -15,6 +15,11 @@ MouseArea {
     required property /*undefined|WId where WId = int|string*/ var winId
     required property Task rootTask
 
+    // Win11 preview cards drive the window highlight from a HoverHandler over
+    // the whole thumbnail instead, so hovering the media controls (which take
+    // hover from this MouseArea) does not clear it.
+    property bool trackHover: true
+
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
     hoverEnabled: true
     enabled: winId !== undefined
@@ -41,6 +46,8 @@ MouseArea {
     }
 
     onContainsMouseChanged: {
-        tasks.windowsHovered([String(winId)], containsMouse);
+        if (trackHover) {
+            tasks.windowsHovered([String(winId)], containsMouse);
+        }
     }
 }
