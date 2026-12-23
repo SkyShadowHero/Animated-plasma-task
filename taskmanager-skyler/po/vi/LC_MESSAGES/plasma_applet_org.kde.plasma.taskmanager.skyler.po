@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2023-01-08 16:15+0100\n"
 "Last-Translator: Phu Hung Nguyen <phu.nguyen@kdemail.net>\n"
 "Language-Team: Vietnamese <kde-l10n-vi@kde.org>\n"
@@ -52,10 +52,310 @@ msgctxt "@action:inmenu"
 msgid "Forget Recent Files"
 msgstr "Quên các tệp gần đây đi"
 
-#: qml/ToolTipInstanceWin11.qml:290 qml/ToolTipInstance.qml:244
-msgctxt "@info:tooltip Close this window"
-msgid "Close window"
-msgstr "Đóng cửa sổ"
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "Bỏ tắt tiếng"
+
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Unmute %1"
+msgstr "Bỏ tắt tiếng %1"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Mute %1"
+msgstr "Tắt tiếng %1"
+
+#: qml/ConfigAppearance.qml:65
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr "Chung:"
+
+#: qml/ConfigAppearance.qml:66
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr "Hiển thị bản xem trước cửa sổ nhỏ khi di chuột qua các tác vụ"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "Sử dụng bản xem trước cửa sổ kiểu Windows 11"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr "Ẩn các cửa sổ khác khi di chuột qua các bản xem trước"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr "Ẩn các cửa sổ khác khi di chuột qua các chú giải công cụ"
+
+#: qml/ConfigAppearance.qml:87
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr "Hiển thị chỉ báo khi một tác vụ đang phát âm thanh"
+
+#: qml/ConfigAppearance.qml:98
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr "Tắt tiếng tác vụ khi nhấp vào chỉ báo"
+
+#: qml/ConfigAppearance.qml:107
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr "Hiển thị các điều khiển phương tiện và âm lượng trong chú giải công cụ"
+
+#: qml/ConfigAppearance.qml:116
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr "Điền vào không gian trống trên bảng điều khiển"
+
+#: qml/ConfigAppearance.qml:128
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr "Chiều rộng tác vụ tối đa:"
+
+#: qml/ConfigAppearance.qml:131
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr "Hẹp"
+
+#: qml/ConfigAppearance.qml:132
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr "Trung bình"
+
+#: qml/ConfigAppearance.qml:133
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr "rộng"
+
+#: qml/ConfigAppearance.qml:145
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-column view:"
+msgstr "Sử dụng chế độ xem nhiều cột:"
+
+#: qml/ConfigAppearance.qml:146
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-row view:"
+msgstr "Sử dụng chế độ xem nhiều hàng:"
+
+#: qml/ConfigAppearance.qml:152
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr "Không bao giờ"
+
+#: qml/ConfigAppearance.qml:163
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr "Khi bảng điều khiển thiếu không gian và đủ dày"
+
+#: qml/ConfigAppearance.qml:174
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr "Luôn luôn khi tấm panel đủ dày"
+
+#: qml/ConfigAppearance.qml:181
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr "Cột tối đa:"
+
+#: qml/ConfigAppearance.qml:182
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr "Hàng tối đa:"
+
+#: qml/ConfigAppearance.qml:192
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr "Khoảng cách giữa các biểu tượng:"
+
+#: qml/ConfigAppearance.qml:196
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "Nhỏ"
+
+#: qml/ConfigAppearance.qml:200
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "Trung bình"
+
+#: qml/ConfigAppearance.qml:204
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "Lớn"
+
+#: qml/ConfigAppearance.qml:227
+msgctxt "@label for checkbox"
+msgid "Custom Decorations:"
+msgstr "Trang trí tùy chỉnh:"
+
+#: qml/ConfigAppearance.qml:228
+msgctxt "@option:check"
+msgid "Use custom task decorations (highlight, indicator)"
+msgstr "Sử dụng trang trí nhiệm vụ tùy chỉnh (đánh dấu, chỉ báo)"
+
+#: qml/ConfigAppearance.qml:238
+msgctxt "@label for checkbox"
+msgid "Theme Decorations:"
+msgstr "Trang trí theo chủ đề:"
+
+#: qml/ConfigAppearance.qml:239
+msgctxt "@option:check"
+msgid "Use KDE theme hover/active decorations"
+msgstr "Sử dụng di chuột qua chủ đề KDE/trang trí đang hoạt động"
+
+#: qml/ConfigAppearance.qml:253
+msgctxt "@label for checkbox"
+msgid "Indicator:"
+msgstr "Chỉ tiêu"
+
+#: qml/ConfigAppearance.qml:254
+msgctxt "@option:check"
+msgid "Show custom indicator bar"
+msgstr "Hiển thị thanh chỉ báo tùy chỉnh"
+
+#: qml/ConfigAppearance.qml:260
+msgctxt "@label:listbox"
+msgid "Indicator position:"
+msgstr "Vị trí chỉ báo:"
+
+#: qml/ConfigAppearance.qml:264
+msgctxt "@item:inlistbox indicator position"
+msgid "Bottom"
+msgstr "Dưới"
+
+#: qml/ConfigAppearance.qml:265
+msgctxt "@item:inlistbox indicator position"
+msgid "Top"
+msgstr "Trên"
+
+#: qml/ConfigAppearance.qml:266
+msgctxt "@item:inlistbox indicator position"
+msgid "Left"
+msgstr "Trái"
+
+#: qml/ConfigAppearance.qml:267
+msgctxt "@item:inlistbox indicator position"
+msgid "Right"
+msgstr "Phải"
+
+#: qml/ConfigAppearance.qml:276
+msgid "Animation"
+msgstr "Chuyển Động"
+
+#: qml/ConfigAppearance.qml:282
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Tốc độ hiệu ứng"
+
+#: qml/ConfigAppearance.qml:285
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Rất nhanh"
+
+#: qml/ConfigAppearance.qml:286
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Nhanh"
+
+#: qml/ConfigAppearance.qml:287
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "Trung bình"
+
+#: qml/ConfigAppearance.qml:288
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Chậm"
+
+#: qml/ConfigAppearance.qml:289
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Rất chậm"
+
+#: qml/ConfigAppearance.qml:295
+msgid "Icon hover effect"
+msgstr "Hiệu ứng hình ảnh di chuột"
+
+#: qml/ConfigAppearance.qml:301
+msgctxt "@label:listbox"
+msgid "Hover direction:"
+msgstr "Hướng di chuột:"
+
+#: qml/ConfigAppearance.qml:305
+msgctxt "@item:inlistbox hover direction"
+msgid "Up"
+msgstr "Lên"
+
+#: qml/ConfigAppearance.qml:306
+msgctxt "@item:inlistbox hover direction"
+msgid "Down"
+msgstr "Xuống"
+
+#: qml/ConfigAppearance.qml:307
+msgctxt "@item:inlistbox hover direction"
+msgid "Left"
+msgstr "Trái"
+
+#: qml/ConfigAppearance.qml:308
+msgctxt "@item:inlistbox hover direction"
+msgid "Right"
+msgstr "Phải"
+
+#: qml/ConfigAppearance.qml:314
+msgid "Show highlight background on hover/active"
+msgstr "Hiển thị nền nổi bật khi di chuột/hoạt động"
+
+#: qml/ConfigAppearance.qml:321
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Hình dạng tô sáng:"
+
+#: qml/ConfigAppearance.qml:325
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded Rectangle"
+msgstr "Hình chữ nhật (góc bo tròn)"
+
+#: qml/ConfigAppearance.qml:326
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Hình Chữ Nhật"
+
+#: qml/ConfigAppearance.qml:327
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Hình Tròn"
+
+#: qml/ConfigAppearance.qml:333
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Độ mờ của phần tô sáng (tối):"
+
+#: qml/ConfigAppearance.qml:346
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Độ mờ của phần tô sáng (sáng):"
+
+#: qml/ConfigAppearance.qml:359
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Kích thước tô sáng:"
+
+#: qml/ConfigAppearance.qml:372
+msgid "Icon scale:"
+msgstr "Tỷ lệ biểu tượng:"
 
 #: qml/ConfigBehavior.qml:50
 msgctxt "@info"
@@ -342,426 +642,6 @@ msgctxt "@option:check completes sentence: New tasks appear"
 msgid "On the top"
 msgstr "Trên cùng"
 
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Unmute"
-msgstr "Bỏ tắt tiếng"
-
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Mute"
-msgstr "Tắt tiếng"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Unmute %1"
-msgstr "Bỏ tắt tiếng %1"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Mute %1"
-msgstr "Tắt tiếng %1"
-
-#: qml/Task.qml:360
-msgctxt "@info:usagetip %1 application name"
-msgid "Launch %1"
-msgstr "Khởi chạy %1"
-
-#: qml/Task.qml:365
-msgctxt "@info:tooltip"
-msgid "There is %1 new message."
-msgid_plural "There are %1 new messages."
-msgstr[0] "Có %1 thông điệp mới."
-
-#: qml/Task.qml:373
-msgctxt "@info:usagetip %1 task name"
-msgid "Show Task tooltip for %1"
-msgstr "Hiện chú giải tác vụ cho %1"
-
-#: qml/Task.qml:377
-msgctxt "@info:usagetip %1 task name"
-msgid "Show windows side by side for %1"
-msgstr "Hiện các cửa sổ ở cạnh nhau cho %1"
-
-#: qml/Task.qml:382
-msgctxt "@info:usagetip %1 task name"
-msgid "Open textual list of windows for %1"
-msgstr "Mở danh sách dạng chữ của các cửa sổ cho %1"
-
-#: qml/Task.qml:386
-msgctxt "@info:usagetip %1 task name"
-msgid "Activate %1"
-msgstr "Kích hoạt %1"
-
-#: qml/ToolTipInstance.qml:458
-msgctxt "button to unmute app"
-msgid "Unmute %1"
-msgstr "Bỏ tắt tiếng %1"
-
-#: qml/ToolTipInstance.qml:459
-msgctxt "button to mute app"
-msgid "Mute %1"
-msgstr "Tắt tiếng %1"
-
-#: qml/ToolTipInstance.qml:477
-msgctxt "Accessibility data on volume slider"
-msgid "Adjust volume for %1"
-msgstr "Điều chỉnh âm lượng của %1"
-
-#: qml/ToolTipInstance.qml:493
-msgctxt "volume percentage"
-msgid "%1%"
-msgstr "%1%"
-
-#: qml/ToolTipInstance.qml:497
-msgctxt "only used for sizing, should be widest possible string"
-msgid "100%"
-msgstr "100%"
-
-#: qml/ToolTipInstance.qml:513
-msgctxt "Comma-separated list of desktops"
-msgid "On %1"
-msgstr "Ở %1"
-
-#: qml/ToolTipInstance.qml:516
-msgctxt "Comma-separated list of desktops"
-msgid "Pinned to all desktops"
-msgstr "Ghim vào tất cả các bàn làm việc"
-
-#: qml/ToolTipInstance.qml:522
-msgctxt "Which virtual desktop a window is currently on"
-msgid "Available on all activities"
-msgstr "Hiện có ở tất cả các Hoạt động"
-
-#: qml/ToolTipInstance.qml:532
-msgctxt "Activities a window is currently on (apart from the current one)"
-msgid "Also available on %1"
-msgstr "Còn hiện có ở %1"
-
-#: qml/ToolTipInstance.qml:536
-msgctxt "Which activities a window is currently on"
-msgid "Available on %1"
-msgstr "Hiện có ở %1"
-
-#: qml/config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "Appearance"
-msgstr "Giao diện"
-
-#: qml/config.qml:18
-msgctxt "@title:group for configuration dialog page"
-msgid "Behavior"
-msgstr "Hành động"
-
-#: qml/ConfigAppearance.qml:66
-msgctxt "@label for several checkboxes"
-msgid "General:"
-msgstr "Chung:"
-
-#: qml/ConfigAppearance.qml:67
-msgctxt "@option:check section General"
-msgid "Show small window previews when hovering over tasks"
-msgstr "Hiển thị bản xem trước cửa sổ nhỏ khi di chuột qua các tác vụ"
-
-#: qml/ConfigAppearance.qml:75
-msgctxt "@option:check section General"
-msgid "Use Windows 11 style window previews"
-msgstr "Sử dụng bản xem trước cửa sổ kiểu Windows 11"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over previews"
-msgstr "Ẩn các cửa sổ khác khi di chuột qua các bản xem trước"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over tooltips"
-msgstr "Ẩn các cửa sổ khác khi di chuột qua các chú giải công cụ"
-
-#: qml/ConfigAppearance.qml:88
-msgctxt "@option:check section General"
-msgid "Show an indicator when a task is playing audio"
-msgstr "Hiển thị chỉ báo khi một tác vụ đang phát âm thanh"
-
-#: qml/ConfigAppearance.qml:99
-msgctxt "@option:check section General"
-msgid "Mute task when clicking indicator"
-msgstr "Tắt tiếng tác vụ khi nhấp vào chỉ báo"
-
-#: qml/ConfigAppearance.qml:108
-msgctxt "@option:check section General"
-msgid "Show media and volume controls in tooltip"
-msgstr "Hiển thị các điều khiển phương tiện và âm lượng trong chú giải công cụ"
-
-#: qml/ConfigAppearance.qml:117
-msgctxt "@option:check section General"
-msgid "Fill free space on panel"
-msgstr "Điền vào không gian trống trên bảng điều khiển"
-
-#: qml/ConfigAppearance.qml:129
-msgctxt "@label:listbox"
-msgid "Maximum task width:"
-msgstr "Chiều rộng tác vụ tối đa:"
-
-#: qml/ConfigAppearance.qml:132
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Narrow"
-msgstr "Hẹp"
-
-#: qml/ConfigAppearance.qml:133
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Medium"
-msgstr "Trung bình"
-
-#: qml/ConfigAppearance.qml:134
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Wide"
-msgstr "rộng"
-
-#: qml/ConfigAppearance.qml:146
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-column view:"
-msgstr "Sử dụng chế độ xem nhiều cột:"
-
-#: qml/ConfigAppearance.qml:147
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-row view:"
-msgstr "Sử dụng chế độ xem nhiều hàng:"
-
-#: qml/ConfigAppearance.qml:153
-msgctxt "@option:radio Never use multi-column view for Task Manager"
-msgid "Never"
-msgstr "Không bao giờ"
-
-#: qml/ConfigAppearance.qml:164
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "When panel is low on space and thick enough"
-msgstr "Khi bảng điều khiển thiếu không gian và đủ dày"
-
-#: qml/ConfigAppearance.qml:175
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "Always when panel is thick enough"
-msgstr "Luôn luôn khi tấm panel đủ dày"
-
-#: qml/ConfigAppearance.qml:182
-msgctxt "@label:spinbox maximum number of columns for tasks"
-msgid "Maximum columns:"
-msgstr "Cột tối đa:"
-
-#: qml/ConfigAppearance.qml:183
-msgctxt "@label:spinbox maximum number of rows for tasks"
-msgid "Maximum rows:"
-msgstr "Hàng tối đa:"
-
-#: qml/ConfigAppearance.qml:193
-msgctxt "@label:listbox"
-msgid "Spacing between icons:"
-msgstr "Khoảng cách giữa các biểu tượng:"
-
-#: qml/ConfigAppearance.qml:197
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Small"
-msgstr "Nhỏ"
-
-#: qml/ConfigAppearance.qml:201
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Normal"
-msgstr "Trung bình"
-
-#: qml/ConfigAppearance.qml:205
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Large"
-msgstr "Lớn"
-
-#: qml/ConfigAppearance.qml:228
-msgctxt "@label for checkbox"
-msgid "Mini Tooltip:"
-msgstr "Chú giải công cụ nhỏ:"
-
-#: qml/ConfigAppearance.qml:229
-msgctxt "@option:check section Mini Tooltip"
-msgid "Use compact tooltip style"
-msgstr "Sử dụng kiểu chú giải công cụ nhỏ gọn"
-
-#: qml/ConfigAppearance.qml:234
-msgctxt "@label for checkbox"
-msgid "Custom Decorations:"
-msgstr "Trang trí tùy chỉnh:"
-
-#: qml/ConfigAppearance.qml:235
-msgctxt "@option:check"
-msgid "Use custom task decorations (highlight, indicator)"
-msgstr "Sử dụng trang trí nhiệm vụ tùy chỉnh (đánh dấu, chỉ báo)"
-
-#: qml/ConfigAppearance.qml:245
-msgctxt "@label for checkbox"
-msgid "Theme Decorations:"
-msgstr "Trang trí theo chủ đề:"
-
-#: qml/ConfigAppearance.qml:246
-msgctxt "@option:check"
-msgid "Use KDE theme hover/active decorations"
-msgstr "Sử dụng di chuột qua chủ đề KDE/trang trí đang hoạt động"
-
-#: qml/ConfigAppearance.qml:260
-msgctxt "@label for checkbox"
-msgid "Indicator:"
-msgstr "Chỉ tiêu"
-
-#: qml/ConfigAppearance.qml:261
-msgctxt "@option:check"
-msgid "Show custom indicator bar"
-msgstr "Hiển thị thanh chỉ báo tùy chỉnh"
-
-#: qml/ConfigAppearance.qml:267
-msgctxt "@label:listbox"
-msgid "Indicator position:"
-msgstr "Vị trí chỉ báo:"
-
-#: qml/ConfigAppearance.qml:271
-msgctxt "@item:inlistbox indicator position"
-msgid "Bottom"
-msgstr "Dưới"
-
-#: qml/ConfigAppearance.qml:272
-msgctxt "@item:inlistbox indicator position"
-msgid "Top"
-msgstr "Trên"
-
-#: qml/ConfigAppearance.qml:273
-msgctxt "@item:inlistbox indicator position"
-msgid "Left"
-msgstr "Trái"
-
-#: qml/ConfigAppearance.qml:274
-msgctxt "@item:inlistbox indicator position"
-msgid "Right"
-msgstr "Phải"
-
-#: qml/ConfigAppearance.qml:283
-msgid "Animation"
-msgstr "Chuyển Động"
-
-#: qml/ConfigAppearance.qml:289
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "Tốc độ hiệu ứng"
-
-#: qml/ConfigAppearance.qml:292
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "Rất nhanh"
-
-#: qml/ConfigAppearance.qml:293
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "Nhanh"
-
-#: qml/ConfigAppearance.qml:294
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "Trung bình"
-
-#: qml/ConfigAppearance.qml:295
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "Chậm"
-
-#: qml/ConfigAppearance.qml:296
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "Rất chậm"
-
-#: qml/ConfigAppearance.qml:302
-msgid "Icon hover effect"
-msgstr "Hiệu ứng hình ảnh di chuột"
-
-#: qml/ConfigAppearance.qml:308
-msgctxt "@label:listbox"
-msgid "Hover direction:"
-msgstr "Hướng di chuột:"
-
-#: qml/ConfigAppearance.qml:312
-msgctxt "@item:inlistbox hover direction"
-msgid "Up"
-msgstr "Lên"
-
-#: qml/ConfigAppearance.qml:313
-msgctxt "@item:inlistbox hover direction"
-msgid "Down"
-msgstr "Xuống"
-
-#: qml/ConfigAppearance.qml:314
-msgctxt "@item:inlistbox hover direction"
-msgid "Left"
-msgstr "Trái"
-
-#: qml/ConfigAppearance.qml:315
-msgctxt "@item:inlistbox hover direction"
-msgid "Right"
-msgstr "Phải"
-
-#: qml/ConfigAppearance.qml:321
-msgid "Show highlight background on hover/active"
-msgstr "Hiển thị nền nổi bật khi di chuột/hoạt động"
-
-#: qml/ConfigAppearance.qml:328
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "Hình dạng tô sáng:"
-
-#: qml/ConfigAppearance.qml:332
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded Rectangle"
-msgstr "Hình chữ nhật (góc bo tròn)"
-
-#: qml/ConfigAppearance.qml:333
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "Hình Chữ Nhật"
-
-#: qml/ConfigAppearance.qml:334
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "Hình Tròn"
-
-#: qml/ConfigAppearance.qml:340
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (dark):"
-msgstr "Độ mờ của phần tô sáng (tối):"
-
-#: qml/ConfigAppearance.qml:353
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (light):"
-msgstr "Độ mờ của phần tô sáng (sáng):"
-
-#: qml/ConfigAppearance.qml:366
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "Kích thước tô sáng:"
-
-#: qml/ConfigAppearance.qml:379
-msgid "Icon scale:"
-msgstr "Tỷ lệ biểu tượng:"
-
-#: qml/TaskBadgeOverlay.qml:109
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "9k+"
-msgstr "9k"
-
-#: qml/TaskBadgeOverlay.qml:112
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "%1k"
-msgstr "%1k"
-
 #: qml/ContextMenu.qml:109
 msgctxt "@title:group for section of menu items"
 msgid "Places"
@@ -951,6 +831,124 @@ msgstr "&Đóng tất cả"
 msgctxt "@action:inmenu"
 msgid "&Close"
 msgstr "&Đóng"
+
+#: qml/Task.qml:360
+msgctxt "@info:usagetip %1 application name"
+msgid "Launch %1"
+msgstr "Khởi chạy %1"
+
+#: qml/Task.qml:365
+msgctxt "@info:tooltip"
+msgid "There is %1 new message."
+msgid_plural "There are %1 new messages."
+msgstr[0] "Có %1 thông điệp mới."
+
+#: qml/Task.qml:373
+msgctxt "@info:usagetip %1 task name"
+msgid "Show Task tooltip for %1"
+msgstr "Hiện chú giải tác vụ cho %1"
+
+#: qml/Task.qml:377
+msgctxt "@info:usagetip %1 task name"
+msgid "Show windows side by side for %1"
+msgstr "Hiện các cửa sổ ở cạnh nhau cho %1"
+
+#: qml/Task.qml:382
+msgctxt "@info:usagetip %1 task name"
+msgid "Open textual list of windows for %1"
+msgstr "Mở danh sách dạng chữ của các cửa sổ cho %1"
+
+#: qml/Task.qml:386
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr "Kích hoạt %1"
+
+#: qml/TaskBadgeOverlay.qml:109
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "9k+"
+msgstr "9k"
+
+#: qml/TaskBadgeOverlay.qml:112
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "%1k"
+msgstr "%1k"
+
+#: qml/ToolTipInstance.qml:238 qml/ToolTipInstanceWin11.qml:295
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr "Đóng cửa sổ"
+
+#: qml/ToolTipInstance.qml:457
+msgctxt "button to unmute app"
+msgid "Unmute %1"
+msgstr "Bỏ tắt tiếng %1"
+
+#: qml/ToolTipInstance.qml:458
+msgctxt "button to mute app"
+msgid "Mute %1"
+msgstr "Tắt tiếng %1"
+
+#: qml/ToolTipInstance.qml:476
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "Điều chỉnh âm lượng của %1"
+
+#: qml/ToolTipInstance.qml:492
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/ToolTipInstance.qml:496
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: qml/ToolTipInstance.qml:512
+msgctxt "Comma-separated list of desktops"
+msgid "On %1"
+msgstr "Ở %1"
+
+#: qml/ToolTipInstance.qml:515
+msgctxt "Comma-separated list of desktops"
+msgid "Pinned to all desktops"
+msgstr "Ghim vào tất cả các bàn làm việc"
+
+#: qml/ToolTipInstance.qml:521
+msgctxt "Which virtual desktop a window is currently on"
+msgid "Available on all activities"
+msgstr "Hiện có ở tất cả các Hoạt động"
+
+#: qml/ToolTipInstance.qml:531
+msgctxt "Activities a window is currently on (apart from the current one)"
+msgid "Also available on %1"
+msgstr "Còn hiện có ở %1"
+
+#: qml/ToolTipInstance.qml:535
+msgctxt "Which activities a window is currently on"
+msgid "Available on %1"
+msgstr "Hiện có ở %1"
+
+#: qml/config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr "Giao diện"
+
+#: qml/config.qml:18
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr "Hành động"
+
+#~ msgctxt "@label for checkbox"
+#~ msgid "Mini Tooltip:"
+#~ msgstr "Chú giải công cụ nhỏ:"
+
+#~ msgctxt "@option:check section Mini Tooltip"
+#~ msgid "Use compact tooltip style"
+#~ msgstr "Sử dụng kiểu chú giải công cụ nhỏ gọn"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "Black"

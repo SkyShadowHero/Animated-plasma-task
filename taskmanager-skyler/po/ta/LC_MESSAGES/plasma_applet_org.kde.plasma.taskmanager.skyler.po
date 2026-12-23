@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_tasks\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2026-01-31 18:05+0530\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
@@ -53,10 +53,310 @@ msgctxt "@action:inmenu"
 msgid "Forget Recent Files"
 msgstr "சமீப கோப்புகளை மறந்துவிடு"
 
-#: qml/ToolTipInstanceWin11.qml:290 qml/ToolTipInstance.qml:244
-msgctxt "@info:tooltip Close this window"
-msgid "Close window"
-msgstr "சாளரத்தை மூடும்"
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "ஒலிமுடக்கத்தை நீக்கு"
+
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "ஒலியை அடக்கு"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Unmute %1"
+msgstr "%1-இன் ஒலியை அனுமதி"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Mute %1"
+msgstr "%1-இன் ஒலியை அடக்கு"
+
+#: qml/ConfigAppearance.qml:65
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr "பொதுவானவை:"
+
+#: qml/ConfigAppearance.qml:66
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr "பணிகளின் மீது சுட்டியை வைக்கும்போது சாளரங்களின் சிறிய முன்னோட்டத்தைக் காட்டு"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "விண்டோஸ் 11 பாணியிலான சாளர முன்னோட்டங்களைப் பயன்படுத்தவும்"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr "முன்னோட்டங்களின் மீது சுட்டியை வைக்கும்போது மற்ற சாளரங்களை மறை"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr "கருவித்துப்புகளின் மீது சுட்டியை வைக்கும்போது மற்ற சாளரங்களை மறை"
+
+#: qml/ConfigAppearance.qml:87
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr "ஒலிவிடும் பணிகளை குறி"
+
+#: qml/ConfigAppearance.qml:98
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr "குறியை கிளிக் செய்கையில் அப்பணியின் ஒலியை அடக்கு"
+
+#: qml/ConfigAppearance.qml:107
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr "கருவித்துப்பில் ஊடக மற்றும் ஒலி கட்டுப்படுத்திகளை காட்டு"
+
+#: qml/ConfigAppearance.qml:116
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr "பலகையிலுள்ள காலியிடத்தை நிரப்பு"
+
+#: qml/ConfigAppearance.qml:128
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr "உருப்படியின் அதிகபட்ச அகலம்:"
+
+#: qml/ConfigAppearance.qml:131
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr "குறுகியது"
+
+#: qml/ConfigAppearance.qml:132
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr "நடுத்தரமானது"
+
+#: qml/ConfigAppearance.qml:133
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr "அகலமானது"
+
+#: qml/ConfigAppearance.qml:145
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-column view:"
+msgstr "பல நெடுவரிசைகளைப் பயன்படுத்துவது:"
+
+#: qml/ConfigAppearance.qml:146
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-row view:"
+msgstr "பல வரிசைகளைப் பயன்படுத்துவது:"
+
+#: qml/ConfigAppearance.qml:152
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr "ஒருபோதும் வேண்டாம்"
+
+#: qml/ConfigAppearance.qml:163
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr "பலகையில் இடம் குறைவாக இருந்து அதன் அகலம் போதியதாக இருந்தால்"
+
+#: qml/ConfigAppearance.qml:174
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr "பலகையின் அகலம் போதியதாக இருந்தால்"
+
+#: qml/ConfigAppearance.qml:181
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr "அதிகபட்ச நெடுவரிசைகள்:"
+
+#: qml/ConfigAppearance.qml:182
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr "அதிகபட்ச வரிசைகள்:"
+
+#: qml/ConfigAppearance.qml:192
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr "சின்னங்களுக்கிடையேயான இடைவெளி:"
+
+#: qml/ConfigAppearance.qml:196
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "சிறியது"
+
+#: qml/ConfigAppearance.qml:200
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "நடுத்தரமானது"
+
+#: qml/ConfigAppearance.qml:204
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "பெரியது"
+
+#: qml/ConfigAppearance.qml:227
+msgctxt "@label for checkbox"
+msgid "Custom Decorations:"
+msgstr "தனிப்பயன் அலங்காரங்கள்:"
+
+#: qml/ConfigAppearance.qml:228
+msgctxt "@option:check"
+msgid "Use custom task decorations (highlight, indicator)"
+msgstr "தனிப்பயன் பணி அலங்காரங்களைப் பயன்படுத்தவும் (சிறப்பம்சமாக, காட்டி)"
+
+#: qml/ConfigAppearance.qml:238
+msgctxt "@label for checkbox"
+msgid "Theme Decorations:"
+msgstr "கருப்பொருள் அலங்காரங்கள்:"
+
+#: qml/ConfigAppearance.qml:239
+msgctxt "@option:check"
+msgid "Use KDE theme hover/active decorations"
+msgstr "KDE தீம் ஹோவர்/செயலில் உள்ள அலங்காரங்களை பயன்படுத்தவும்"
+
+#: qml/ConfigAppearance.qml:253
+msgctxt "@label for checkbox"
+msgid "Indicator:"
+msgstr "குறிகாட்டி:"
+
+#: qml/ConfigAppearance.qml:254
+msgctxt "@option:check"
+msgid "Show custom indicator bar"
+msgstr "தனிப்பயன் காட்டி பட்டியைக் காட்டவும்"
+
+#: qml/ConfigAppearance.qml:260
+msgctxt "@label:listbox"
+msgid "Indicator position:"
+msgstr "குறிகாட்டி நிலை:"
+
+#: qml/ConfigAppearance.qml:264
+msgctxt "@item:inlistbox indicator position"
+msgid "Bottom"
+msgstr "அடிப்பகுதி"
+
+#: qml/ConfigAppearance.qml:265
+msgctxt "@item:inlistbox indicator position"
+msgid "Top"
+msgstr "பம்பரம்"
+
+#: qml/ConfigAppearance.qml:266
+msgctxt "@item:inlistbox indicator position"
+msgid "Left"
+msgstr "இடதில்"
+
+#: qml/ConfigAppearance.qml:267
+msgctxt "@item:inlistbox indicator position"
+msgid "Right"
+msgstr "வலதில்"
+
+#: qml/ConfigAppearance.qml:276
+msgid "Animation"
+msgstr "இயங்குபடம்"
+
+#: qml/ConfigAppearance.qml:282
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "அசைவூட்டத்தின் வேகம்"
+
+#: qml/ConfigAppearance.qml:285
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "மிக வேகமான"
+
+#: qml/ConfigAppearance.qml:286
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "20: வேகமாக"
+
+#: qml/ConfigAppearance.qml:287
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "நடுத்தரமானது"
+
+#: qml/ConfigAppearance.qml:288
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "வேகம்"
+
+#: qml/ConfigAppearance.qml:289
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "மிகவும் மெதுவாக"
+
+#: qml/ConfigAppearance.qml:295
+msgid "Icon hover effect"
+msgstr "ஐகான் ஹோவர் விளைவு"
+
+#: qml/ConfigAppearance.qml:301
+msgctxt "@label:listbox"
+msgid "Hover direction:"
+msgstr "ஹோவர் திசை:"
+
+#: qml/ConfigAppearance.qml:305
+msgctxt "@item:inlistbox hover direction"
+msgid "Up"
+msgstr "மேலே"
+
+#: qml/ConfigAppearance.qml:306
+msgctxt "@item:inlistbox hover direction"
+msgid "Down"
+msgstr "கீழ்"
+
+#: qml/ConfigAppearance.qml:307
+msgctxt "@item:inlistbox hover direction"
+msgid "Left"
+msgstr "இடதில்"
+
+#: qml/ConfigAppearance.qml:308
+msgctxt "@item:inlistbox hover direction"
+msgid "Right"
+msgstr "வலதில்"
+
+#: qml/ConfigAppearance.qml:314
+msgid "Show highlight background on hover/active"
+msgstr "சுழல்/செயலில் உள்ள பின்னணியை முன்னிலைப்படுத்தவும்"
+
+#: qml/ConfigAppearance.qml:321
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "முன்னிலைப்படுத்தப்பட்ட வடிவம்:"
+
+#: qml/ConfigAppearance.qml:325
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded Rectangle"
+msgstr "வட்டவடிவ நீள்சதுரம்"
+
+#: qml/ConfigAppearance.qml:326
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "செவ்வகம்"
+
+#: qml/ConfigAppearance.qml:327
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "வட்டம்"
+
+#: qml/ConfigAppearance.qml:333
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "முன்னிலைப்படுத்தலின் ஒளிபுகாத்தன்மை (இருண்ட):"
+
+#: qml/ConfigAppearance.qml:346
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "முன்னிலைப்படுத்தலின் ஒளிபுகாத்தன்மை (வெளிர்ந்த):"
+
+#: qml/ConfigAppearance.qml:359
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "முன்னிலைப்படுத்தப்பட்ட அளவு:"
+
+#: qml/ConfigAppearance.qml:372
+msgid "Icon scale:"
+msgstr "ஐகான் அளவு:"
 
 #: qml/ConfigBehavior.qml:50
 msgctxt "@info"
@@ -342,427 +642,6 @@ msgctxt "@option:check completes sentence: New tasks appear"
 msgid "On the top"
 msgstr "மேலே"
 
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Unmute"
-msgstr "ஒலிமுடக்கத்தை நீக்கு"
-
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Mute"
-msgstr "ஒலியை அடக்கு"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Unmute %1"
-msgstr "%1-இன் ஒலியை அனுமதி"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Mute %1"
-msgstr "%1-இன் ஒலியை அடக்கு"
-
-#: qml/Task.qml:360
-msgctxt "@info:usagetip %1 application name"
-msgid "Launch %1"
-msgstr "%1 தனை இயக்கு"
-
-#: qml/Task.qml:365
-msgctxt "@info:tooltip"
-msgid "There is %1 new message."
-msgid_plural "There are %1 new messages."
-msgstr[0] "%1 புதிய செய்தி உள்ளது."
-msgstr[1] "%1 புதிய செய்திகள் உள்ளன."
-
-#: qml/Task.qml:373
-msgctxt "@info:usagetip %1 task name"
-msgid "Show Task tooltip for %1"
-msgstr "%1 என்பதற்கான கருவித் துப்பைக் காட்டும்"
-
-#: qml/Task.qml:377
-msgctxt "@info:usagetip %1 task name"
-msgid "Show windows side by side for %1"
-msgstr "%1 என்பதன் சாளரங்களை பக்கத்துப்பக்கத்தில் காட்டும்"
-
-#: qml/Task.qml:382
-msgctxt "@info:usagetip %1 task name"
-msgid "Open textual list of windows for %1"
-msgstr "%1 என்பதன் சாளரங்களின் உரைப்பட்டியலைத் திறக்கும்"
-
-#: qml/Task.qml:386
-msgctxt "@info:usagetip %1 task name"
-msgid "Activate %1"
-msgstr "%1-ஐ இயக்கு"
-
-#: qml/ToolTipInstance.qml:458
-msgctxt "button to unmute app"
-msgid "Unmute %1"
-msgstr "%1-இன் ஒலியை அனுமதி"
-
-#: qml/ToolTipInstance.qml:459
-msgctxt "button to mute app"
-msgid "Mute %1"
-msgstr "%1-இன் ஒலியை அடக்கு"
-
-#: qml/ToolTipInstance.qml:477
-msgctxt "Accessibility data on volume slider"
-msgid "Adjust volume for %1"
-msgstr "%1-இன் ஒலியளவை மாற்று"
-
-#: qml/ToolTipInstance.qml:493
-msgctxt "volume percentage"
-msgid "%1%"
-msgstr "%1%"
-
-#: qml/ToolTipInstance.qml:497
-msgctxt "only used for sizing, should be widest possible string"
-msgid "100%"
-msgstr "100%"
-
-#: qml/ToolTipInstance.qml:513
-msgctxt "Comma-separated list of desktops"
-msgid "On %1"
-msgstr "%1 தனில்"
-
-#: qml/ToolTipInstance.qml:516
-msgctxt "Comma-separated list of desktops"
-msgid "Pinned to all desktops"
-msgstr "அனைத்து பணிமேடைகளிலும் தக்கவைத்த‍து"
-
-#: qml/ToolTipInstance.qml:522
-msgctxt "Which virtual desktop a window is currently on"
-msgid "Available on all activities"
-msgstr "அனைத்து செயல்பாடுகளிலும் உள்ளது"
-
-#: qml/ToolTipInstance.qml:532
-msgctxt "Activities a window is currently on (apart from the current one)"
-msgid "Also available on %1"
-msgstr "%1-இலும் உள்ளது"
-
-#: qml/ToolTipInstance.qml:536
-msgctxt "Which activities a window is currently on"
-msgid "Available on %1"
-msgstr "%1-இல் உள்ளது"
-
-#: qml/config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "Appearance"
-msgstr "தோற்றம்"
-
-#: qml/config.qml:18
-msgctxt "@title:group for configuration dialog page"
-msgid "Behavior"
-msgstr "நடத்தை"
-
-#: qml/ConfigAppearance.qml:66
-msgctxt "@label for several checkboxes"
-msgid "General:"
-msgstr "பொதுவானவை:"
-
-#: qml/ConfigAppearance.qml:67
-msgctxt "@option:check section General"
-msgid "Show small window previews when hovering over tasks"
-msgstr "பணிகளின் மீது சுட்டியை வைக்கும்போது சாளரங்களின் சிறிய முன்னோட்டத்தைக் காட்டு"
-
-#: qml/ConfigAppearance.qml:75
-msgctxt "@option:check section General"
-msgid "Use Windows 11 style window previews"
-msgstr "விண்டோஸ் 11 பாணியிலான சாளர முன்னோட்டங்களைப் பயன்படுத்தவும்"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over previews"
-msgstr "முன்னோட்டங்களின் மீது சுட்டியை வைக்கும்போது மற்ற சாளரங்களை மறை"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over tooltips"
-msgstr "கருவித்துப்புகளின் மீது சுட்டியை வைக்கும்போது மற்ற சாளரங்களை மறை"
-
-#: qml/ConfigAppearance.qml:88
-msgctxt "@option:check section General"
-msgid "Show an indicator when a task is playing audio"
-msgstr "ஒலிவிடும் பணிகளை குறி"
-
-#: qml/ConfigAppearance.qml:99
-msgctxt "@option:check section General"
-msgid "Mute task when clicking indicator"
-msgstr "குறியை கிளிக் செய்கையில் அப்பணியின் ஒலியை அடக்கு"
-
-#: qml/ConfigAppearance.qml:108
-msgctxt "@option:check section General"
-msgid "Show media and volume controls in tooltip"
-msgstr "கருவித்துப்பில் ஊடக மற்றும் ஒலி கட்டுப்படுத்திகளை காட்டு"
-
-#: qml/ConfigAppearance.qml:117
-msgctxt "@option:check section General"
-msgid "Fill free space on panel"
-msgstr "பலகையிலுள்ள காலியிடத்தை நிரப்பு"
-
-#: qml/ConfigAppearance.qml:129
-msgctxt "@label:listbox"
-msgid "Maximum task width:"
-msgstr "உருப்படியின் அதிகபட்ச அகலம்:"
-
-#: qml/ConfigAppearance.qml:132
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Narrow"
-msgstr "குறுகியது"
-
-#: qml/ConfigAppearance.qml:133
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Medium"
-msgstr "நடுத்தரமானது"
-
-#: qml/ConfigAppearance.qml:134
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Wide"
-msgstr "அகலமானது"
-
-#: qml/ConfigAppearance.qml:146
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-column view:"
-msgstr "பல நெடுவரிசைகளைப் பயன்படுத்துவது:"
-
-#: qml/ConfigAppearance.qml:147
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-row view:"
-msgstr "பல வரிசைகளைப் பயன்படுத்துவது:"
-
-#: qml/ConfigAppearance.qml:153
-msgctxt "@option:radio Never use multi-column view for Task Manager"
-msgid "Never"
-msgstr "ஒருபோதும் வேண்டாம்"
-
-#: qml/ConfigAppearance.qml:164
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "When panel is low on space and thick enough"
-msgstr "பலகையில் இடம் குறைவாக இருந்து அதன் அகலம் போதியதாக இருந்தால்"
-
-#: qml/ConfigAppearance.qml:175
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "Always when panel is thick enough"
-msgstr "பலகையின் அகலம் போதியதாக இருந்தால்"
-
-#: qml/ConfigAppearance.qml:182
-msgctxt "@label:spinbox maximum number of columns for tasks"
-msgid "Maximum columns:"
-msgstr "அதிகபட்ச நெடுவரிசைகள்:"
-
-#: qml/ConfigAppearance.qml:183
-msgctxt "@label:spinbox maximum number of rows for tasks"
-msgid "Maximum rows:"
-msgstr "அதிகபட்ச வரிசைகள்:"
-
-#: qml/ConfigAppearance.qml:193
-msgctxt "@label:listbox"
-msgid "Spacing between icons:"
-msgstr "சின்னங்களுக்கிடையேயான இடைவெளி:"
-
-#: qml/ConfigAppearance.qml:197
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Small"
-msgstr "சிறியது"
-
-#: qml/ConfigAppearance.qml:201
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Normal"
-msgstr "நடுத்தரமானது"
-
-#: qml/ConfigAppearance.qml:205
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Large"
-msgstr "பெரியது"
-
-#: qml/ConfigAppearance.qml:228
-msgctxt "@label for checkbox"
-msgid "Mini Tooltip:"
-msgstr "மினி டூல்டிப்:"
-
-#: qml/ConfigAppearance.qml:229
-msgctxt "@option:check section Mini Tooltip"
-msgid "Use compact tooltip style"
-msgstr "காம்பாக்ட் டூல்டிப் ஸ்டைலைப் பயன்படுத்தவும்"
-
-#: qml/ConfigAppearance.qml:234
-msgctxt "@label for checkbox"
-msgid "Custom Decorations:"
-msgstr "தனிப்பயன் அலங்காரங்கள்:"
-
-#: qml/ConfigAppearance.qml:235
-msgctxt "@option:check"
-msgid "Use custom task decorations (highlight, indicator)"
-msgstr "தனிப்பயன் பணி அலங்காரங்களைப் பயன்படுத்தவும் (சிறப்பம்சமாக, காட்டி)"
-
-#: qml/ConfigAppearance.qml:245
-msgctxt "@label for checkbox"
-msgid "Theme Decorations:"
-msgstr "கருப்பொருள் அலங்காரங்கள்:"
-
-#: qml/ConfigAppearance.qml:246
-msgctxt "@option:check"
-msgid "Use KDE theme hover/active decorations"
-msgstr "KDE தீம் ஹோவர்/செயலில் உள்ள அலங்காரங்களை பயன்படுத்தவும்"
-
-#: qml/ConfigAppearance.qml:260
-msgctxt "@label for checkbox"
-msgid "Indicator:"
-msgstr "குறிகாட்டி:"
-
-#: qml/ConfigAppearance.qml:261
-msgctxt "@option:check"
-msgid "Show custom indicator bar"
-msgstr "தனிப்பயன் காட்டி பட்டியைக் காட்டவும்"
-
-#: qml/ConfigAppearance.qml:267
-msgctxt "@label:listbox"
-msgid "Indicator position:"
-msgstr "குறிகாட்டி நிலை:"
-
-#: qml/ConfigAppearance.qml:271
-msgctxt "@item:inlistbox indicator position"
-msgid "Bottom"
-msgstr "அடிப்பகுதி"
-
-#: qml/ConfigAppearance.qml:272
-msgctxt "@item:inlistbox indicator position"
-msgid "Top"
-msgstr "பம்பரம்"
-
-#: qml/ConfigAppearance.qml:273
-msgctxt "@item:inlistbox indicator position"
-msgid "Left"
-msgstr "இடதில்"
-
-#: qml/ConfigAppearance.qml:274
-msgctxt "@item:inlistbox indicator position"
-msgid "Right"
-msgstr "வலதில்"
-
-#: qml/ConfigAppearance.qml:283
-msgid "Animation"
-msgstr "இயங்குபடம்"
-
-#: qml/ConfigAppearance.qml:289
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "அசைவூட்டத்தின் வேகம்"
-
-#: qml/ConfigAppearance.qml:292
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "மிக வேகமான"
-
-#: qml/ConfigAppearance.qml:293
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "20: வேகமாக"
-
-#: qml/ConfigAppearance.qml:294
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "நடுத்தரமானது"
-
-#: qml/ConfigAppearance.qml:295
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "வேகம்"
-
-#: qml/ConfigAppearance.qml:296
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "மிகவும் மெதுவாக"
-
-#: qml/ConfigAppearance.qml:302
-msgid "Icon hover effect"
-msgstr "ஐகான் ஹோவர் விளைவு"
-
-#: qml/ConfigAppearance.qml:308
-msgctxt "@label:listbox"
-msgid "Hover direction:"
-msgstr "ஹோவர் திசை:"
-
-#: qml/ConfigAppearance.qml:312
-msgctxt "@item:inlistbox hover direction"
-msgid "Up"
-msgstr "மேலே"
-
-#: qml/ConfigAppearance.qml:313
-msgctxt "@item:inlistbox hover direction"
-msgid "Down"
-msgstr "கீழ்"
-
-#: qml/ConfigAppearance.qml:314
-msgctxt "@item:inlistbox hover direction"
-msgid "Left"
-msgstr "இடதில்"
-
-#: qml/ConfigAppearance.qml:315
-msgctxt "@item:inlistbox hover direction"
-msgid "Right"
-msgstr "வலதில்"
-
-#: qml/ConfigAppearance.qml:321
-msgid "Show highlight background on hover/active"
-msgstr "சுழல்/செயலில் உள்ள பின்னணியை முன்னிலைப்படுத்தவும்"
-
-#: qml/ConfigAppearance.qml:328
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "முன்னிலைப்படுத்தப்பட்ட வடிவம்:"
-
-#: qml/ConfigAppearance.qml:332
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded Rectangle"
-msgstr "வட்டவடிவ நீள்சதுரம்"
-
-#: qml/ConfigAppearance.qml:333
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "செவ்வகம்"
-
-#: qml/ConfigAppearance.qml:334
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "வட்டம்"
-
-#: qml/ConfigAppearance.qml:340
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (dark):"
-msgstr "முன்னிலைப்படுத்தலின் ஒளிபுகாத்தன்மை (இருண்ட):"
-
-#: qml/ConfigAppearance.qml:353
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (light):"
-msgstr "முன்னிலைப்படுத்தலின் ஒளிபுகாத்தன்மை (வெளிர்ந்த):"
-
-#: qml/ConfigAppearance.qml:366
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "முன்னிலைப்படுத்தப்பட்ட அளவு:"
-
-#: qml/ConfigAppearance.qml:379
-msgid "Icon scale:"
-msgstr "ஐகான் அளவு:"
-
-#: qml/TaskBadgeOverlay.qml:109
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "9k+"
-msgstr "9ஆ+"
-
-#: qml/TaskBadgeOverlay.qml:112
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "%1k"
-msgstr "%1ஆ"
-
 #: qml/ContextMenu.qml:109
 msgctxt "@title:group for section of menu items"
 msgid "Places"
@@ -952,6 +831,125 @@ msgstr "&அனைத்தையும் மூடு"
 msgctxt "@action:inmenu"
 msgid "&Close"
 msgstr "&மூடு"
+
+#: qml/Task.qml:360
+msgctxt "@info:usagetip %1 application name"
+msgid "Launch %1"
+msgstr "%1 தனை இயக்கு"
+
+#: qml/Task.qml:365
+msgctxt "@info:tooltip"
+msgid "There is %1 new message."
+msgid_plural "There are %1 new messages."
+msgstr[0] "%1 புதிய செய்தி உள்ளது."
+msgstr[1] "%1 புதிய செய்திகள் உள்ளன."
+
+#: qml/Task.qml:373
+msgctxt "@info:usagetip %1 task name"
+msgid "Show Task tooltip for %1"
+msgstr "%1 என்பதற்கான கருவித் துப்பைக் காட்டும்"
+
+#: qml/Task.qml:377
+msgctxt "@info:usagetip %1 task name"
+msgid "Show windows side by side for %1"
+msgstr "%1 என்பதன் சாளரங்களை பக்கத்துப்பக்கத்தில் காட்டும்"
+
+#: qml/Task.qml:382
+msgctxt "@info:usagetip %1 task name"
+msgid "Open textual list of windows for %1"
+msgstr "%1 என்பதன் சாளரங்களின் உரைப்பட்டியலைத் திறக்கும்"
+
+#: qml/Task.qml:386
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr "%1-ஐ இயக்கு"
+
+#: qml/TaskBadgeOverlay.qml:109
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "9k+"
+msgstr "9ஆ+"
+
+#: qml/TaskBadgeOverlay.qml:112
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "%1k"
+msgstr "%1ஆ"
+
+#: qml/ToolTipInstance.qml:238 qml/ToolTipInstanceWin11.qml:295
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr "சாளரத்தை மூடும்"
+
+#: qml/ToolTipInstance.qml:457
+msgctxt "button to unmute app"
+msgid "Unmute %1"
+msgstr "%1-இன் ஒலியை அனுமதி"
+
+#: qml/ToolTipInstance.qml:458
+msgctxt "button to mute app"
+msgid "Mute %1"
+msgstr "%1-இன் ஒலியை அடக்கு"
+
+#: qml/ToolTipInstance.qml:476
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "%1-இன் ஒலியளவை மாற்று"
+
+#: qml/ToolTipInstance.qml:492
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/ToolTipInstance.qml:496
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: qml/ToolTipInstance.qml:512
+msgctxt "Comma-separated list of desktops"
+msgid "On %1"
+msgstr "%1 தனில்"
+
+#: qml/ToolTipInstance.qml:515
+msgctxt "Comma-separated list of desktops"
+msgid "Pinned to all desktops"
+msgstr "அனைத்து பணிமேடைகளிலும் தக்கவைத்த‍து"
+
+#: qml/ToolTipInstance.qml:521
+msgctxt "Which virtual desktop a window is currently on"
+msgid "Available on all activities"
+msgstr "அனைத்து செயல்பாடுகளிலும் உள்ளது"
+
+#: qml/ToolTipInstance.qml:531
+msgctxt "Activities a window is currently on (apart from the current one)"
+msgid "Also available on %1"
+msgstr "%1-இலும் உள்ளது"
+
+#: qml/ToolTipInstance.qml:535
+msgctxt "Which activities a window is currently on"
+msgid "Available on %1"
+msgstr "%1-இல் உள்ளது"
+
+#: qml/config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr "தோற்றம்"
+
+#: qml/config.qml:18
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr "நடத்தை"
+
+#~ msgctxt "@label for checkbox"
+#~ msgid "Mini Tooltip:"
+#~ msgstr "மினி டூல்டிப்:"
+
+#~ msgctxt "@option:check section Mini Tooltip"
+#~ msgid "Use compact tooltip style"
+#~ msgstr "காம்பாக்ட் டூல்டிப் ஸ்டைலைப் பயன்படுத்தவும்"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "Black"

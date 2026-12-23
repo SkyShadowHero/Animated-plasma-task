@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2025-03-24 14:54-0500\n"
 "Last-Translator: A S Alam <aalam@punlinux.org>\n"
 "Language-Team: Punjabi <kde-i18n-doc@kde.org>\n"
@@ -14,37 +14,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 24.12.3\n"
 
-#: KickoffGridView.qml:116
-msgctxt "@info:whatsthis Accessible description"
-msgid "Grid with %1 rows, %2 columns"
-msgstr "%1 ਕਤਾਰਾਂ, %2 ਕਾਲਮਾਂ ਨਾਲ ਗਰਿੱਡ"
-
-#: PlacesPage.qml:68
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr "ਕੰਪਿਊਟਰ"
-
-#: PlacesPage.qml:69
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr "ਅਤੀਤ"
-
-#: PlacesPage.qml:70
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
-msgstr "ਅਕਸਰ ਵਰਤੇ"
-
-#: ConfigGeneral.qml:66
+#: ConfigGeneral.qml:64
 msgctxt "@label prefix for icon-only button"
 msgid "Icon:"
 msgstr "ਆਈਕਾਨ:"
 
-#: ConfigGeneral.qml:72
+#: ConfigGeneral.qml:70
 msgctxt "@action:button"
 msgid "Change Application Launcher's icon"
 msgstr "ਐਪਲੀਕੇਸਨ ਲਾਂਚਰ ਦਾ ਆਈਕਾਨ ਬਦਲੋ"
 
-#: ConfigGeneral.qml:73
+#: ConfigGeneral.qml:71
 msgctxt "@info:whatsthis"
 msgid ""
 "Current icon is %1. Click to open menu to change the current icon or reset "
@@ -53,87 +33,87 @@ msgstr ""
 "ਮੌਜੂਦਾ ਆਈਕਾਨ %1 ਹੈ। ਮੌਜੂਦਾ ਆਈਕਾਨ ਬਦਲਣ ਜਾਂ ਡਿਫਾਲਟ ਆਈਕਾਨ 'ਤੇ ਰੀਸੈਟ ਕਰਨ ਲਈ ਮੀਨੂ ਖੋਲ੍ਹਣ "
 "ਵਾਸਤੇ ਕਲਿੱਕ ਕਰੋ।"
 
-#: ConfigGeneral.qml:77
+#: ConfigGeneral.qml:75
 msgctxt "@info:tooltip"
 msgid "Icon name is \"%1\""
 msgstr "ਆਈਕਾਨ ਦਾ ਨਾਂ \"%1\" ਹੈ।"
 
-#: ConfigGeneral.qml:112
+#: ConfigGeneral.qml:110
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose…"
 msgstr "…ਚੁਣੋ"
 
-#: ConfigGeneral.qml:114
+#: ConfigGeneral.qml:112
 msgctxt "@info:whatsthis"
 msgid "Choose an icon for Application Launcher"
 msgstr "ਐਪਲੀਕੇਸ਼ਨ ਲਾਂਚਰ ਲਈ ਆਈਕਾਨ ਚੁਣੋ"
 
-#: ConfigGeneral.qml:118
+#: ConfigGeneral.qml:116
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Reset to default icon"
 msgstr "ਮੂਲ ਆਈਕਾਨ ਲਈ ਮੁੜ-ਸੈੱਟ ਕਰੋ"
 
-#: ConfigGeneral.qml:124
+#: ConfigGeneral.qml:122
 msgctxt "@action:inmenu"
 msgid "Remove icon"
 msgstr "ਆਈਕਾਨ ਹਟਾਓ"
 
-#: ConfigGeneral.qml:135
+#: ConfigGeneral.qml:133
 msgctxt "@label:textbox"
 msgid "Text label:"
 msgstr "ਲਿਖਤ ਲੇਬਲ:"
 
-#: ConfigGeneral.qml:137
+#: ConfigGeneral.qml:135
 msgctxt "@info:placeholder"
 msgid "Type here to add a text label"
 msgstr "ਲਿਖਤ ਲੇਬਲ ਜੋੜਣ ਲਈ ਇੱਥੇ ਲਿਖੋ"
 
-#: ConfigGeneral.qml:151
+#: ConfigGeneral.qml:149
 msgctxt "@action:button"
 msgid "Reset menu label"
 msgstr "ਮੇਨੂ ਲੇਬਲ ਮੁੜ-ਸੈ਼ਟ ਕਰੋ"
 
-#: ConfigGeneral.qml:164
+#: ConfigGeneral.qml:162
 msgctxt "@info"
 msgid "A text label cannot be set when the Panel is vertical."
 msgstr "ਟੈਕਸਟ ਲੇਬਲ ਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਜਦੋਂ ਪੈਨਲ ਲੰਬਕਾਰੀ ਹੋਵੇ।"
 
-#: ConfigGeneral.qml:176
+#: ConfigGeneral.qml:174
 msgctxt "@label:listbox"
 msgid "Show applications as:"
 msgstr "ਐਪਲੀਕੇਸ਼ਨ ਇੰਝ ਵੇਖੋ:"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Name only"
 msgstr "ਸਿਰਫ਼ ਨਾਂ"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Description only"
 msgstr "ਸਿਰਫ਼ ਵੇਰਵਾ"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Name (Description)"
 msgstr "ਨਾਂ (ਵੇਰਵਾ)"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Description (Name)"
 msgstr "ਵੇਰਵਾ (ਨਾਂ)"
 
-#: ConfigGeneral.qml:186
+#: ConfigGeneral.qml:184
 msgctxt "General options"
 msgid "General:"
 msgstr "ਆਮ:"
 
-#: ConfigGeneral.qml:190
+#: ConfigGeneral.qml:188
 msgctxt "@option:check"
 msgid "Sort applications alphabetically"
 msgstr "ਐਪਲੀਕੇਸ਼ਨ ਵਰਣਮਾਲਾ ਅਨੁਸਾਰ ਲੜੀਬੱਧ"
 
-#: ConfigGeneral.qml:194
+#: ConfigGeneral.qml:192
 msgctxt "@info:whatsthis"
 msgid ""
 "This doesn't affect how applications are sorted in either search results or "
@@ -142,318 +122,274 @@ msgstr ""
 "ਇਹ ਪ੍ਰਭਾਵਤ ਨਹੀਂ ਕਰਦਾ ਕਿ ਐਪਲੀਕੇਸ਼ਨਾਂ ਨੂੰ ਜਾਂ ਤਾਂ ਖੋਜ ਨਤੀਜਿਆਂ ਜਾਂ ਮਨਪਸੰਦ ਪੰਨੇ ਵਿੱਚ ਕਿਵੇਂ ਕ੍ਰਮਬੱਧ "
 "ਕੀਤਾ ਜਾਂਦਾ ਹੈ."
 
-#: ConfigGeneral.qml:200
+#: ConfigGeneral.qml:198
 msgctxt "@option:check"
 msgid "Use compact list item style"
 msgstr "ਸੰਖੇਪ ਲਿਸਟ ਆਈਟਮ ਸ਼ੈਲੀ ਵਰਤੋਂ"
 
-#: ConfigGeneral.qml:206
+#: ConfigGeneral.qml:204
 msgctxt "@option:check"
 msgid "Highlight newly-installed applications"
 msgstr "ਨਵੀਆਂ ਇੰਸਟਾਲ ਕੀਤੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਉਜਾਗਰ ਕਰੋ"
 
-#: ConfigGeneral.qml:211
+#: ConfigGeneral.qml:209
+msgctxt "@option:check"
+msgid "Show Flatpak emblem on application icons"
+msgstr "ਐਪਲੀਕੇਸ਼ਨ ਆਈਕਾਨਾਂ ਉੱਤੇ Flatpak ਚਿੰਨ੍ਹ ਵੇਖੋ"
+
+#: ConfigGeneral.qml:214
 msgid "Icon hover effect"
 msgstr "ਆਈਕਾਨ ਹੋਵਰ ਪ੍ਰਭਾਵ"
 
-#: ConfigGeneral.qml:221
+#: ConfigGeneral.qml:224
 msgctxt "@option:check"
 msgid "Use KDE theme decorations"
 msgstr "KDE ਥੀਮ ਸਜਾਵਟ ਵਰਤੋਂ"
 
-#: ConfigGeneral.qml:227
+#: ConfigGeneral.qml:230
 msgctxt "@option:check"
 msgid "Use custom launcher decorations"
 msgstr "ਕਸਟਮ ਲਾਂਚਰ ਸਜਾਵਟ ਵਰਤੋਂ"
 
-#: ConfigGeneral.qml:233
+#: ConfigGeneral.qml:236
 msgctxt "@option:check"
 msgid "Show highlight background on hover"
 msgstr "ਹੋਵਰ ਉੱਤੇ ਹਾਈਲਾਈਟ ਬੈਕਗਰਾਊਂਡ ਵੇਖੋ"
 
-#: ConfigGeneral.qml:240
+#: ConfigGeneral.qml:243
 msgctxt "@label:listbox"
 msgid "Highlight shape:"
 msgstr "ਹਾਈਲਾਈਟ ਸ਼ਕਲ:"
 
-#: ConfigGeneral.qml:244
+#: ConfigGeneral.qml:247
 msgctxt "@item:inlistbox highlight shape"
 msgid "Rounded rectangle"
 msgstr "ਗੋਲ ਕਿਨਾਰੇ ਵਾਲੀ ਚਤੁਰਭੁਜ"
 
-#: ConfigGeneral.qml:245
+#: ConfigGeneral.qml:248
 msgctxt "@item:inlistbox highlight shape"
 msgid "Rectangle"
 msgstr "ਚਤੁਰਭੁਜ"
 
-#: ConfigGeneral.qml:246
+#: ConfigGeneral.qml:249
 msgctxt "@item:inlistbox highlight shape"
 msgid "Circle"
 msgstr "ਚੱਕਰ"
 
-#: ConfigGeneral.qml:252
+#: ConfigGeneral.qml:255
 msgctxt "@label:spinbox"
 msgid "Highlight opacity (dark):"
 msgstr "ਹਾਈਲਾਈਟ ਅਪਾਰਦਰਸ਼ਤਾ (ਗੂੜ੍ਹਾ):"
 
-#: ConfigGeneral.qml:265
+#: ConfigGeneral.qml:268
 msgctxt "@label:spinbox"
 msgid "Highlight opacity (light):"
 msgstr "ਹਾਈਲਾਈਟ ਅਪਾਰਦਰਸ਼ਤਾ (ਹਲਕਾ):"
 
-#: ConfigGeneral.qml:278
+#: ConfigGeneral.qml:281
 msgctxt "@label:spinbox"
 msgid "Highlight size:"
 msgstr "ਹਾਈਲਾਈਟ ਸਾਈਜ਼:"
 
-#: ConfigGeneral.qml:291
+#: ConfigGeneral.qml:294
 msgctxt "@label:listbox"
 msgid "Animation speed:"
 msgstr "ਐਨੀਮੇਸ਼ਨ ਗਤੀ:"
 
-#: ConfigGeneral.qml:295
+#: ConfigGeneral.qml:298
 msgctxt "@item:inlistbox animation speed"
 msgid "Very Fast"
 msgstr "ਬਹੁਤ ਤੇਜ਼"
 
-#: ConfigGeneral.qml:296
+#: ConfigGeneral.qml:299
 msgctxt "@item:inlistbox animation speed"
 msgid "Fast"
 msgstr "ਤੇਜ਼"
 
-#: ConfigGeneral.qml:297
+#: ConfigGeneral.qml:300
 msgctxt "@item:inlistbox animation speed"
 msgid "Normal"
 msgstr "ਸਧਾਰਨ"
 
-#: ConfigGeneral.qml:298
+#: ConfigGeneral.qml:301
 msgctxt "@item:inlistbox animation speed"
 msgid "Slow"
 msgstr "ਹੌਲੀ"
 
-#: ConfigGeneral.qml:299
+#: ConfigGeneral.qml:302
 msgctxt "@item:inlistbox animation speed"
 msgid "Very Slow"
 msgstr "ਬਹੁਤ ਹੌਲੀ"
 
-#: ConfigGeneral.qml:309
+#: ConfigGeneral.qml:312
 msgctxt "@option:check"
 msgid "Use Fluent (Windows 11) styling for the popup"
 msgstr "ਪੌਪਅਪ ਲਈ ਫਲੂਐਂਟ (ਵਿੰਡੋਜ਼ 11) ਸਟਾਈਲਿੰਗ ਦੀ ਵਰਤੋਂ ਕਰੋ"
 
-#: ConfigGeneral.qml:315
-msgctxt "@option:check"
-msgid "Fake acrylic backdrop behind the popup"
-msgstr "ਪੋਪਅੱਪ ਪਿੱਛੇ ਨਕਲੀ ਐਕ੍ਰਿਲਿਕ ਬੈਕਗਰਾਊਂਡ"
-
-#: ConfigGeneral.qml:322
-msgctxt "@label:group prefix for fake acrylic options"
-msgid "Fake acrylic mask:"
-msgstr "ਨਕਲੀ ਐਕ੍ਰਿਲਿਕ ਮਾਸਕ:"
-
-#: ConfigGeneral.qml:323
-msgctxt "@option:check"
-msgid "Take the corner radius from the Plasma style"
-msgstr "Plasma ਸਟਾਈਲ ਤੋਂ ਕੋਨੇ ਦਾ ਰੇਡੀਅਸ ਲਓ"
-
-#: ConfigGeneral.qml:330
-msgctxt "@label:spinbox"
-msgid "Corner radius:"
-msgstr "ਕੋਨੇ ਦਾ ਰੇਡੀਅਸ:"
-
-#: ConfigGeneral.qml:339
-msgid "%1 pixel"
-msgid_plural "%1 pixels"
-msgstr[0] "%1 ਪਿਕਸਲ"
-msgstr[1] "%1 ਪਿਕਸਲ"
-
-#: ConfigGeneral.qml:345
+#: ConfigGeneral.qml:318
 msgctxt "@label:group prefix for menu layout options"
 msgid "Menu layout:"
 msgstr "ਮੀਨੂ ਲੇਆਉਟ:"
 
-#: ConfigGeneral.qml:346
+#: ConfigGeneral.qml:319
 msgctxt "@option:check"
 msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
 msgstr "Windows 11 ਸਟਾਰਟ ਮੀਨੂ ਲੇਆਉਟ (ਪਿੰਨ ਕੀਤੇ, ਸਾਰੇ ਐਪ, ਹਾਲੀਆ)"
 
-#: ConfigGeneral.qml:353
+#: ConfigGeneral.qml:326
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "Popup position:"
 msgstr "ਪੌਪਅੱਪ ਸਥਿਤੀ:"
 
-#: ConfigGeneral.qml:354
+#: ConfigGeneral.qml:327
 msgctxt "@option:check"
 msgid "Open the launcher centred on the screen edge"
 msgstr "ਲਾਂਚਰ ਨੂੰ ਸਕਰੀਨ ਦੇ ਕਿਨਾਰੇ ਦੇ ਮੱਧ ਵਿੱਚ ਖੋਲ੍ਹੋ"
 
-#: ConfigGeneral.qml:361
+#: ConfigGeneral.qml:334
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "All apps:"
 msgstr "ਸਾਰੇ ਐਪ:"
 
-#: ConfigGeneral.qml:362
-msgctxt "@option:check"
-msgid "Show as pinned-style cards instead of a list"
-msgstr "ਸੂਚੀ ਦੀ ਥਾਂ ਪਿੰਨ ਕੀਤੇ ਕਾਰਡਾਂ ਵਜੋਂ ਦਿਖਾਓ"
+#: ConfigGeneral.qml:340
+msgctxt "@item:inlistbox all apps layout"
+msgid "Cards"
+msgstr "ਕਾਰਡ"
 
-#: ConfigGeneral.qml:369
+#: ConfigGeneral.qml:341
+msgctxt "@item:inlistbox all apps layout"
+msgid "List"
+msgstr "ਸੂਚੀ"
+
+#: ConfigGeneral.qml:347
 msgctxt "@label:listbox"
 msgid "Group by:"
 msgstr "ਇਸ ਅਨੁਸਾਰ ਗਰੁੱਪ ਕਰੋ:"
 
-#: ConfigGeneral.qml:372
+#: ConfigGeneral.qml:350
 msgctxt "@item:inlistbox all apps grouping"
 msgid "First letter (A–Z)"
 msgstr "ਪਹਿਲਾ ਅੱਖਰ (A–Z)"
 
-#: ConfigGeneral.qml:373
+#: ConfigGeneral.qml:351
 msgctxt "@item:inlistbox all apps grouping"
 msgid "Category"
 msgstr "ਸ਼੍ਰੇਣੀ"
 
-#: ConfigGeneral.qml:379
+#: ConfigGeneral.qml:357
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "Recent:"
 msgstr "ਹਾਲੀਆ:"
 
-#: ConfigGeneral.qml:380
+#: ConfigGeneral.qml:358
 msgctxt "@option:check"
 msgid "Show recently used items above All apps"
 msgstr "ਹਾਲ ਹੀ ਵਿੱਚ ਵਰਤੀਆਂ ਚੀਜ਼ਾਂ ਸਾਰੇ ਐਪ ਦੇ ਉੱਪਰ ਦਿਖਾਓ"
 
-#: ConfigGeneral.qml:387
+#: ConfigGeneral.qml:365
 msgctxt "@label:spinbox"
 msgid "Card size:"
 msgstr "ਕਾਰਡ ਸਾਈਜ਼:"
 
-#: ConfigGeneral.qml:400
+#: ConfigGeneral.qml:378
 msgctxt "@option:check"
 msgid "Switch sidebar categories when hovering over them"
 msgstr "ਜਦੋਂ ਸਾਈਡਬਾਰ ਉੱਤੇ ਹੋਵਰ ਕੀਤਾ ਜਾਵੇ ਤਾਂ ਸਾਈਡਬਾਰ ਸ਼੍ਰੇਣੀਆਂ ਬਦਲੋ"
 
-#: ConfigGeneral.qml:406
+#: ConfigGeneral.qml:384
 msgctxt "@action:button opens plasmasearch kcm"
 msgid "Configure Search Plugins…"
 msgstr "ਖੋਜ ਪਲੱਗਇਨ ਸੰਰਚਨਾ..."
 
-#: ConfigGeneral.qml:416
+#: ConfigGeneral.qml:394
 msgctxt "@label:group prefix for radio button group"
 msgid "Sidebar position:"
 msgstr "ਸਾਈਡਬਾਰ ਸਥਿਤੀ:"
 
-#: ConfigGeneral.qml:417 ConfigGeneral.qml:425
+#: ConfigGeneral.qml:395 ConfigGeneral.qml:403
 msgctxt "@option:radio sidebar position"
 msgid "Right"
 msgstr "ਸੱਜਾ"
 
-#: ConfigGeneral.qml:417
+#: ConfigGeneral.qml:395
 msgctxt "option:radio sidebar position"
 msgid "Left"
 msgstr "ਖੱਬਾ"
 
-#: ConfigGeneral.qml:425
+#: ConfigGeneral.qml:403
 msgctxt "@option:radio sidebar position"
 msgid "Left"
 msgstr "ਖੱਬਾ"
 
-#: ConfigGeneral.qml:433
+#: ConfigGeneral.qml:411
 msgctxt "@title:group prefix for radio button group"
 msgid "Show favorites:"
 msgstr "ਪਸੰਦੀਦਾ ਵਿੱਚ ਵੇਖਾਓ"
 
-#: ConfigGeneral.qml:434
+#: ConfigGeneral.qml:412
 msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
 msgid "In a grid"
 msgstr "ਇੱਕ ਗਰਿੱਡ ਵਿੱਚ"
 
-#: ConfigGeneral.qml:442
+#: ConfigGeneral.qml:420
 msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
 msgid "In a list"
 msgstr "ਇੱਕ ਸੂਚੀ ਵਿੱਚ"
 
-#: ConfigGeneral.qml:450
+#: ConfigGeneral.qml:428
 msgctxt "@title:group prefix for radio button group"
 msgid "Show other applications:"
 msgstr "ਹੋਰ ਐਪਲੀਕੇਸ਼ਨ ਵੇਖੋ:"
 
-#: ConfigGeneral.qml:451
+#: ConfigGeneral.qml:429
 msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
 msgid "In a grid"
 msgstr "ਇੱਕ ਗਰਿੱਡ ਵਿੱਚ"
 
-#: ConfigGeneral.qml:459
+#: ConfigGeneral.qml:437
 msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
 msgid "In a list"
 msgstr "ਇੱਕ ਸੂਚੀ ਵਿੱਚ"
 
-#: ConfigGeneral.qml:471
+#: ConfigGeneral.qml:449
 msgctxt "@title:group prefix for radio button group"
 msgid "Show buttons for:"
 msgstr "ਇਸ ਲਈ ਬਟਨ ਵੇਖੋ:"
 
-#: ConfigGeneral.qml:472
+#: ConfigGeneral.qml:450
 msgctxt "@option:radio Show buttons for"
 msgid "Power"
 msgstr "ਪਾਵਰ"
 
-#: ConfigGeneral.qml:481
+#: ConfigGeneral.qml:459
 msgctxt "@option:radio Show buttons for"
 msgid "Session"
 msgstr "ਸੈਸ਼ਨ"
 
-#: ConfigGeneral.qml:490
+#: ConfigGeneral.qml:468
 msgctxt "@option:radio Show buttons for"
 msgid "Power and session"
 msgstr "ਪਾਵਰ ਅਤੇ ਸੈਸ਼ਨ"
 
-#: ConfigGeneral.qml:499
+#: ConfigGeneral.qml:477
 msgctxt "@option:check"
 msgid "Show action button captions"
 msgstr "ਐਕਸ਼ਨ ਬਟਨ ਸੁਰਖੀ ਵੇਖੋ"
 
-#: code/tools.js:32
-msgid "Remove from Favorites"
-msgstr "ਪਸੰਦੀਦਾ ਵਿੱਚੋਂ ਹਟਾਓ"
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "ਐਪਲੀਕੇਸ਼ਨਾਂ"
 
-#: code/tools.js:36
-msgid "Add to Favorites"
-msgstr "ਪਸੰਦਾਂ ਵਿੱਚ ਜੋੜੋ"
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "ਥਾਵਾਂ"
 
-#: code/tools.js:60
-msgid "On All Activities"
-msgstr "ਸਭ ਸਰਗਰਮੀਆਂ ਉੱਤੇ"
-
-#: code/tools.js:110
-msgid "On the Current Activity"
-msgstr "ਮੌਜੂਦਾ ਸਰਗਰਮੀ ਉੱਤੇ"
-
-#: code/tools.js:124
-msgid "Show in Favorites"
-msgstr "ਪਸੰਦੀਦਾ ਵਿੱਚ ਵੇਖਾਓ"
-
-#: KickoffListDelegate.qml:157
-msgctxt "Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "_ਨਵਾਂ"
-
-#: KickoffListDelegate.qml:163
-msgid "There is a newly-installed application in this category"
-msgstr "ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਇੱਕ ਨਵੀਂ ਸਥਾਪਿਤ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ ਹੈ"
-
-#: KickoffListDelegate.qml:164
-msgid "Newly-installed application"
-msgstr "ਨਵੀਂ-ਇੰਸਟਾਲ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ"
-
-#: config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "General"
-msgstr "ਆਮ:"
-
-#: main.qml:979
-msgctxt "@action:inmenu launches kmenuedit"
-msgid "Edit Applications…"
-msgstr "ਐਪਲੀਕੇਸ਼ਨ ਸੰਪਾਦਿਤ ਕਰੋ..."
+#: FullRepresentation.qml:152 Win11StartMenu.qml:3603
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "ਕੋਈ ਮੇਲ ਨਹੀਂ"
 
 #: Header.qml:137
 msgctxt "@action:button icon-only, for tooltip/Accessible"
@@ -467,15 +403,33 @@ msgctxt ""
 msgid "Keep Open"
 msgstr "ਖੁੱਲਾ ਰੱਖੋ"
 
-#: Footer.qml:275
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr "ਐਪਲੀਕੇਸ਼ਨਾਂ"
+#: KickoffGridDelegate.qml:82
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "_ਨਵਾਂ"
 
-#: Footer.qml:291
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr "ਥਾਵਾਂ"
+#: KickoffGridDelegate.qml:87
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "ਨਵੀਂ-ਇੰਸਟਾਲ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "%1 ਕਤਾਰਾਂ, %2 ਕਾਲਮਾਂ ਨਾਲ ਗਰਿੱਡ"
+
+#: KickoffListDelegate.qml:170
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "_ਨਵਾਂ"
+
+#: KickoffListDelegate.qml:176
+msgid "There is a newly-installed application in this category"
+msgstr "ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਇੱਕ ਨਵੀਂ ਸਥਾਪਿਤ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ ਹੈ"
+
+#: KickoffListDelegate.qml:177
+msgid "Newly-installed application"
+msgstr "ਨਵੀਂ-ਇੰਸਟਾਲ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ"
 
 #: LeaveButtons.qml:205
 msgctxt "@title:menu menubutton"
@@ -497,60 +451,115 @@ msgctxt "@title:menu menubutton"
 msgid "Session and Power"
 msgstr "ਸੈਸ਼ਨ ਅਤੇ ਪਾਵਰ"
 
-#: KickoffGridDelegate.qml:69
-msgctxt "@label Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "_ਨਵਾਂ"
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "ਕੰਪਿਊਟਰ"
 
-#: KickoffGridDelegate.qml:74
-msgctxt "@label Accessible name for badge"
-msgid "Newly-installed application"
-msgstr "ਨਵੀਂ-ਇੰਸਟਾਲ ਕੀਤੀ ਐਪਲੀਕੇਸ਼ਨ"
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "ਅਤੀਤ"
 
-#: Win11StartMenu.qml:506
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "ਅਕਸਰ ਵਰਤੇ"
+
+#: Win11StartMenu.qml:614
 msgctxt "@info:placeholder Search applications"
 msgid "Search apps, files and settings"
 msgstr "ਐਪ, ਫ਼ਾਈਲਾਂ ਅਤੇ ਸੈਟਿੰਗਾਂ ਖੋਜੋ"
 
-#: Win11StartMenu.qml:653
+#: Win11StartMenu.qml:811
 msgctxt "@action:button"
 msgid "Open user settings"
 msgstr "ਯੂਜ਼ਰ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ"
 
-#: Win11StartMenu.qml:861
+#: Win11StartMenu.qml:1006
 msgctxt "@info:tooltip"
 msgid "More power options"
 msgstr "ਹੋਰ ਪਾਵਰ ਚੋਣਾਂ"
 
-#: Win11StartMenu.qml:2719
+#: Win11StartMenu.qml:2710
 msgctxt "@title:section pinned applications"
 msgid "Pinned"
 msgstr "ਪਿੰਨ ਕੀਤੇ"
 
-#: Win11StartMenu.qml:2787 Win11StartMenu.qml:3272
+#: Win11StartMenu.qml:2778 Win11StartMenu.qml:3298
 msgctxt "@title:section recently used items"
 msgid "Recent"
 msgstr "ਹਾਲੀਆ"
 
-#: Win11StartMenu.qml:2826 Win11StartMenu.qml:3391
+#: Win11StartMenu.qml:2817 Win11StartMenu.qml:3447
 msgctxt "@title:section all applications"
 msgid "All apps"
 msgstr "ਸਾਰੇ ਐਪ"
 
-#: Win11StartMenu.qml:3267 Win11StartMenu.qml:3386
+#: Win11StartMenu.qml:3292 Win11StartMenu.qml:3441
 msgctxt "@action:button"
 msgid "Back"
 msgstr "ਪਿੱਛੇ"
 
-#: Win11StartMenu.qml:3342
+#: Win11StartMenu.qml:3369
 msgctxt "@info no recent items yet"
 msgid "No recent items"
 msgstr "ਕੋਈ ਹਾਲੀਆ ਚੀਜ਼ ਨਹੀਂ"
 
-#: Win11StartMenu.qml:3546 FullRepresentation.qml:179
-msgctxt "@info:status"
-msgid "No matches"
-msgstr "ਕੋਈ ਮੇਲ ਨਹੀਂ"
+#: code/tools.js:32
+msgid "Remove from Favorites"
+msgstr "ਪਸੰਦੀਦਾ ਵਿੱਚੋਂ ਹਟਾਓ"
+
+#: code/tools.js:36
+msgid "Add to Favorites"
+msgstr "ਪਸੰਦਾਂ ਵਿੱਚ ਜੋੜੋ"
+
+#: code/tools.js:60
+msgid "On All Activities"
+msgstr "ਸਭ ਸਰਗਰਮੀਆਂ ਉੱਤੇ"
+
+#: code/tools.js:110
+msgid "On the Current Activity"
+msgstr "ਮੌਜੂਦਾ ਸਰਗਰਮੀ ਉੱਤੇ"
+
+#: code/tools.js:124
+msgid "Show in Favorites"
+msgstr "ਪਸੰਦੀਦਾ ਵਿੱਚ ਵੇਖਾਓ"
+
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "ਆਮ:"
+
+#: main.qml:1022
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "ਐਪਲੀਕੇਸ਼ਨ ਸੰਪਾਦਿਤ ਕਰੋ..."
+
+#~ msgctxt "@option:check"
+#~ msgid "Fake acrylic backdrop behind the popup"
+#~ msgstr "ਪੋਪਅੱਪ ਪਿੱਛੇ ਨਕਲੀ ਐਕ੍ਰਿਲਿਕ ਬੈਕਗਰਾਊਂਡ"
+
+#~ msgctxt "@label:group prefix for fake acrylic options"
+#~ msgid "Fake acrylic mask:"
+#~ msgstr "ਨਕਲੀ ਐਕ੍ਰਿਲਿਕ ਮਾਸਕ:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Take the corner radius from the Plasma style"
+#~ msgstr "Plasma ਸਟਾਈਲ ਤੋਂ ਕੋਨੇ ਦਾ ਰੇਡੀਅਸ ਲਓ"
+
+#~ msgctxt "@label:spinbox"
+#~ msgid "Corner radius:"
+#~ msgstr "ਕੋਨੇ ਦਾ ਰੇਡੀਅਸ:"
+
+#~ msgid "%1 pixel"
+#~ msgid_plural "%1 pixels"
+#~ msgstr[0] "%1 ਪਿਕਸਲ"
+#~ msgstr[1] "%1 ਪਿਕਸਲ"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show as pinned-style cards instead of a list"
+#~ msgstr "ਸੂਚੀ ਦੀ ਥਾਂ ਪਿੰਨ ਕੀਤੇ ਕਾਰਡਾਂ ਵਜੋਂ ਦਿਖਾਓ"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "White"

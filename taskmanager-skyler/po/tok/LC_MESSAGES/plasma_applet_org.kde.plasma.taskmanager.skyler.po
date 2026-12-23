@@ -1,0 +1,947 @@
+# tok translation for plasma_applet_org.kde.plasma.taskmanager.skyler
+# Copyright (C) 2026 This file is distributed under the same license as the
+# plasma6-applets-animated-taskmanager package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.taskmanager.skyler\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 09:00+0800\n"
+"PO-Revision-Date: 2026-12-23 09:00+0800\n"
+"Last-Translator: Janet Blackquill <uhhadd@gmail.com>\n"
+"Language-Team: C <kde-i18n-doc@kde.org>\n"
+"Language: tok\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 25.12.3\n"
+
+#: backend.cpp:374
+msgctxt "Show all user Places"
+msgid "%1 more Place…"
+msgid_plural "%1 more Places…"
+msgstr[0] "%1 ma ante…"
+msgstr[1] "%1 ma ante…"
+
+#: backend.cpp:458
+msgid "Recent Downloads"
+msgstr "lipu kama pi tenpo pini"
+
+#: backend.cpp:460
+msgid "Recent Connections"
+msgstr "linja pi tenpo pini"
+
+#: backend.cpp:462
+msgid "Recent Places"
+msgstr "ma pi tenpo pini"
+
+#: backend.cpp:471
+msgctxt "@action:inmenu"
+msgid "Forget Recent Downloads"
+msgstr "o weka e lipu kama pi tenpo pini"
+
+#: backend.cpp:473
+msgctxt "@action:inmenu"
+msgid "Forget Recent Connections"
+msgstr "o weka e linja pi tenpo pini"
+
+#: backend.cpp:475
+msgctxt "@action:inmenu"
+msgid "Forget Recent Places"
+msgstr "o weka e ma pi tenpo pini"
+
+#: backend.cpp:477
+msgctxt "@action:inmenu"
+msgid "Forget Recent Files"
+msgstr "o weka e lipu pi tenpo pini"
+
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "o pana e kalama"
+
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "o weka e kalama"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Unmute %1"
+msgstr "o pana e kalama pi %1"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Mute %1"
+msgstr "o weka e kalama pi %1"
+
+#: qml/ConfigAppearance.qml:65
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr "ale:"
+
+#: qml/ConfigAppearance.qml:66
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr "o sitelen e lipu lili lon tenpo pi luka sewi lon ilo pali"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "o kepeken nasin lipu pi Windows 11"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr "o len e ilo ante lon tenpo pi luka sewi lon lipu lili"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr "o len e ilo ante lon tenpo pi luka sewi lon sitelen sona"
+
+#: qml/ConfigAppearance.qml:87
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr "o sitelen e sitelen lili lon tenpo ni: ilo li kalama"
+
+#: qml/ConfigAppearance.qml:98
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr "o weka e kalama pi ilo ni lon tenpo pi luka lon sitelen lili"
+
+#: qml/ConfigAppearance.qml:107
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr "o sitelen e ilo kalama en ilo wawa lon sitelen sona"
+
+#: qml/ConfigAppearance.qml:116
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr "o pana e kon tawa ilo poka"
+
+#: qml/ConfigAppearance.qml:128
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr "suli pi ilo pali:"
+
+#: qml/ConfigAppearance.qml:131
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr "lili"
+
+#: qml/ConfigAppearance.qml:132
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr "insa"
+
+#: qml/ConfigAppearance.qml:133
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr "suli"
+
+#: qml/ConfigAppearance.qml:145
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-column view:"
+msgstr "o kepeken nasin poki mute:"
+
+#: qml/ConfigAppearance.qml:146
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-row view:"
+msgstr "o kepeken nasin linja mute:"
+
+#: qml/ConfigAppearance.qml:152
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr "ala"
+
+#: qml/ConfigAppearance.qml:163
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr "lon tenpo ni: ilo poka li jo e kon lili, li suli"
+
+#: qml/ConfigAppearance.qml:174
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr "lon tenpo ale: ilo poka li suli"
+
+#: qml/ConfigAppearance.qml:181
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr "nanpa pi poki mute:"
+
+#: qml/ConfigAppearance.qml:182
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr "nanpa pi linja mute:"
+
+#: qml/ConfigAppearance.qml:192
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr "weka lon sitelen:"
+
+#: qml/ConfigAppearance.qml:196
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "lili"
+
+#: qml/ConfigAppearance.qml:200
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "nasin"
+
+#: qml/ConfigAppearance.qml:204
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "suli"
+
+#: qml/ConfigAppearance.qml:227
+msgctxt "@label for checkbox"
+msgid "Custom Decorations:"
+msgstr "sitelen kon sina:"
+
+#: qml/ConfigAppearance.qml:228
+msgctxt "@option:check"
+msgid "Use custom task decorations (highlight, indicator)"
+msgstr "o kepeken sitelen kon sina (kule, sitelen lili)"
+
+#: qml/ConfigAppearance.qml:238
+msgctxt "@label for checkbox"
+msgid "Theme Decorations:"
+msgstr "sitelen kon pi nasin:"
+
+#: qml/ConfigAppearance.qml:239
+msgctxt "@option:check"
+msgid "Use KDE theme hover/active decorations"
+msgstr ""
+"o kepeken sitelen kon pi nasin KDE lon tenpo pi luka sewi en tenpo pali"
+
+#: qml/ConfigAppearance.qml:253
+msgctxt "@label for checkbox"
+msgid "Indicator:"
+msgstr "sitelen lili:"
+
+#: qml/ConfigAppearance.qml:254
+msgctxt "@option:check"
+msgid "Show custom indicator bar"
+msgstr "o sitelen e linja lili sina"
+
+#: qml/ConfigAppearance.qml:260
+msgctxt "@label:listbox"
+msgid "Indicator position:"
+msgstr "lon pi sitelen lili:"
+
+#: qml/ConfigAppearance.qml:264
+msgctxt "@item:inlistbox indicator position"
+msgid "Bottom"
+msgstr "noka"
+
+#: qml/ConfigAppearance.qml:265
+msgctxt "@item:inlistbox indicator position"
+msgid "Top"
+msgstr "sewi"
+
+#: qml/ConfigAppearance.qml:266
+msgctxt "@item:inlistbox indicator position"
+msgid "Left"
+msgstr "poka ←"
+
+#: qml/ConfigAppearance.qml:267
+msgctxt "@item:inlistbox indicator position"
+msgid "Right"
+msgstr "poka →"
+
+#: qml/ConfigAppearance.qml:276
+msgid "Animation"
+msgstr "tawa"
+
+#: qml/ConfigAppearance.qml:282
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "tenpo tawa:"
+
+#: qml/ConfigAppearance.qml:285
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "tawa mute"
+
+#: qml/ConfigAppearance.qml:286
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "tawa"
+
+#: qml/ConfigAppearance.qml:287
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "nasin"
+
+#: qml/ConfigAppearance.qml:288
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "tawa lili"
+
+#: qml/ConfigAppearance.qml:289
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "tawa lili mute"
+
+#: qml/ConfigAppearance.qml:295
+msgid "Icon hover effect"
+msgstr "pali pi luka sewi lon sitelen"
+
+#: qml/ConfigAppearance.qml:301
+msgctxt "@label:listbox"
+msgid "Hover direction:"
+msgstr "nasin pi luka sewi:"
+
+#: qml/ConfigAppearance.qml:305
+msgctxt "@item:inlistbox hover direction"
+msgid "Up"
+msgstr "sewi"
+
+#: qml/ConfigAppearance.qml:306
+msgctxt "@item:inlistbox hover direction"
+msgid "Down"
+msgstr "noka"
+
+#: qml/ConfigAppearance.qml:307
+msgctxt "@item:inlistbox hover direction"
+msgid "Left"
+msgstr "poka ←"
+
+#: qml/ConfigAppearance.qml:308
+msgctxt "@item:inlistbox hover direction"
+msgid "Right"
+msgstr "poka →"
+
+#: qml/ConfigAppearance.qml:314
+msgid "Show highlight background on hover/active"
+msgstr "o sitelen e kule lon monsi lon tenpo pi luka sewi en tenpo pali"
+
+#: qml/ConfigAppearance.qml:321
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "sitelen pi kule:"
+
+#: qml/ConfigAppearance.qml:325
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded Rectangle"
+msgstr "lipu pi kipisi sike"
+
+#: qml/ConfigAppearance.qml:326
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "lipu"
+
+#: qml/ConfigAppearance.qml:327
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "sike"
+
+#: qml/ConfigAppearance.qml:333
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "wawa pi kule (pimeja):"
+
+#: qml/ConfigAppearance.qml:346
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "wawa pi kule (walo):"
+
+#: qml/ConfigAppearance.qml:359
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "suli pi kule:"
+
+#: qml/ConfigAppearance.qml:372
+msgid "Icon scale:"
+msgstr "suli pi sitelen:"
+
+#: qml/ConfigBehavior.qml:50
+msgctxt "@info"
+msgid ""
+"If you're using this setting to work around an application that demands "
+"attention too often, first look for a setting in the app to disable that "
+"behavior. If you don't find one, consider reporting this as a bug to the "
+"app's developer."
+msgstr ""
+"sina kepeken nasin ni tan ni: ilo li wile e sina lon tenpo mute. o alasa e "
+"nasin pi ilo ni, o pini e pali ni. sina kama jo ala e nasin la, o toki tawa "
+"jan pali pi ilo ni."
+
+#: qml/ConfigBehavior.qml:66
+msgctxt "@label:listbox how to group tasks"
+msgid "Group:"
+msgstr "kulupu:"
+
+#: qml/ConfigBehavior.qml:70
+msgctxt "@item:inlistbox how to group tasks"
+msgid "Do not group"
+msgstr "o kulupu ala"
+
+#: qml/ConfigBehavior.qml:71
+msgctxt "@item:inlistbox how to group tasks"
+msgid "By program name"
+msgstr "kepeken nimi pi ilo"
+
+#: qml/ConfigBehavior.qml:77
+msgctxt "@label:listbox completes sentence like: … cycles through tasks"
+msgid "Clicking grouped task:"
+msgstr "lon tenpo pi luka lon kulupu:"
+
+#: qml/ConfigBehavior.qml:84
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task cycles through "
+"tasks' "
+msgid "Cycles through tasks"
+msgstr "o ante e ilo"
+
+#: qml/ConfigBehavior.qml:85
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task shows small "
+"window previews' "
+msgid "Shows small window previews"
+msgstr "o sitelen e lipu lili"
+
+#: qml/ConfigBehavior.qml:86
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task shows large "
+"window previews' "
+msgid "Shows large window previews"
+msgstr "o sitelen e lipu suli"
+
+#: qml/ConfigBehavior.qml:87
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task shows textual "
+"list' "
+msgid "Shows textual list"
+msgstr "o sitelen e linja nimi"
+
+#: qml/ConfigBehavior.qml:98
+msgctxt "@info displayed as InlineMessage"
+msgid ""
+"The compositor does not support displaying windows side by side, so a "
+"textual list will be displayed instead."
+msgstr ""
+"ilo pi sitelen li ken ala sitelen e ilo poka. ni la, linja nimi li kama."
+
+#: qml/ConfigBehavior.qml:108
+msgctxt "@option:check grouped task"
+msgid "Combine into single button"
+msgstr "o wan e ilo ale lon nena wan"
+
+#: qml/ConfigBehavior.qml:115
+msgctxt "@option:check grouped task"
+msgid "Group only when the Task Manager is full"
+msgstr "o kulupu taso lon tenpo ni: ilo poka li jo ale"
+
+#: qml/ConfigBehavior.qml:127
+msgctxt "@label:listbox sort tasks in grouped task"
+msgid "Sort:"
+msgstr "o pana e nasin:"
+
+#: qml/ConfigBehavior.qml:134
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Do not sort"
+msgstr "o pana ala e nasin"
+
+#: qml/ConfigBehavior.qml:138
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Manually"
+msgstr "kepeken luka"
+
+#: qml/ConfigBehavior.qml:142
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Alphabetically"
+msgstr "kepeken sitelen nimi"
+
+#: qml/ConfigBehavior.qml:146
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By desktop"
+msgstr "kepeken ilo poka"
+
+#: qml/ConfigBehavior.qml:150
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By activity"
+msgstr "kepeken ma pali"
+
+#: qml/ConfigBehavior.qml:154
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By horizontal window position"
+msgstr "kepeken lon pi ilo poka"
+
+#: qml/ConfigBehavior.qml:165
+msgctxt "@option:check configure task sorting"
+msgid "Keep launchers separate"
+msgstr "o awen e ilo open"
+
+#: qml/ConfigBehavior.qml:172
+msgctxt "@option:check for icons-and-text task manager"
+msgid "Hide launchers after application startup"
+msgstr "o len e ilo open lon tenpo ni: ilo li open"
+
+#: qml/ConfigBehavior.qml:182
+msgctxt ""
+"@label for checkbox Part of a sentence: 'Clicking active task minimizes the "
+"task'"
+msgid "Clicking active task:"
+msgstr "lon tenpo pi luka lon ilo pali:"
+
+#: qml/ConfigBehavior.qml:183
+msgctxt ""
+"@option:check Part of a sentence: 'Clicking active task minimizes the task'"
+msgid "Minimizes the task"
+msgstr "o lili e ilo"
+
+#: qml/ConfigBehavior.qml:188
+msgctxt "@label:listbox completes sentence like: … does nothing"
+msgid "Middle-clicking any task:"
+msgstr "lon tenpo pi luka insa lon ilo:"
+
+#: qml/ConfigBehavior.qml:192
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task does nothing'"
+msgid "Does nothing"
+msgstr "pali ala"
+
+#: qml/ConfigBehavior.qml:193
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task closes window "
+"or group'"
+msgid "Closes window or group"
+msgstr "o pini e ilo anu kulupu"
+
+#: qml/ConfigBehavior.qml:194
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task opens a new "
+"window'"
+msgid "Opens a new window"
+msgstr "o open e ilo sin"
+
+#: qml/ConfigBehavior.qml:195
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task minimizes/"
+"restores window or group'"
+msgid "Minimizes/Restores window or group"
+msgstr "o lili e ilo anu o pana e ilo"
+
+#: qml/ConfigBehavior.qml:196
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task toggles "
+"grouping'"
+msgid "Toggles grouping"
+msgstr "o ante e kulupu"
+
+#: qml/ConfigBehavior.qml:197
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task brings it to "
+"the current virtual desktop'"
+msgid "Brings it to the current virtual desktop"
+msgstr "o pana e ilo tawa ilo poka ni"
+
+#: qml/ConfigBehavior.qml:207
+msgctxt ""
+"@label:listbox Part of a sentence: 'Scrolling behavior does nothing/cycles "
+"through tasks/cycles through the selected task's windows/adjusts the hovered "
+"task’s volume''"
+msgid "Scrolling behavior:"
+msgstr "pali lon tenpo pi tawa:"
+
+#: qml/ConfigBehavior.qml:211
+msgctxt "@item:inlistbox Part of a sentence: 'Scrolling behavior does nothing'"
+msgid "Does nothing"
+msgstr "pali ala"
+
+#: qml/ConfigBehavior.qml:212
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Scrolling behavior cycles through all "
+"tasks'"
+msgid "Cycles through all tasks"
+msgstr "o ante e ilo ale"
+
+#: qml/ConfigBehavior.qml:213
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Scrolling behavior cycles through the "
+"hovered task's windows'"
+msgid "Cycles through the hovered task’s windows"
+msgstr "o ante e ilo pi luka sewi"
+
+#: qml/ConfigBehavior.qml:214
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Scrolling behavior adjusts the hovered "
+"task’s volume'"
+msgid "Adjusts the hovered task’s volume"
+msgstr "o ante e wawa pi ilo ni"
+
+#: qml/ConfigBehavior.qml:222
+msgctxt "@option:check mouse wheel task cycling"
+msgid "Skip minimized tasks"
+msgstr "o weka e ilo lili"
+
+#: qml/ConfigBehavior.qml:232
+msgctxt ""
+"@label for checkbox group, completes sentence like: … from current screen"
+msgid "Show only tasks:"
+msgstr "o sitelen e ilo ni taso:"
+
+#: qml/ConfigBehavior.qml:233
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current desktop"
+msgstr "tan ilo poka ni"
+
+#: qml/ConfigBehavior.qml:238
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current activity"
+msgstr "tan ma pali ni"
+
+#: qml/ConfigBehavior.qml:243
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current screen"
+msgstr "tan ilo lukin ni"
+
+#: qml/ConfigBehavior.qml:248
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "That are minimized"
+msgstr "ilo lili"
+
+#: qml/ConfigBehavior.qml:257
+msgctxt ""
+"@label for checkbox, completes sentence: … unhide if window wants attention"
+msgid "When panel is hidden:"
+msgstr "lon tenpo ni: ilo poka li len:"
+
+#: qml/ConfigBehavior.qml:258
+msgctxt "@option:check completes sentence: When panel is hidden"
+msgid "Unhide when a window wants attention"
+msgstr "o open e ilo poka lon tenpo ni: ilo li wile e sina"
+
+#: qml/ConfigBehavior.qml:273
+msgctxt "@label for radiobutton group completes sentence like: … on the bottom"
+msgid "New tasks appear:"
+msgstr "ilo sin li lon ni:"
+
+#: qml/ConfigBehavior.qml:277
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "On the bottom"
+msgstr "noka"
+
+#: qml/ConfigBehavior.qml:281 qml/ConfigBehavior.qml:300
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "To the right"
+msgstr "poka →"
+
+#: qml/ConfigBehavior.qml:283 qml/ConfigBehavior.qml:298
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "To the left"
+msgstr "poka ←"
+
+#: qml/ConfigBehavior.qml:294
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "On the top"
+msgstr "sewi"
+
+#: qml/ContextMenu.qml:109
+msgctxt "@title:group for section of menu items"
+msgid "Places"
+msgstr "ma"
+
+#: qml/ContextMenu.qml:115
+msgctxt "@title:group for section of menu items"
+msgid "Recent Files"
+msgstr "lipu pi tenpo pini"
+
+#: qml/ContextMenu.qml:125
+msgctxt "@title:group for section of menu items"
+msgid "Actions"
+msgstr "pali"
+
+#: qml/ContextMenu.qml:172
+msgctxt "Play previous track"
+msgid "Previous Track"
+msgstr "kalama pini"
+
+#: qml/ContextMenu.qml:186
+msgctxt "Pause playback"
+msgid "Pause"
+msgstr "o awen"
+
+#: qml/ContextMenu.qml:186
+msgctxt "Start playback"
+msgid "Play"
+msgstr "o kalama"
+
+#: qml/ContextMenu.qml:204
+msgctxt "Play next track"
+msgid "Next Track"
+msgstr "kalama kama"
+
+#: qml/ContextMenu.qml:215
+msgctxt "Stop playback"
+msgid "Stop"
+msgstr "o pini e kalama"
+
+#: qml/ContextMenu.qml:235
+msgctxt "Quit media player app"
+msgid "Quit"
+msgstr "o weka tan ilo"
+
+#: qml/ContextMenu.qml:250
+msgctxt "Open or bring to the front window of media player app"
+msgid "Restore"
+msgstr "o pana e ilo"
+
+#: qml/ContextMenu.qml:275
+msgctxt "@option:check inmenu, no separate unmute action"
+msgid "Mute"
+msgstr "o weka e kalama"
+
+#: qml/ContextMenu.qml:286
+msgctxt "action:inmenu"
+msgid "Open New Window"
+msgstr "o open e ilo sin"
+
+#: qml/ContextMenu.qml:302
+msgctxt "action:inmenu"
+msgid "Move to &Desktop"
+msgstr "o pana e ilo tawa &ilo poka"
+
+#: qml/ContextMenu.qml:332
+msgctxt "action:inmenu"
+msgid "Move &To Current Desktop"
+msgstr "o pana e ilo tawa ilo poka ni (&T)"
+
+#: qml/ContextMenu.qml:354
+msgctxt "action:inmenu"
+msgid "&All Desktops"
+msgstr "ilo poka ale (&A)"
+
+#: qml/ContextMenu.qml:382
+msgctxt "action:inmenu"
+msgid "&New Desktop"
+msgstr "ilo poka sin (&N)"
+
+#: qml/ContextMenu.qml:402
+msgctxt "action:inmenu"
+msgid "Show in &Activities"
+msgstr "o sitelen lon &ma pali"
+
+#: qml/ContextMenu.qml:426
+msgctxt "action:inmenu"
+msgid "Add To Current Activity"
+msgstr "o pana tawa ma pali ni"
+
+#: qml/ContextMenu.qml:436
+msgctxt "action:inmenu"
+msgid "All Activities"
+msgstr "ma pali ale"
+
+#: qml/ContextMenu.qml:492
+msgctxt "action:inmenu"
+msgid "Move to %1"
+msgstr "o pana tawa %1"
+
+#: qml/ContextMenu.qml:518 qml/ContextMenu.qml:534
+msgctxt "action:inmenu"
+msgid "&Pin to Task Manager"
+msgstr "o awen e ilo lon &ilo poka"
+
+#: qml/ContextMenu.qml:586
+msgctxt "action:inmenu"
+msgid "On All Activities"
+msgstr "lon ma pali ale"
+
+#: qml/ContextMenu.qml:592
+msgctxt "action:inmenu"
+msgid "On The Current Activity"
+msgstr "lon ma pali ni"
+
+#: qml/ContextMenu.qml:616
+msgctxt "action:inmenu"
+msgid "Unpin from Task Manager"
+msgstr "o weka e awen tan ilo poka"
+
+#: qml/ContextMenu.qml:631
+msgctxt "item:inmenu opens submenu"
+msgid "More"
+msgstr "ante"
+
+#: qml/ContextMenu.qml:640
+msgctxt "action:inmenu"
+msgid "&Move"
+msgstr "&o pana"
+
+#: qml/ContextMenu.qml:649
+msgctxt "action:inmenu"
+msgid "Re&size"
+msgstr "o ante e &suli"
+
+#: qml/ContextMenu.qml:663
+msgctxt "action:inmenu"
+msgid "Ma&ximize"
+msgstr "o &suli"
+
+#: qml/ContextMenu.qml:677
+msgctxt "action:inmenu"
+msgid "Mi&nimize"
+msgstr "o &lili"
+
+#: qml/ContextMenu.qml:687
+msgctxt "action:inmenu"
+msgid "Keep &Above Others"
+msgstr "o awen lon &sewi"
+
+#: qml/ContextMenu.qml:697
+msgctxt "action:inmenu"
+msgid "Keep &Below Others"
+msgstr "o awen lon &noka"
+
+#: qml/ContextMenu.qml:709
+msgctxt "action:inmenu"
+msgid "&Fullscreen"
+msgstr "&ilo lukin ale"
+
+#: qml/ContextMenu.qml:722
+msgctxt "action:inmenu"
+msgid "&Shade"
+msgstr "o &len"
+
+#: qml/ContextMenu.qml:734
+msgctxt "@action:inmenu"
+msgid "&No Titlebar and Frame"
+msgstr "&nimi en poki ala"
+
+#: qml/ContextMenu.qml:747
+msgctxt "@action:inmenu"
+msgid "&Hide from Screencast"
+msgstr "&o len tan ilo sitelen"
+
+#: qml/ContextMenu.qml:763
+msgctxt "@option:check inmenu"
+msgid "Allow this program to be grouped"
+msgstr "o ken kulupu e ilo ni"
+
+#: qml/ContextMenu.qml:809
+msgctxt "@action:inmenu"
+msgid "&Close All"
+msgstr "o pini e &ale"
+
+#: qml/ContextMenu.qml:809
+msgctxt "@action:inmenu"
+msgid "&Close"
+msgstr "o &pini"
+
+#: qml/Task.qml:360
+msgctxt "@info:usagetip %1 application name"
+msgid "Launch %1"
+msgstr "o open e %1"
+
+#: qml/Task.qml:365
+msgctxt "@info:tooltip"
+msgid "There is %1 new message."
+msgid_plural "There are %1 new messages."
+msgstr[0] "%1 nimi sin."
+msgstr[1] "%1 nimi sin."
+
+#: qml/Task.qml:373
+msgctxt "@info:usagetip %1 task name"
+msgid "Show Task tooltip for %1"
+msgstr "o sitelen e sona pi ilo %1"
+
+#: qml/Task.qml:377
+msgctxt "@info:usagetip %1 task name"
+msgid "Show windows side by side for %1"
+msgstr "o sitelen e ilo pi %1 lon poka"
+
+#: qml/Task.qml:382
+msgctxt "@info:usagetip %1 task name"
+msgid "Open textual list of windows for %1"
+msgstr "o open e linja nimi pi ilo %1"
+
+#: qml/Task.qml:386
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr "o open e %1"
+
+#: qml/TaskBadgeOverlay.qml:109
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "9k+"
+msgstr "9k+"
+
+#: qml/TaskBadgeOverlay.qml:112
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "%1k"
+msgstr "%1k"
+
+#: qml/ToolTipInstance.qml:238 qml/ToolTipInstanceWin11.qml:295
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr "o pini e ilo"
+
+#: qml/ToolTipInstance.qml:457
+msgctxt "button to unmute app"
+msgid "Unmute %1"
+msgstr "o pana e kalama pi %1"
+
+#: qml/ToolTipInstance.qml:458
+msgctxt "button to mute app"
+msgid "Mute %1"
+msgstr "o weka e kalama pi %1"
+
+#: qml/ToolTipInstance.qml:476
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "o ante e wawa pi %1"
+
+#: qml/ToolTipInstance.qml:492
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/ToolTipInstance.qml:496
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: qml/ToolTipInstance.qml:512
+msgctxt "Comma-separated list of desktops"
+msgid "On %1"
+msgstr "lon %1"
+
+#: qml/ToolTipInstance.qml:515
+msgctxt "Comma-separated list of desktops"
+msgid "Pinned to all desktops"
+msgstr "awen lon ilo poka ale"
+
+#: qml/ToolTipInstance.qml:521
+msgctxt "Which virtual desktop a window is currently on"
+msgid "Available on all activities"
+msgstr "lon ma pali ale"
+
+#: qml/ToolTipInstance.qml:531
+msgctxt "Activities a window is currently on (apart from the current one)"
+msgid "Also available on %1"
+msgstr "lon %1 kin"
+
+#: qml/ToolTipInstance.qml:535
+msgctxt "Which activities a window is currently on"
+msgid "Available on %1"
+msgstr "lon %1"
+
+#: qml/config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr "sitelen"
+
+#: qml/config.qml:18
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr "pali"
