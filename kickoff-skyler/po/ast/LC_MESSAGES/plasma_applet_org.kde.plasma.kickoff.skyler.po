@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma-desktop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2024-03-16 23:09+0100\n"
 "Last-Translator: Enol P. <enolp@softastur.org>\n"
 "Language-Team: Assamese <alministradores@softastur.org>\n"
@@ -14,37 +14,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 24.02.0\n"
 
-#: KickoffGridView.qml:116
-msgctxt "@info:whatsthis Accessible description"
-msgid "Grid with %1 rows, %2 columns"
-msgstr "Parrilla con %1 files, %2 columnes"
-
-#: PlacesPage.qml:68
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr "Ordenador"
-
-#: PlacesPage.qml:69
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr "Historial"
-
-#: PlacesPage.qml:70
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
-msgstr "D'usu frecuente"
-
-#: ConfigGeneral.qml:66
+#: ConfigGeneral.qml:64
 msgctxt "@label prefix for icon-only button"
 msgid "Icon:"
 msgstr "Iconu:"
 
-#: ConfigGeneral.qml:72
+#: ConfigGeneral.qml:70
 msgctxt "@action:button"
 msgid "Change Application Launcher's icon"
 msgstr "Camudar l 'iconu del llanzador d' aplicaciones"
 
-#: ConfigGeneral.qml:73
+#: ConfigGeneral.qml:71
 msgctxt "@info:whatsthis"
 msgid ""
 "Current icon is %1. Click to open menu to change the current icon or reset "
@@ -53,88 +33,88 @@ msgstr ""
 "L' iconu actual ye %1. Calca pa abrir el menú pa camudar l' iconu actual o "
 "restablecer al iconu predetermináu."
 
-#: ConfigGeneral.qml:77
+#: ConfigGeneral.qml:75
 msgctxt "@info:tooltip"
 msgid "Icon name is \"%1\""
 msgstr "El nome de la icona ye «%1»"
 
-#: ConfigGeneral.qml:112
+#: ConfigGeneral.qml:110
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose…"
 msgstr "Escoyer…"
 
-#: ConfigGeneral.qml:114
+#: ConfigGeneral.qml:112
 msgctxt "@info:whatsthis"
 msgid "Choose an icon for Application Launcher"
 msgstr "Escueyi un iconu pal llanzador d' aplicaciones"
 
-#: ConfigGeneral.qml:118
+#: ConfigGeneral.qml:116
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Reset to default icon"
 msgstr "Restablecer al iconu predetermináu"
 
-#: ConfigGeneral.qml:124
+#: ConfigGeneral.qml:122
 msgctxt "@action:inmenu"
 msgid "Remove icon"
 msgstr "Desaniciar iconu"
 
-#: ConfigGeneral.qml:135
+#: ConfigGeneral.qml:133
 msgctxt "@label:textbox"
 msgid "Text label:"
 msgstr "Etiqueta de testu:"
 
-#: ConfigGeneral.qml:137
+#: ConfigGeneral.qml:135
 msgctxt "@info:placeholder"
 msgid "Type here to add a text label"
 msgstr "Escribi equí p'amestar una etiqueta de testu"
 
-#: ConfigGeneral.qml:151
+#: ConfigGeneral.qml:149
 msgctxt "@action:button"
 msgid "Reset menu label"
 msgstr "Restablecer la etiqueta del menú"
 
-#: ConfigGeneral.qml:164
+#: ConfigGeneral.qml:162
 msgctxt "@info"
 msgid "A text label cannot be set when the Panel is vertical."
 msgstr ""
 "La etiqueta de testu nun puede ser establecida cuando' l panel ye vertical."
 
-#: ConfigGeneral.qml:176
+#: ConfigGeneral.qml:174
 msgctxt "@label:listbox"
 msgid "Show applications as:"
 msgstr "Amosar aplicaciones como:"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Name only"
 msgstr "Namái nome"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Description only"
 msgstr "Namái descripción"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Name (Description)"
 msgstr "Nome (descripción)"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Description (Name)"
 msgstr "Descripción (nome)"
 
-#: ConfigGeneral.qml:186
+#: ConfigGeneral.qml:184
 msgctxt "General options"
 msgid "General:"
 msgstr "Xeneral:"
 
-#: ConfigGeneral.qml:190
+#: ConfigGeneral.qml:188
 msgctxt "@option:check"
 msgid "Sort applications alphabetically"
 msgstr "Ordenar les aplicaciones alfabéticamente"
 
-#: ConfigGeneral.qml:194
+#: ConfigGeneral.qml:192
 msgctxt "@info:whatsthis"
 msgid ""
 "This doesn't affect how applications are sorted in either search results or "
@@ -143,320 +123,276 @@ msgstr ""
 "Esto nun afecta a la forma en que les aplicaciones son clasificaes nos "
 "resultaos de busca o na páxina de favoritos."
 
-#: ConfigGeneral.qml:200
+#: ConfigGeneral.qml:198
 msgctxt "@option:check"
 msgid "Use compact list item style"
 msgstr "Usar estilu d' elementu de llista compacta"
 
-#: ConfigGeneral.qml:206
+#: ConfigGeneral.qml:204
 msgctxt "@option:check"
 msgid "Highlight newly-installed applications"
 msgstr "Resaltar aplicaciones recién instalaes"
 
-#: ConfigGeneral.qml:211
+#: ConfigGeneral.qml:209
+msgctxt "@option:check"
+msgid "Show Flatpak emblem on application icons"
+msgstr "Amosar l'emblema de Flatpak nos iconos de les aplicaciones"
+
+#: ConfigGeneral.qml:214
 msgid "Icon hover effect"
 msgstr "Efectu hover d' iconos"
 
-#: ConfigGeneral.qml:221
+#: ConfigGeneral.qml:224
 msgctxt "@option:check"
 msgid "Use KDE theme decorations"
 msgstr "Usar decoraciones de tema de KDE"
 
-#: ConfigGeneral.qml:227
+#: ConfigGeneral.qml:230
 msgctxt "@option:check"
 msgid "Use custom launcher decorations"
 msgstr "Usar decoraciones personalizaes del llanzador"
 
-#: ConfigGeneral.qml:233
+#: ConfigGeneral.qml:236
 msgctxt "@option:check"
 msgid "Show highlight background on hover"
 msgstr "Amosar fondu del resaltáu al anovar"
 
-#: ConfigGeneral.qml:240
+#: ConfigGeneral.qml:243
 msgctxt "@label:listbox"
 msgid "Highlight shape:"
 msgstr "Forma de resaltáu:"
 
-#: ConfigGeneral.qml:244
+#: ConfigGeneral.qml:247
 msgctxt "@item:inlistbox highlight shape"
 msgid "Rounded rectangle"
 msgstr "Rectángulu arrondáu"
 
-#: ConfigGeneral.qml:245
+#: ConfigGeneral.qml:248
 msgctxt "@item:inlistbox highlight shape"
 msgid "Rectangle"
 msgstr "Rectángulu"
 
-#: ConfigGeneral.qml:246
+#: ConfigGeneral.qml:249
 msgctxt "@item:inlistbox highlight shape"
 msgid "Circle"
 msgstr "Círculu"
 
-#: ConfigGeneral.qml:252
+#: ConfigGeneral.qml:255
 msgctxt "@label:spinbox"
 msgid "Highlight opacity (dark):"
 msgstr "Opacidad del resaltáu (escuru):"
 
-#: ConfigGeneral.qml:265
+#: ConfigGeneral.qml:268
 msgctxt "@label:spinbox"
 msgid "Highlight opacity (light):"
 msgstr "Opacidad del resaltáu (claru):"
 
-#: ConfigGeneral.qml:278
+#: ConfigGeneral.qml:281
 msgctxt "@label:spinbox"
 msgid "Highlight size:"
 msgstr "Tamañu del resaltáu:"
 
-#: ConfigGeneral.qml:291
+#: ConfigGeneral.qml:294
 msgctxt "@label:listbox"
 msgid "Animation speed:"
 msgstr "Velocidá d'animación:"
 
-#: ConfigGeneral.qml:295
+#: ConfigGeneral.qml:298
 msgctxt "@item:inlistbox animation speed"
 msgid "Very Fast"
 msgstr "Mui rápida"
 
-#: ConfigGeneral.qml:296
+#: ConfigGeneral.qml:299
 msgctxt "@item:inlistbox animation speed"
 msgid "Fast"
 msgstr "Rápida"
 
-#: ConfigGeneral.qml:297
+#: ConfigGeneral.qml:300
 msgctxt "@item:inlistbox animation speed"
 msgid "Normal"
 msgstr "Normal"
 
-#: ConfigGeneral.qml:298
+#: ConfigGeneral.qml:301
 msgctxt "@item:inlistbox animation speed"
 msgid "Slow"
 msgstr "Lenta"
 
-#: ConfigGeneral.qml:299
+#: ConfigGeneral.qml:302
 msgctxt "@item:inlistbox animation speed"
 msgid "Very Slow"
 msgstr "Mui lenta"
 
-#: ConfigGeneral.qml:309
+#: ConfigGeneral.qml:312
 msgctxt "@option:check"
 msgid "Use Fluent (Windows 11) styling for the popup"
 msgstr "Usar estilu fluyíu (Windows 11) pal popup"
 
-#: ConfigGeneral.qml:315
-msgctxt "@option:check"
-msgid "Fake acrylic backdrop behind the popup"
-msgstr "Fondu acrílicu falsu detrás del ventanu emerxente"
-
-#: ConfigGeneral.qml:322
-msgctxt "@label:group prefix for fake acrylic options"
-msgid "Fake acrylic mask:"
-msgstr "Mázcara acrílica falsa:"
-
-#: ConfigGeneral.qml:323
-msgctxt "@option:check"
-msgid "Take the corner radius from the Plasma style"
-msgstr "Tomar el radiu de les esquines del estilu de Plasma"
-
-#: ConfigGeneral.qml:330
-msgctxt "@label:spinbox"
-msgid "Corner radius:"
-msgstr "Radiu de les esquines:"
-
-#: ConfigGeneral.qml:339
-msgid "%1 pixel"
-msgid_plural "%1 pixels"
-msgstr[0] "%1 píxel"
-msgstr[1] "%1 píxeles"
-
-#: ConfigGeneral.qml:345
+#: ConfigGeneral.qml:318
 msgctxt "@label:group prefix for menu layout options"
 msgid "Menu layout:"
 msgstr "Diseñu del menú:"
 
-#: ConfigGeneral.qml:346
+#: ConfigGeneral.qml:319
 msgctxt "@option:check"
 msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
 msgstr ""
 "Diseñu del menú d'aniciu de Windows 11 (Fitaos, Toles aplicaciones, "
 "Recientes)"
 
-#: ConfigGeneral.qml:353
+#: ConfigGeneral.qml:326
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "Popup position:"
 msgstr "Posición del ventanu emerxente:"
 
-#: ConfigGeneral.qml:354
+#: ConfigGeneral.qml:327
 msgctxt "@option:check"
 msgid "Open the launcher centred on the screen edge"
 msgstr "Abrir el llanzador centráu nel cantu de la pantalla"
 
-#: ConfigGeneral.qml:361
+#: ConfigGeneral.qml:334
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "All apps:"
 msgstr "Toles aplicaciones:"
 
-#: ConfigGeneral.qml:362
-msgctxt "@option:check"
-msgid "Show as pinned-style cards instead of a list"
-msgstr "Amosar como tarxetes fitaes en cuenta de llista"
+#: ConfigGeneral.qml:340
+msgctxt "@item:inlistbox all apps layout"
+msgid "Cards"
+msgstr "Tarxetes"
 
-#: ConfigGeneral.qml:369
+#: ConfigGeneral.qml:341
+msgctxt "@item:inlistbox all apps layout"
+msgid "List"
+msgstr "Llista"
+
+#: ConfigGeneral.qml:347
 msgctxt "@label:listbox"
 msgid "Group by:"
 msgstr "Agrupar por:"
 
-#: ConfigGeneral.qml:372
+#: ConfigGeneral.qml:350
 msgctxt "@item:inlistbox all apps grouping"
 msgid "First letter (A–Z)"
 msgstr "Primera lletra (A–Z)"
 
-#: ConfigGeneral.qml:373
+#: ConfigGeneral.qml:351
 msgctxt "@item:inlistbox all apps grouping"
 msgid "Category"
 msgstr "Categoría"
 
-#: ConfigGeneral.qml:379
+#: ConfigGeneral.qml:357
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "Recent:"
 msgstr "Recientes:"
 
-#: ConfigGeneral.qml:380
+#: ConfigGeneral.qml:358
 msgctxt "@option:check"
 msgid "Show recently used items above All apps"
 msgstr "Amosar los elementos recientes enriba de Toles aplicaciones"
 
-#: ConfigGeneral.qml:387
+#: ConfigGeneral.qml:365
 msgctxt "@label:spinbox"
 msgid "Card size:"
 msgstr "Tamañu de la tarxeta:"
 
-#: ConfigGeneral.qml:400
+#: ConfigGeneral.qml:378
 msgctxt "@option:check"
 msgid "Switch sidebar categories when hovering over them"
 msgstr "Camudar les categoríes de la barra llateral al xubir sobre elles"
 
-#: ConfigGeneral.qml:406
+#: ConfigGeneral.qml:384
 msgctxt "@action:button opens plasmasearch kcm"
 msgid "Configure Search Plugins…"
 msgstr "Configurar los complementarios de gueta..."
 
-#: ConfigGeneral.qml:416
+#: ConfigGeneral.qml:394
 msgctxt "@label:group prefix for radio button group"
 msgid "Sidebar position:"
 msgstr "Posición de la barra llateral:"
 
-#: ConfigGeneral.qml:417 ConfigGeneral.qml:425
+#: ConfigGeneral.qml:395 ConfigGeneral.qml:403
 msgctxt "@option:radio sidebar position"
 msgid "Right"
 msgstr "Derecha"
 
-#: ConfigGeneral.qml:417
+#: ConfigGeneral.qml:395
 msgctxt "option:radio sidebar position"
 msgid "Left"
 msgstr "Izquierda"
 
-#: ConfigGeneral.qml:425
+#: ConfigGeneral.qml:403
 msgctxt "@option:radio sidebar position"
 msgid "Left"
 msgstr "Izquierda"
 
-#: ConfigGeneral.qml:433
+#: ConfigGeneral.qml:411
 msgctxt "@title:group prefix for radio button group"
 msgid "Show favorites:"
 msgstr "Amosar los favoritos:"
 
-#: ConfigGeneral.qml:434
+#: ConfigGeneral.qml:412
 msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
 msgid "In a grid"
 msgstr "En una rejilla"
 
-#: ConfigGeneral.qml:442
+#: ConfigGeneral.qml:420
 msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
 msgid "In a list"
 msgstr "En una llista"
 
-#: ConfigGeneral.qml:450
+#: ConfigGeneral.qml:428
 msgctxt "@title:group prefix for radio button group"
 msgid "Show other applications:"
 msgstr "Amosar otres aplicaciones:"
 
-#: ConfigGeneral.qml:451
+#: ConfigGeneral.qml:429
 msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
 msgid "In a grid"
 msgstr "En una rejilla"
 
-#: ConfigGeneral.qml:459
+#: ConfigGeneral.qml:437
 msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
 msgid "In a list"
 msgstr "En una llista"
 
-#: ConfigGeneral.qml:471
+#: ConfigGeneral.qml:449
 msgctxt "@title:group prefix for radio button group"
 msgid "Show buttons for:"
 msgstr "Amosar botones pa:"
 
-#: ConfigGeneral.qml:472
+#: ConfigGeneral.qml:450
 msgctxt "@option:radio Show buttons for"
 msgid "Power"
 msgstr "Enerxía"
 
-#: ConfigGeneral.qml:481
+#: ConfigGeneral.qml:459
 msgctxt "@option:radio Show buttons for"
 msgid "Session"
 msgstr "Sesión"
 
-#: ConfigGeneral.qml:490
+#: ConfigGeneral.qml:468
 msgctxt "@option:radio Show buttons for"
 msgid "Power and session"
 msgstr "El poder y la sesión"
 
-#: ConfigGeneral.qml:499
+#: ConfigGeneral.qml:477
 msgctxt "@option:check"
 msgid "Show action button captions"
 msgstr "Amosar los subtítulos de los botones d' aición"
 
-#: code/tools.js:32
-msgid "Remove from Favorites"
-msgstr "Desaniciar de favoritos"
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Aplicaciones"
 
-#: code/tools.js:36
-msgid "Add to Favorites"
-msgstr "Amestar a favoritos"
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Llugares"
 
-#: code/tools.js:60
-msgid "On All Activities"
-msgstr "En toles actividaes"
-
-#: code/tools.js:110
-msgid "On the Current Activity"
-msgstr "Na actividá actual"
-
-#: code/tools.js:124
-msgid "Show in Favorites"
-msgstr "Amosar en Favoritos"
-
-#: KickoffListDelegate.qml:157
-msgctxt "Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Nuevu"
-
-#: KickoffListDelegate.qml:163
-msgid "There is a newly-installed application in this category"
-msgstr "Hai una aplicación recién instalada nesta categoría"
-
-#: KickoffListDelegate.qml:164
-msgid "Newly-installed application"
-msgstr "Aplicación recién instalada"
-
-#: config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "General"
-msgstr "Xeneral:"
-
-#: main.qml:979
-msgctxt "@action:inmenu launches kmenuedit"
-msgid "Edit Applications…"
-msgstr "Editar aplicaciones..."
+#: FullRepresentation.qml:152 Win11StartMenu.qml:3603
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Nun hai coincidencies."
 
 #: Header.qml:137
 msgctxt "@action:button icon-only, for tooltip/Accessible"
@@ -470,15 +406,33 @@ msgctxt ""
 msgid "Keep Open"
 msgstr "Caltener abiertu"
 
-#: Footer.qml:275
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr "Aplicaciones"
+#: KickoffGridDelegate.qml:82
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Nuevu"
 
-#: Footer.qml:291
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr "Llugares"
+#: KickoffGridDelegate.qml:87
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Aplicación recién instalada"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Parrilla con %1 files, %2 columnes"
+
+#: KickoffListDelegate.qml:170
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Nuevu"
+
+#: KickoffListDelegate.qml:176
+msgid "There is a newly-installed application in this category"
+msgstr "Hai una aplicación recién instalada nesta categoría"
+
+#: KickoffListDelegate.qml:177
+msgid "Newly-installed application"
+msgstr "Aplicación recién instalada"
 
 #: LeaveButtons.qml:205
 msgctxt "@title:menu menubutton"
@@ -500,60 +454,115 @@ msgctxt "@title:menu menubutton"
 msgid "Session and Power"
 msgstr "Sesión y enerxía"
 
-#: KickoffGridDelegate.qml:69
-msgctxt "@label Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Nuevu"
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Ordenador"
 
-#: KickoffGridDelegate.qml:74
-msgctxt "@label Accessible name for badge"
-msgid "Newly-installed application"
-msgstr "Aplicación recién instalada"
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "Historial"
 
-#: Win11StartMenu.qml:506
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "D'usu frecuente"
+
+#: Win11StartMenu.qml:614
 msgctxt "@info:placeholder Search applications"
 msgid "Search apps, files and settings"
 msgstr "Buscar aplicaciones, ficheros y configuración"
 
-#: Win11StartMenu.qml:653
+#: Win11StartMenu.qml:811
 msgctxt "@action:button"
 msgid "Open user settings"
 msgstr "Abrir la configuración del usuariu"
 
-#: Win11StartMenu.qml:861
+#: Win11StartMenu.qml:1006
 msgctxt "@info:tooltip"
 msgid "More power options"
 msgstr "Más opciones d'enerxía"
 
-#: Win11StartMenu.qml:2719
+#: Win11StartMenu.qml:2710
 msgctxt "@title:section pinned applications"
 msgid "Pinned"
 msgstr "Fitaos"
 
-#: Win11StartMenu.qml:2787 Win11StartMenu.qml:3272
+#: Win11StartMenu.qml:2778 Win11StartMenu.qml:3298
 msgctxt "@title:section recently used items"
 msgid "Recent"
 msgstr "Recientes"
 
-#: Win11StartMenu.qml:2826 Win11StartMenu.qml:3391
+#: Win11StartMenu.qml:2817 Win11StartMenu.qml:3447
 msgctxt "@title:section all applications"
 msgid "All apps"
 msgstr "Toles aplicaciones"
 
-#: Win11StartMenu.qml:3267 Win11StartMenu.qml:3386
+#: Win11StartMenu.qml:3292 Win11StartMenu.qml:3441
 msgctxt "@action:button"
 msgid "Back"
 msgstr "Atrás"
 
-#: Win11StartMenu.qml:3342
+#: Win11StartMenu.qml:3369
 msgctxt "@info no recent items yet"
 msgid "No recent items"
 msgstr "Nun hai elementos recientes"
 
-#: Win11StartMenu.qml:3546 FullRepresentation.qml:179
-msgctxt "@info:status"
-msgid "No matches"
-msgstr "Nun hai coincidencies."
+#: code/tools.js:32
+msgid "Remove from Favorites"
+msgstr "Desaniciar de favoritos"
+
+#: code/tools.js:36
+msgid "Add to Favorites"
+msgstr "Amestar a favoritos"
+
+#: code/tools.js:60
+msgid "On All Activities"
+msgstr "En toles actividaes"
+
+#: code/tools.js:110
+msgid "On the Current Activity"
+msgstr "Na actividá actual"
+
+#: code/tools.js:124
+msgid "Show in Favorites"
+msgstr "Amosar en Favoritos"
+
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Xeneral:"
+
+#: main.qml:1022
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "Editar aplicaciones..."
+
+#~ msgctxt "@option:check"
+#~ msgid "Fake acrylic backdrop behind the popup"
+#~ msgstr "Fondu acrílicu falsu detrás del ventanu emerxente"
+
+#~ msgctxt "@label:group prefix for fake acrylic options"
+#~ msgid "Fake acrylic mask:"
+#~ msgstr "Mázcara acrílica falsa:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Take the corner radius from the Plasma style"
+#~ msgstr "Tomar el radiu de les esquines del estilu de Plasma"
+
+#~ msgctxt "@label:spinbox"
+#~ msgid "Corner radius:"
+#~ msgstr "Radiu de les esquines:"
+
+#~ msgid "%1 pixel"
+#~ msgid_plural "%1 pixels"
+#~ msgstr[0] "%1 píxel"
+#~ msgstr[1] "%1 píxeles"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show as pinned-style cards instead of a list"
+#~ msgstr "Amosar como tarxetes fitaes en cuenta de llista"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "White"

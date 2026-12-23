@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -40,27 +40,327 @@ msgstr "最近位置"
 #: backend.cpp:471
 msgctxt "@action:inmenu"
 msgid "Forget Recent Downloads"
-msgstr "忘记最近下载"
+msgstr "清除最近下载"
 
 #: backend.cpp:473
 msgctxt "@action:inmenu"
 msgid "Forget Recent Connections"
-msgstr "忘记最近连接"
+msgstr "清除最近连接"
 
 #: backend.cpp:475
 msgctxt "@action:inmenu"
 msgid "Forget Recent Places"
-msgstr "忘记最近位置"
+msgstr "清除最近位置"
 
 #: backend.cpp:477
 msgctxt "@action:inmenu"
 msgid "Forget Recent Files"
 msgstr "清除最近文件"
 
-#: qml/ToolTipInstanceWin11.qml:290 qml/ToolTipInstance.qml:244
-msgctxt "@info:tooltip Close this window"
-msgid "Close window"
-msgstr "关闭窗口"
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "取消静音"
+
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "静音"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Unmute %1"
+msgstr "取消静音 %1"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Mute %1"
+msgstr "静音 %1"
+
+#: qml/ConfigAppearance.qml:65
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr "常规："
+
+#: qml/ConfigAppearance.qml:66
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr "光标悬停在任务图标上时显示窗口预览"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "使用 Windows 11 风格窗口预览"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr "光标悬停在窗口预览上时隐藏其他窗口"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr "光标悬停在工具提示上时隐藏其他窗口"
+
+#: qml/ConfigAppearance.qml:87
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr "任务播放音频时显示指示角标"
+
+#: qml/ConfigAppearance.qml:98
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr "点击指示角标时静音任务"
+
+#: qml/ConfigAppearance.qml:107
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr "在悬停信息中显示媒体和音量控制"
+
+#: qml/ConfigAppearance.qml:116
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr "填满面板的可用空间"
+
+#: qml/ConfigAppearance.qml:128
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr "最大任务宽度："
+
+#: qml/ConfigAppearance.qml:131
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr "窄"
+
+#: qml/ConfigAppearance.qml:132
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr "中"
+
+#: qml/ConfigAppearance.qml:133
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr "宽"
+
+#: qml/ConfigAppearance.qml:145
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-column view:"
+msgstr "使用多列视图："
+
+#: qml/ConfigAppearance.qml:146
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-row view:"
+msgstr "使用多行视图："
+
+#: qml/ConfigAppearance.qml:152
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr "不使用"
+
+#: qml/ConfigAppearance.qml:163
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr "当面板高度足够而空间不足时"
+
+#: qml/ConfigAppearance.qml:174
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr "当面板高度足够时总是使用"
+
+#: qml/ConfigAppearance.qml:181
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr "最大列数："
+
+#: qml/ConfigAppearance.qml:182
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr "最大行数："
+
+#: qml/ConfigAppearance.qml:192
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr "图标间距："
+
+#: qml/ConfigAppearance.qml:196
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "小"
+
+#: qml/ConfigAppearance.qml:200
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "正常"
+
+#: qml/ConfigAppearance.qml:204
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "大"
+
+#: qml/ConfigAppearance.qml:227
+msgctxt "@label for checkbox"
+msgid "Custom Decorations:"
+msgstr "自定义装饰："
+
+#: qml/ConfigAppearance.qml:228
+msgctxt "@option:check"
+msgid "Use custom task decorations (highlight, indicator)"
+msgstr "使用自定义任务装饰（高光、指示器）"
+
+#: qml/ConfigAppearance.qml:238
+msgctxt "@label for checkbox"
+msgid "Theme Decorations:"
+msgstr "主题装饰："
+
+#: qml/ConfigAppearance.qml:239
+msgctxt "@option:check"
+msgid "Use KDE theme hover/active decorations"
+msgstr "使用 KDE 主题悬停/激活装饰"
+
+#: qml/ConfigAppearance.qml:253
+msgctxt "@label for checkbox"
+msgid "Indicator:"
+msgstr "指示器："
+
+#: qml/ConfigAppearance.qml:254
+msgctxt "@option:check"
+msgid "Show custom indicator bar"
+msgstr "显示自定义指示器条"
+
+#: qml/ConfigAppearance.qml:260
+msgctxt "@label:listbox"
+msgid "Indicator position:"
+msgstr "指示器位置："
+
+#: qml/ConfigAppearance.qml:264
+msgctxt "@item:inlistbox indicator position"
+msgid "Bottom"
+msgstr "底部"
+
+#: qml/ConfigAppearance.qml:265
+msgctxt "@item:inlistbox indicator position"
+msgid "Top"
+msgstr "顶部"
+
+#: qml/ConfigAppearance.qml:266
+msgctxt "@item:inlistbox indicator position"
+msgid "Left"
+msgstr "左侧"
+
+#: qml/ConfigAppearance.qml:267
+msgctxt "@item:inlistbox indicator position"
+msgid "Right"
+msgstr "右侧"
+
+#: qml/ConfigAppearance.qml:276
+msgid "Animation"
+msgstr "动画"
+
+#: qml/ConfigAppearance.qml:282
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "动画速度："
+
+#: qml/ConfigAppearance.qml:285
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "极快"
+
+#: qml/ConfigAppearance.qml:286
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "快速"
+
+#: qml/ConfigAppearance.qml:287
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "正常"
+
+#: qml/ConfigAppearance.qml:288
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "慢速"
+
+#: qml/ConfigAppearance.qml:289
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "极慢"
+
+#: qml/ConfigAppearance.qml:295
+msgid "Icon hover effect"
+msgstr "图标悬停效果"
+
+#: qml/ConfigAppearance.qml:301
+msgctxt "@label:listbox"
+msgid "Hover direction:"
+msgstr "悬停方向："
+
+#: qml/ConfigAppearance.qml:305
+msgctxt "@item:inlistbox hover direction"
+msgid "Up"
+msgstr "向上"
+
+#: qml/ConfigAppearance.qml:306
+msgctxt "@item:inlistbox hover direction"
+msgid "Down"
+msgstr "向下"
+
+#: qml/ConfigAppearance.qml:307
+msgctxt "@item:inlistbox hover direction"
+msgid "Left"
+msgstr "向左"
+
+#: qml/ConfigAppearance.qml:308
+msgctxt "@item:inlistbox hover direction"
+msgid "Right"
+msgstr "向右"
+
+#: qml/ConfigAppearance.qml:314
+msgid "Show highlight background on hover/active"
+msgstr "悬停/激活时显示高光背景"
+
+#: qml/ConfigAppearance.qml:321
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "高光形状："
+
+#: qml/ConfigAppearance.qml:325
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded Rectangle"
+msgstr "圆角矩形"
+
+#: qml/ConfigAppearance.qml:326
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "直角矩形"
+
+#: qml/ConfigAppearance.qml:327
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "圆形"
+
+#: qml/ConfigAppearance.qml:333
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "高光不透明度（深色）："
+
+#: qml/ConfigAppearance.qml:346
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "高光不透明度（浅色）："
+
+#: qml/ConfigAppearance.qml:359
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "高光大小："
+
+#: qml/ConfigAppearance.qml:372
+msgid "Icon scale:"
+msgstr "图标缩放："
 
 #: qml/ConfigBehavior.qml:50
 msgctxt "@info"
@@ -127,7 +427,7 @@ msgctxt "@info displayed as InlineMessage"
 msgid ""
 "The compositor does not support displaying windows side by side, so a "
 "textual list will be displayed instead."
-msgstr "显示合成器不支持并排显示窗口，将改为显示文本式窗口列表"
+msgstr "合成器不支持并排显示窗口，因此将改为显示文本式的窗口列表。"
 
 #: qml/ConfigBehavior.qml:108
 msgctxt "@option:check grouped task"
@@ -344,426 +644,6 @@ msgctxt "@option:check completes sentence: New tasks appear"
 msgid "On the top"
 msgstr "在顶部显示"
 
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Unmute"
-msgstr "取消静音"
-
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Mute"
-msgstr "静音"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Unmute %1"
-msgstr "取消静音 %1"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Mute %1"
-msgstr "静音 %1"
-
-#: qml/Task.qml:360
-msgctxt "@info:usagetip %1 application name"
-msgid "Launch %1"
-msgstr "启动 %1"
-
-#: qml/Task.qml:365
-msgctxt "@info:tooltip"
-msgid "There is %1 new message."
-msgid_plural "There are %1 new messages."
-msgstr[0] "有 %1 条新消息。"
-
-#: qml/Task.qml:373
-msgctxt "@info:usagetip %1 task name"
-msgid "Show Task tooltip for %1"
-msgstr "显示 %1 的悬停信息"
-
-#: qml/Task.qml:377
-msgctxt "@info:usagetip %1 task name"
-msgid "Show windows side by side for %1"
-msgstr "并排显示 %1 的窗口"
-
-#: qml/Task.qml:382
-msgctxt "@info:usagetip %1 task name"
-msgid "Open textual list of windows for %1"
-msgstr "打开 %1 的文本窗口列表"
-
-#: qml/Task.qml:386
-msgctxt "@info:usagetip %1 task name"
-msgid "Activate %1"
-msgstr "激活 %1"
-
-#: qml/ToolTipInstance.qml:458
-msgctxt "button to unmute app"
-msgid "Unmute %1"
-msgstr "取消静音 %1"
-
-#: qml/ToolTipInstance.qml:459
-msgctxt "button to mute app"
-msgid "Mute %1"
-msgstr "静音 %1"
-
-#: qml/ToolTipInstance.qml:477
-msgctxt "Accessibility data on volume slider"
-msgid "Adjust volume for %1"
-msgstr "调整 %1 音量"
-
-#: qml/ToolTipInstance.qml:493
-msgctxt "volume percentage"
-msgid "%1%"
-msgstr "%1%"
-
-#: qml/ToolTipInstance.qml:497
-msgctxt "only used for sizing, should be widest possible string"
-msgid "100%"
-msgstr "100%"
-
-#: qml/ToolTipInstance.qml:513
-msgctxt "Comma-separated list of desktops"
-msgid "On %1"
-msgstr "位于 %1"
-
-#: qml/ToolTipInstance.qml:516
-msgctxt "Comma-separated list of desktops"
-msgid "Pinned to all desktops"
-msgstr "固定到所有桌面"
-
-#: qml/ToolTipInstance.qml:522
-msgctxt "Which virtual desktop a window is currently on"
-msgid "Available on all activities"
-msgstr "位于全部活动中"
-
-#: qml/ToolTipInstance.qml:532
-msgctxt "Activities a window is currently on (apart from the current one)"
-msgid "Also available on %1"
-msgstr "同时位于 %1"
-
-#: qml/ToolTipInstance.qml:536
-msgctxt "Which activities a window is currently on"
-msgid "Available on %1"
-msgstr "位于 %1"
-
-#: qml/config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "Appearance"
-msgstr "外观"
-
-#: qml/config.qml:18
-msgctxt "@title:group for configuration dialog page"
-msgid "Behavior"
-msgstr "行为设置"
-
-#: qml/ConfigAppearance.qml:66
-msgctxt "@label for several checkboxes"
-msgid "General:"
-msgstr "常规："
-
-#: qml/ConfigAppearance.qml:67
-msgctxt "@option:check section General"
-msgid "Show small window previews when hovering over tasks"
-msgstr "光标悬停在任务图标上时显示窗口预览"
-
-#: qml/ConfigAppearance.qml:75
-msgctxt "@option:check section General"
-msgid "Use Windows 11 style window previews"
-msgstr "使用 Windows 11 风格窗口预览"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over previews"
-msgstr "光标悬停在窗口预览上时隐藏其他窗口"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over tooltips"
-msgstr "光标悬停在悬停信息 (工具提示) 上时隐藏其他窗口"
-
-#: qml/ConfigAppearance.qml:88
-msgctxt "@option:check section General"
-msgid "Show an indicator when a task is playing audio"
-msgstr "任务播放音频时显示指示角标"
-
-#: qml/ConfigAppearance.qml:99
-msgctxt "@option:check section General"
-msgid "Mute task when clicking indicator"
-msgstr "点击指示角标时静音任务"
-
-#: qml/ConfigAppearance.qml:108
-msgctxt "@option:check section General"
-msgid "Show media and volume controls in tooltip"
-msgstr "在悬停信息中显示媒体和音量控制"
-
-#: qml/ConfigAppearance.qml:117
-msgctxt "@option:check section General"
-msgid "Fill free space on panel"
-msgstr "填满面板的可用空间"
-
-#: qml/ConfigAppearance.qml:129
-msgctxt "@label:listbox"
-msgid "Maximum task width:"
-msgstr "最大任务宽度："
-
-#: qml/ConfigAppearance.qml:132
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Narrow"
-msgstr "窄"
-
-#: qml/ConfigAppearance.qml:133
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Medium"
-msgstr "中"
-
-#: qml/ConfigAppearance.qml:134
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Wide"
-msgstr "宽"
-
-#: qml/ConfigAppearance.qml:146
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-column view:"
-msgstr "使用多列视图："
-
-#: qml/ConfigAppearance.qml:147
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-row view:"
-msgstr "使用多行视图："
-
-#: qml/ConfigAppearance.qml:153
-msgctxt "@option:radio Never use multi-column view for Task Manager"
-msgid "Never"
-msgstr "不使用"
-
-#: qml/ConfigAppearance.qml:164
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "When panel is low on space and thick enough"
-msgstr "当面板高度足够而空间不足时"
-
-#: qml/ConfigAppearance.qml:175
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "Always when panel is thick enough"
-msgstr "当面板高度足够时总是使用"
-
-#: qml/ConfigAppearance.qml:182
-msgctxt "@label:spinbox maximum number of columns for tasks"
-msgid "Maximum columns:"
-msgstr "最大列数："
-
-#: qml/ConfigAppearance.qml:183
-msgctxt "@label:spinbox maximum number of rows for tasks"
-msgid "Maximum rows:"
-msgstr "最大行数："
-
-#: qml/ConfigAppearance.qml:193
-msgctxt "@label:listbox"
-msgid "Spacing between icons:"
-msgstr "图标间距："
-
-#: qml/ConfigAppearance.qml:197
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Small"
-msgstr "小"
-
-#: qml/ConfigAppearance.qml:201
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Normal"
-msgstr "正常"
-
-#: qml/ConfigAppearance.qml:205
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Large"
-msgstr "大"
-
-#: qml/ConfigAppearance.qml:228
-msgctxt "@label for checkbox"
-msgid "Mini Tooltip:"
-msgstr "迷你工具提示："
-
-#: qml/ConfigAppearance.qml:229
-msgctxt "@option:check section Mini Tooltip"
-msgid "Use compact tooltip style"
-msgstr "使用紧凑工具提示样式"
-
-#: qml/ConfigAppearance.qml:234
-msgctxt "@label for checkbox"
-msgid "Custom Decorations:"
-msgstr "自定义装饰："
-
-#: qml/ConfigAppearance.qml:235
-msgctxt "@option:check"
-msgid "Use custom task decorations (highlight, indicator)"
-msgstr "使用自定义任务装饰（高光、指示器）"
-
-#: qml/ConfigAppearance.qml:245
-msgctxt "@label for checkbox"
-msgid "Theme Decorations:"
-msgstr "主题装饰："
-
-#: qml/ConfigAppearance.qml:246
-msgctxt "@option:check"
-msgid "Use KDE theme hover/active decorations"
-msgstr "使用 KDE 主题悬停/激活装饰"
-
-#: qml/ConfigAppearance.qml:260
-msgctxt "@label for checkbox"
-msgid "Indicator:"
-msgstr "指示器："
-
-#: qml/ConfigAppearance.qml:261
-msgctxt "@option:check"
-msgid "Show custom indicator bar"
-msgstr "显示自定义指示器条"
-
-#: qml/ConfigAppearance.qml:267
-msgctxt "@label:listbox"
-msgid "Indicator position:"
-msgstr "指示器位置："
-
-#: qml/ConfigAppearance.qml:271
-msgctxt "@item:inlistbox indicator position"
-msgid "Bottom"
-msgstr "底部"
-
-#: qml/ConfigAppearance.qml:272
-msgctxt "@item:inlistbox indicator position"
-msgid "Top"
-msgstr "顶部"
-
-#: qml/ConfigAppearance.qml:273
-msgctxt "@item:inlistbox indicator position"
-msgid "Left"
-msgstr "左侧"
-
-#: qml/ConfigAppearance.qml:274
-msgctxt "@item:inlistbox indicator position"
-msgid "Right"
-msgstr "右侧"
-
-#: qml/ConfigAppearance.qml:283
-msgid "Animation"
-msgstr "动画"
-
-#: qml/ConfigAppearance.qml:289
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "动画速度："
-
-#: qml/ConfigAppearance.qml:292
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "极快"
-
-#: qml/ConfigAppearance.qml:293
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "快速"
-
-#: qml/ConfigAppearance.qml:294
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "正常"
-
-#: qml/ConfigAppearance.qml:295
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "慢速"
-
-#: qml/ConfigAppearance.qml:296
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "极慢"
-
-#: qml/ConfigAppearance.qml:302
-msgid "Icon hover effect"
-msgstr "图标悬停效果"
-
-#: qml/ConfigAppearance.qml:308
-msgctxt "@label:listbox"
-msgid "Hover direction:"
-msgstr "悬停方向："
-
-#: qml/ConfigAppearance.qml:312
-msgctxt "@item:inlistbox hover direction"
-msgid "Up"
-msgstr "向上"
-
-#: qml/ConfigAppearance.qml:313
-msgctxt "@item:inlistbox hover direction"
-msgid "Down"
-msgstr "向下"
-
-#: qml/ConfigAppearance.qml:314
-msgctxt "@item:inlistbox hover direction"
-msgid "Left"
-msgstr "向左"
-
-#: qml/ConfigAppearance.qml:315
-msgctxt "@item:inlistbox hover direction"
-msgid "Right"
-msgstr "向右"
-
-#: qml/ConfigAppearance.qml:321
-msgid "Show highlight background on hover/active"
-msgstr "悬停/激活时显示高光背景"
-
-#: qml/ConfigAppearance.qml:328
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "高光形状："
-
-#: qml/ConfigAppearance.qml:332
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded Rectangle"
-msgstr "圆角矩形"
-
-#: qml/ConfigAppearance.qml:333
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "直角矩形"
-
-#: qml/ConfigAppearance.qml:334
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "圆形"
-
-#: qml/ConfigAppearance.qml:340
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (dark):"
-msgstr "高光不透明度（深色）："
-
-#: qml/ConfigAppearance.qml:353
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (light):"
-msgstr "高光不透明度（浅色）："
-
-#: qml/ConfigAppearance.qml:366
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "高光大小："
-
-#: qml/ConfigAppearance.qml:379
-msgid "Icon scale:"
-msgstr "图标缩放："
-
-#: qml/TaskBadgeOverlay.qml:109
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "9k+"
-msgstr "9k+"
-
-#: qml/TaskBadgeOverlay.qml:112
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "%1k"
-msgstr "%1k"
-
 #: qml/ContextMenu.qml:109
 msgctxt "@title:group for section of menu items"
 msgid "Places"
@@ -953,6 +833,124 @@ msgstr "关闭全部(&C)"
 msgctxt "@action:inmenu"
 msgid "&Close"
 msgstr "关闭(&C)"
+
+#: qml/Task.qml:360
+msgctxt "@info:usagetip %1 application name"
+msgid "Launch %1"
+msgstr "启动 %1"
+
+#: qml/Task.qml:365
+msgctxt "@info:tooltip"
+msgid "There is %1 new message."
+msgid_plural "There are %1 new messages."
+msgstr[0] "有 %1 条新消息。"
+
+#: qml/Task.qml:373
+msgctxt "@info:usagetip %1 task name"
+msgid "Show Task tooltip for %1"
+msgstr "显示 %1 的悬停信息"
+
+#: qml/Task.qml:377
+msgctxt "@info:usagetip %1 task name"
+msgid "Show windows side by side for %1"
+msgstr "并排显示 %1 的窗口"
+
+#: qml/Task.qml:382
+msgctxt "@info:usagetip %1 task name"
+msgid "Open textual list of windows for %1"
+msgstr "打开 %1 的文本窗口列表"
+
+#: qml/Task.qml:386
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr "激活 %1"
+
+#: qml/TaskBadgeOverlay.qml:109
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "9k+"
+msgstr "9k+"
+
+#: qml/TaskBadgeOverlay.qml:112
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "%1k"
+msgstr "%1k"
+
+#: qml/ToolTipInstance.qml:238 qml/ToolTipInstanceWin11.qml:295
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr "关闭窗口"
+
+#: qml/ToolTipInstance.qml:457
+msgctxt "button to unmute app"
+msgid "Unmute %1"
+msgstr "取消静音 %1"
+
+#: qml/ToolTipInstance.qml:458
+msgctxt "button to mute app"
+msgid "Mute %1"
+msgstr "静音 %1"
+
+#: qml/ToolTipInstance.qml:476
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "调整 %1 音量"
+
+#: qml/ToolTipInstance.qml:492
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/ToolTipInstance.qml:496
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: qml/ToolTipInstance.qml:512
+msgctxt "Comma-separated list of desktops"
+msgid "On %1"
+msgstr "位于 %1"
+
+#: qml/ToolTipInstance.qml:515
+msgctxt "Comma-separated list of desktops"
+msgid "Pinned to all desktops"
+msgstr "固定到所有桌面"
+
+#: qml/ToolTipInstance.qml:521
+msgctxt "Which virtual desktop a window is currently on"
+msgid "Available on all activities"
+msgstr "位于全部活动中"
+
+#: qml/ToolTipInstance.qml:531
+msgctxt "Activities a window is currently on (apart from the current one)"
+msgid "Also available on %1"
+msgstr "同时位于 %1"
+
+#: qml/ToolTipInstance.qml:535
+msgctxt "Which activities a window is currently on"
+msgid "Available on %1"
+msgstr "位于 %1"
+
+#: qml/config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr "外观"
+
+#: qml/config.qml:18
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr "行为设置"
+
+#~ msgctxt "@label for checkbox"
+#~ msgid "Mini Tooltip:"
+#~ msgstr "迷你工具提示："
+
+#~ msgctxt "@option:check section Mini Tooltip"
+#~ msgid "Use compact tooltip style"
+#~ msgstr "使用紧凑工具提示样式"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "Black"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.plasma.taskmanager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2017-04-07 00:51+0200\n"
 "Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -58,10 +58,310 @@ msgctxt "@action:inmenu"
 msgid "Forget Recent Files"
 msgstr "Zaboravi nedavne fajlove"
 
-#: qml/ToolTipInstanceWin11.qml:290 qml/ToolTipInstance.qml:244
-msgctxt "@info:tooltip Close this window"
-msgid "Close window"
-msgstr "Zatvori prozor"
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr "Vrati zvuk"
+
+#: qml/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Mute"
+msgstr "Utišaj"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Unmute %1"
+msgstr "Vrati zvuk za %1"
+
+#: qml/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Mute %1"
+msgstr "Utišaj %1"
+
+#: qml/ConfigAppearance.qml:65
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr "Opšte:"
+
+#: qml/ConfigAppearance.qml:66
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr "Prikaži male preglede prozora pri lebdenju nad zadacima"
+
+#: qml/ConfigAppearance.qml:74
+msgctxt "@option:check section General"
+msgid "Use Windows 11 style window previews"
+msgstr "Koristi preglede prozora u stilu Windows 11"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr "Sakrij ostale prozore pri lebdenju nad pregledima"
+
+#: qml/ConfigAppearance.qml:81
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr "Sakrij ostale prozore pri lebdenju nad oblačićima"
+
+#: qml/ConfigAppearance.qml:87
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr "Prikaži pokazatelj kad zadatak pušta zvuk"
+
+#: qml/ConfigAppearance.qml:98
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr "Utišaj zadatak klikom na pokazatelj"
+
+#: qml/ConfigAppearance.qml:107
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr "Prikaži upravljanje medijumima i jačinom u oblačiću"
+
+#: qml/ConfigAppearance.qml:116
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr "Popuni slobodan prostor na panelu"
+
+#: qml/ConfigAppearance.qml:128
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr "Najveća širina zadatka:"
+
+#: qml/ConfigAppearance.qml:131
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr "uska"
+
+#: qml/ConfigAppearance.qml:132
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr "srednja"
+
+#: qml/ConfigAppearance.qml:133
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr "široka"
+
+#: qml/ConfigAppearance.qml:145
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-column view:"
+msgstr "Koristi prikaz u više kolona:"
+
+#: qml/ConfigAppearance.qml:146
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-row view:"
+msgstr "Koristi prikaz u više vrsta:"
+
+#: qml/ConfigAppearance.qml:152
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr "Nikad"
+
+#: qml/ConfigAppearance.qml:163
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr "Kad panel nema dovoljno prostora, a dovoljno je širok"
+
+#: qml/ConfigAppearance.qml:174
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr "Uvek kad je panel dovoljno širok"
+
+#: qml/ConfigAppearance.qml:181
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr "Najviše kolona:"
+
+#: qml/ConfigAppearance.qml:182
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr "Najviše vrsta:"
+
+#: qml/ConfigAppearance.qml:192
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr "Razmak između ikonica:"
+
+#: qml/ConfigAppearance.qml:196
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "mali"
+
+#: qml/ConfigAppearance.qml:200
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "normalan"
+
+#: qml/ConfigAppearance.qml:204
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "veliki"
+
+#: qml/ConfigAppearance.qml:227
+msgctxt "@label for checkbox"
+msgid "Custom Decorations:"
+msgstr "Prilagođene dekoracije:"
+
+#: qml/ConfigAppearance.qml:228
+msgctxt "@option:check"
+msgid "Use custom task decorations (highlight, indicator)"
+msgstr "Koristi prilagođene dekoracije zadataka (isticanje, indikator)"
+
+#: qml/ConfigAppearance.qml:238
+msgctxt "@label for checkbox"
+msgid "Theme Decorations:"
+msgstr "Dekoracije teme:"
+
+#: qml/ConfigAppearance.qml:239
+msgctxt "@option:check"
+msgid "Use KDE theme hover/active decorations"
+msgstr "Koristi dekoracije prelaska/aktivnosti KDE teme"
+
+#: qml/ConfigAppearance.qml:253
+msgctxt "@label for checkbox"
+msgid "Indicator:"
+msgstr "Indikator:"
+
+#: qml/ConfigAppearance.qml:254
+msgctxt "@option:check"
+msgid "Show custom indicator bar"
+msgstr "Prikaži prilagođenu traku indikatora"
+
+#: qml/ConfigAppearance.qml:260
+msgctxt "@label:listbox"
+msgid "Indicator position:"
+msgstr "Položaj indikatora:"
+
+#: qml/ConfigAppearance.qml:264
+msgctxt "@item:inlistbox indicator position"
+msgid "Bottom"
+msgstr "Dno"
+
+#: qml/ConfigAppearance.qml:265
+msgctxt "@item:inlistbox indicator position"
+msgid "Top"
+msgstr "Vrh"
+
+#: qml/ConfigAppearance.qml:266
+msgctxt "@item:inlistbox indicator position"
+msgid "Left"
+msgstr "Levo"
+
+#: qml/ConfigAppearance.qml:267
+msgctxt "@item:inlistbox indicator position"
+msgid "Right"
+msgstr "Desno"
+
+#: qml/ConfigAppearance.qml:276
+msgid "Animation"
+msgstr "Animacija"
+
+#: qml/ConfigAppearance.qml:282
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Brzina animacije:"
+
+#: qml/ConfigAppearance.qml:285
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Vrlo brzo"
+
+#: qml/ConfigAppearance.qml:286
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Brzo"
+
+#: qml/ConfigAppearance.qml:287
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "normalan"
+
+#: qml/ConfigAppearance.qml:288
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Sporo"
+
+#: qml/ConfigAppearance.qml:289
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Vrlo sporo"
+
+#: qml/ConfigAppearance.qml:295
+msgid "Icon hover effect"
+msgstr "Efekat prelaska mišem preko ikone"
+
+#: qml/ConfigAppearance.qml:301
+msgctxt "@label:listbox"
+msgid "Hover direction:"
+msgstr "Smer prelaska:"
+
+#: qml/ConfigAppearance.qml:305
+msgctxt "@item:inlistbox hover direction"
+msgid "Up"
+msgstr "Gore"
+
+#: qml/ConfigAppearance.qml:306
+msgctxt "@item:inlistbox hover direction"
+msgid "Down"
+msgstr "Dole"
+
+#: qml/ConfigAppearance.qml:307
+msgctxt "@item:inlistbox hover direction"
+msgid "Left"
+msgstr "Levo"
+
+#: qml/ConfigAppearance.qml:308
+msgctxt "@item:inlistbox hover direction"
+msgid "Right"
+msgstr "Desno"
+
+#: qml/ConfigAppearance.qml:314
+msgid "Show highlight background on hover/active"
+msgstr "Prikaži pozadinu isticanja pri prelasku/aktivnosti"
+
+#: qml/ConfigAppearance.qml:321
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Oblik isticanja:"
+
+#: qml/ConfigAppearance.qml:325
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded Rectangle"
+msgstr "Zaobljeni pravougaonik"
+
+#: qml/ConfigAppearance.qml:326
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Pravougaonik"
+
+#: qml/ConfigAppearance.qml:327
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Krug"
+
+#: qml/ConfigAppearance.qml:333
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Neprovidnost isticanja (tamna):"
+
+#: qml/ConfigAppearance.qml:346
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Neprovidnost isticanja (svetla):"
+
+#: qml/ConfigAppearance.qml:359
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Veličina isticanja:"
+
+#: qml/ConfigAppearance.qml:372
+msgid "Icon scale:"
+msgstr "Razmera ikone:"
 
 #: qml/ConfigBehavior.qml:50
 msgctxt "@info"
@@ -347,429 +647,6 @@ msgctxt "@option:check completes sentence: New tasks appear"
 msgid "On the top"
 msgstr "Na vrhu"
 
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Unmute"
-msgstr "Vrati zvuk"
-
-#: qml/AudioStream.qml:94
-msgctxt "@action:button"
-msgid "Mute"
-msgstr "Utišaj"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Unmute %1"
-msgstr "Vrati zvuk za %1"
-
-#: qml/AudioStream.qml:95
-msgctxt "@info:tooltip %1 is the window title"
-msgid "Mute %1"
-msgstr "Utišaj %1"
-
-#: qml/Task.qml:360
-msgctxt "@info:usagetip %1 application name"
-msgid "Launch %1"
-msgstr "Pokreni %1"
-
-#: qml/Task.qml:365
-msgctxt "@info:tooltip"
-msgid "There is %1 new message."
-msgid_plural "There are %1 new messages."
-msgstr[0] "Ima %1 nova poruka."
-msgstr[1] "Ima %1 nove poruke."
-msgstr[2] "Ima %1 novih poruka."
-msgstr[3] "Ima %1 nova poruka."
-
-#: qml/Task.qml:373
-msgctxt "@info:usagetip %1 task name"
-msgid "Show Task tooltip for %1"
-msgstr "Prikaži oblačić zadatka za %1"
-
-#: qml/Task.qml:377
-msgctxt "@info:usagetip %1 task name"
-msgid "Show windows side by side for %1"
-msgstr "Prikaži prozore jedan uz drugi za %1"
-
-#: qml/Task.qml:382
-msgctxt "@info:usagetip %1 task name"
-msgid "Open textual list of windows for %1"
-msgstr "Otvori tekstualni spisak prozora za %1"
-
-#: qml/Task.qml:386
-msgctxt "@info:usagetip %1 task name"
-msgid "Activate %1"
-msgstr "Aktiviraj %1"
-
-#: qml/ToolTipInstance.qml:458
-msgctxt "button to unmute app"
-msgid "Unmute %1"
-msgstr "Vrati zvuk za %1"
-
-#: qml/ToolTipInstance.qml:459
-msgctxt "button to mute app"
-msgid "Mute %1"
-msgstr "Utišaj %1"
-
-#: qml/ToolTipInstance.qml:477
-msgctxt "Accessibility data on volume slider"
-msgid "Adjust volume for %1"
-msgstr "Podesi jačinu za %1"
-
-#: qml/ToolTipInstance.qml:493
-msgctxt "volume percentage"
-msgid "%1%"
-msgstr "%1%"
-
-#: qml/ToolTipInstance.qml:497
-msgctxt "only used for sizing, should be widest possible string"
-msgid "100%"
-msgstr "100%"
-
-#: qml/ToolTipInstance.qml:513
-msgctxt "Comma-separated list of desktops"
-msgid "On %1"
-msgstr "Na %1"
-
-#: qml/ToolTipInstance.qml:516
-msgctxt "Comma-separated list of desktops"
-msgid "Pinned to all desktops"
-msgstr "Prikačen na sve površi"
-
-#: qml/ToolTipInstance.qml:522
-msgctxt "Which virtual desktop a window is currently on"
-msgid "Available on all activities"
-msgstr "Dostupan u svim aktivnostima"
-
-#: qml/ToolTipInstance.qml:532
-msgctxt "Activities a window is currently on (apart from the current one)"
-msgid "Also available on %1"
-msgstr "Takođe dostupan na %1"
-
-#: qml/ToolTipInstance.qml:536
-msgctxt "Which activities a window is currently on"
-msgid "Available on %1"
-msgstr "Dostupan na %1"
-
-#: qml/config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "Appearance"
-msgstr "Izgled"
-
-#: qml/config.qml:18
-msgctxt "@title:group for configuration dialog page"
-msgid "Behavior"
-msgstr "Ponašanje"
-
-#: qml/ConfigAppearance.qml:66
-msgctxt "@label for several checkboxes"
-msgid "General:"
-msgstr "Opšte:"
-
-#: qml/ConfigAppearance.qml:67
-msgctxt "@option:check section General"
-msgid "Show small window previews when hovering over tasks"
-msgstr "Prikaži male preglede prozora pri lebdenju nad zadacima"
-
-#: qml/ConfigAppearance.qml:75
-msgctxt "@option:check section General"
-msgid "Use Windows 11 style window previews"
-msgstr "Koristi preglede prozora u stilu Windows 11"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over previews"
-msgstr "Sakrij ostale prozore pri lebdenju nad pregledima"
-
-#: qml/ConfigAppearance.qml:82
-msgctxt "@option:check section General"
-msgid "Hide other windows when hovering over tooltips"
-msgstr "Sakrij ostale prozore pri lebdenju nad oblačićima"
-
-#: qml/ConfigAppearance.qml:88
-msgctxt "@option:check section General"
-msgid "Show an indicator when a task is playing audio"
-msgstr "Prikaži pokazatelj kad zadatak pušta zvuk"
-
-#: qml/ConfigAppearance.qml:99
-msgctxt "@option:check section General"
-msgid "Mute task when clicking indicator"
-msgstr "Utišaj zadatak klikom na pokazatelj"
-
-#: qml/ConfigAppearance.qml:108
-msgctxt "@option:check section General"
-msgid "Show media and volume controls in tooltip"
-msgstr "Prikaži upravljanje medijumima i jačinom u oblačiću"
-
-#: qml/ConfigAppearance.qml:117
-msgctxt "@option:check section General"
-msgid "Fill free space on panel"
-msgstr "Popuni slobodan prostor na panelu"
-
-#: qml/ConfigAppearance.qml:129
-msgctxt "@label:listbox"
-msgid "Maximum task width:"
-msgstr "Najveća širina zadatka:"
-
-#: qml/ConfigAppearance.qml:132
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Narrow"
-msgstr "uska"
-
-#: qml/ConfigAppearance.qml:133
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Medium"
-msgstr "srednja"
-
-#: qml/ConfigAppearance.qml:134
-msgctxt "@item:inlistbox how wide a task item should be"
-msgid "Wide"
-msgstr "široka"
-
-#: qml/ConfigAppearance.qml:146
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-column view:"
-msgstr "Koristi prikaz u više kolona:"
-
-#: qml/ConfigAppearance.qml:147
-msgctxt ""
-"@label for radio button group, completes sentence: … when panel is low on "
-"space etc."
-msgid "Use multi-row view:"
-msgstr "Koristi prikaz u više vrsta:"
-
-#: qml/ConfigAppearance.qml:153
-msgctxt "@option:radio Never use multi-column view for Task Manager"
-msgid "Never"
-msgstr "Nikad"
-
-#: qml/ConfigAppearance.qml:164
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "When panel is low on space and thick enough"
-msgstr "Kad panel nema dovoljno prostora, a dovoljno je širok"
-
-#: qml/ConfigAppearance.qml:175
-msgctxt "@option:radio completes sentence: Use multi-column/row view"
-msgid "Always when panel is thick enough"
-msgstr "Uvek kad je panel dovoljno širok"
-
-#: qml/ConfigAppearance.qml:182
-msgctxt "@label:spinbox maximum number of columns for tasks"
-msgid "Maximum columns:"
-msgstr "Najviše kolona:"
-
-#: qml/ConfigAppearance.qml:183
-msgctxt "@label:spinbox maximum number of rows for tasks"
-msgid "Maximum rows:"
-msgstr "Najviše vrsta:"
-
-#: qml/ConfigAppearance.qml:193
-msgctxt "@label:listbox"
-msgid "Spacing between icons:"
-msgstr "Razmak između ikonica:"
-
-#: qml/ConfigAppearance.qml:197
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Small"
-msgstr "mali"
-
-#: qml/ConfigAppearance.qml:201
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Normal"
-msgstr "normalan"
-
-#: qml/ConfigAppearance.qml:205
-msgctxt "@item:inlistbox Icon spacing"
-msgid "Large"
-msgstr "veliki"
-
-#: qml/ConfigAppearance.qml:228
-msgctxt "@label for checkbox"
-msgid "Mini Tooltip:"
-msgstr "Mini savet:"
-
-#: qml/ConfigAppearance.qml:229
-msgctxt "@option:check section Mini Tooltip"
-msgid "Use compact tooltip style"
-msgstr "Koristi kompaktan stil saveta"
-
-#: qml/ConfigAppearance.qml:234
-msgctxt "@label for checkbox"
-msgid "Custom Decorations:"
-msgstr "Prilagođene dekoracije:"
-
-#: qml/ConfigAppearance.qml:235
-msgctxt "@option:check"
-msgid "Use custom task decorations (highlight, indicator)"
-msgstr "Koristi prilagođene dekoracije zadataka (isticanje, indikator)"
-
-#: qml/ConfigAppearance.qml:245
-msgctxt "@label for checkbox"
-msgid "Theme Decorations:"
-msgstr "Dekoracije teme:"
-
-#: qml/ConfigAppearance.qml:246
-msgctxt "@option:check"
-msgid "Use KDE theme hover/active decorations"
-msgstr "Koristi dekoracije prelaska/aktivnosti KDE teme"
-
-#: qml/ConfigAppearance.qml:260
-msgctxt "@label for checkbox"
-msgid "Indicator:"
-msgstr "Indikator:"
-
-#: qml/ConfigAppearance.qml:261
-msgctxt "@option:check"
-msgid "Show custom indicator bar"
-msgstr "Prikaži prilagođenu traku indikatora"
-
-#: qml/ConfigAppearance.qml:267
-msgctxt "@label:listbox"
-msgid "Indicator position:"
-msgstr "Položaj indikatora:"
-
-#: qml/ConfigAppearance.qml:271
-msgctxt "@item:inlistbox indicator position"
-msgid "Bottom"
-msgstr "Dno"
-
-#: qml/ConfigAppearance.qml:272
-msgctxt "@item:inlistbox indicator position"
-msgid "Top"
-msgstr "Vrh"
-
-#: qml/ConfigAppearance.qml:273
-msgctxt "@item:inlistbox indicator position"
-msgid "Left"
-msgstr "Levo"
-
-#: qml/ConfigAppearance.qml:274
-msgctxt "@item:inlistbox indicator position"
-msgid "Right"
-msgstr "Desno"
-
-#: qml/ConfigAppearance.qml:283
-msgid "Animation"
-msgstr "Animacija"
-
-#: qml/ConfigAppearance.qml:289
-msgctxt "@label:listbox"
-msgid "Animation speed:"
-msgstr "Brzina animacije:"
-
-#: qml/ConfigAppearance.qml:292
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Fast"
-msgstr "Vrlo brzo"
-
-#: qml/ConfigAppearance.qml:293
-msgctxt "@item:inlistbox animation speed"
-msgid "Fast"
-msgstr "Brzo"
-
-#: qml/ConfigAppearance.qml:294
-msgctxt "@item:inlistbox animation speed"
-msgid "Normal"
-msgstr "normalan"
-
-#: qml/ConfigAppearance.qml:295
-msgctxt "@item:inlistbox animation speed"
-msgid "Slow"
-msgstr "Sporo"
-
-#: qml/ConfigAppearance.qml:296
-msgctxt "@item:inlistbox animation speed"
-msgid "Very Slow"
-msgstr "Vrlo sporo"
-
-#: qml/ConfigAppearance.qml:302
-msgid "Icon hover effect"
-msgstr "Efekat prelaska mišem preko ikone"
-
-#: qml/ConfigAppearance.qml:308
-msgctxt "@label:listbox"
-msgid "Hover direction:"
-msgstr "Smer prelaska:"
-
-#: qml/ConfigAppearance.qml:312
-msgctxt "@item:inlistbox hover direction"
-msgid "Up"
-msgstr "Gore"
-
-#: qml/ConfigAppearance.qml:313
-msgctxt "@item:inlistbox hover direction"
-msgid "Down"
-msgstr "Dole"
-
-#: qml/ConfigAppearance.qml:314
-msgctxt "@item:inlistbox hover direction"
-msgid "Left"
-msgstr "Levo"
-
-#: qml/ConfigAppearance.qml:315
-msgctxt "@item:inlistbox hover direction"
-msgid "Right"
-msgstr "Desno"
-
-#: qml/ConfigAppearance.qml:321
-msgid "Show highlight background on hover/active"
-msgstr "Prikaži pozadinu isticanja pri prelasku/aktivnosti"
-
-#: qml/ConfigAppearance.qml:328
-msgctxt "@label:listbox"
-msgid "Highlight shape:"
-msgstr "Oblik isticanja:"
-
-#: qml/ConfigAppearance.qml:332
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rounded Rectangle"
-msgstr "Zaobljeni pravougaonik"
-
-#: qml/ConfigAppearance.qml:333
-msgctxt "@item:inlistbox highlight shape"
-msgid "Rectangle"
-msgstr "Pravougaonik"
-
-#: qml/ConfigAppearance.qml:334
-msgctxt "@item:inlistbox highlight shape"
-msgid "Circle"
-msgstr "Krug"
-
-#: qml/ConfigAppearance.qml:340
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (dark):"
-msgstr "Neprovidnost isticanja (tamna):"
-
-#: qml/ConfigAppearance.qml:353
-msgctxt "@label:spinbox"
-msgid "Highlight opacity (light):"
-msgstr "Neprovidnost isticanja (svetla):"
-
-#: qml/ConfigAppearance.qml:366
-msgctxt "@label:spinbox"
-msgid "Highlight size:"
-msgstr "Veličina isticanja:"
-
-#: qml/ConfigAppearance.qml:379
-msgid "Icon scale:"
-msgstr "Razmera ikone:"
-
-#: qml/TaskBadgeOverlay.qml:109
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "9k+"
-msgstr "9k+"
-
-#: qml/TaskBadgeOverlay.qml:112
-msgctxt ""
-"'k' is a suffix for 'thousand'; keep to one character or else the badge "
-"could overflow!"
-msgid "%1k"
-msgstr "%1k"
-
 #: qml/ContextMenu.qml:109
 msgctxt "@title:group for section of menu items"
 msgid "Places"
@@ -959,6 +836,127 @@ msgstr "&Zatvori sve"
 msgctxt "@action:inmenu"
 msgid "&Close"
 msgstr "&Zatvori"
+
+#: qml/Task.qml:360
+msgctxt "@info:usagetip %1 application name"
+msgid "Launch %1"
+msgstr "Pokreni %1"
+
+#: qml/Task.qml:365
+msgctxt "@info:tooltip"
+msgid "There is %1 new message."
+msgid_plural "There are %1 new messages."
+msgstr[0] "Ima %1 nova poruka."
+msgstr[1] "Ima %1 nove poruke."
+msgstr[2] "Ima %1 novih poruka."
+msgstr[3] "Ima %1 nova poruka."
+
+#: qml/Task.qml:373
+msgctxt "@info:usagetip %1 task name"
+msgid "Show Task tooltip for %1"
+msgstr "Prikaži oblačić zadatka za %1"
+
+#: qml/Task.qml:377
+msgctxt "@info:usagetip %1 task name"
+msgid "Show windows side by side for %1"
+msgstr "Prikaži prozore jedan uz drugi za %1"
+
+#: qml/Task.qml:382
+msgctxt "@info:usagetip %1 task name"
+msgid "Open textual list of windows for %1"
+msgstr "Otvori tekstualni spisak prozora za %1"
+
+#: qml/Task.qml:386
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr "Aktiviraj %1"
+
+#: qml/TaskBadgeOverlay.qml:109
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "9k+"
+msgstr "9k+"
+
+#: qml/TaskBadgeOverlay.qml:112
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "%1k"
+msgstr "%1k"
+
+#: qml/ToolTipInstance.qml:238 qml/ToolTipInstanceWin11.qml:295
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr "Zatvori prozor"
+
+#: qml/ToolTipInstance.qml:457
+msgctxt "button to unmute app"
+msgid "Unmute %1"
+msgstr "Vrati zvuk za %1"
+
+#: qml/ToolTipInstance.qml:458
+msgctxt "button to mute app"
+msgid "Mute %1"
+msgstr "Utišaj %1"
+
+#: qml/ToolTipInstance.qml:476
+msgctxt "Accessibility data on volume slider"
+msgid "Adjust volume for %1"
+msgstr "Podesi jačinu za %1"
+
+#: qml/ToolTipInstance.qml:492
+msgctxt "volume percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: qml/ToolTipInstance.qml:496
+msgctxt "only used for sizing, should be widest possible string"
+msgid "100%"
+msgstr "100%"
+
+#: qml/ToolTipInstance.qml:512
+msgctxt "Comma-separated list of desktops"
+msgid "On %1"
+msgstr "Na %1"
+
+#: qml/ToolTipInstance.qml:515
+msgctxt "Comma-separated list of desktops"
+msgid "Pinned to all desktops"
+msgstr "Prikačen na sve površi"
+
+#: qml/ToolTipInstance.qml:521
+msgctxt "Which virtual desktop a window is currently on"
+msgid "Available on all activities"
+msgstr "Dostupan u svim aktivnostima"
+
+#: qml/ToolTipInstance.qml:531
+msgctxt "Activities a window is currently on (apart from the current one)"
+msgid "Also available on %1"
+msgstr "Takođe dostupan na %1"
+
+#: qml/ToolTipInstance.qml:535
+msgctxt "Which activities a window is currently on"
+msgid "Available on %1"
+msgstr "Dostupan na %1"
+
+#: qml/config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr "Izgled"
+
+#: qml/config.qml:18
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr "Ponašanje"
+
+#~ msgctxt "@label for checkbox"
+#~ msgid "Mini Tooltip:"
+#~ msgstr "Mini savet:"
+
+#~ msgctxt "@option:check section Mini Tooltip"
+#~ msgid "Use compact tooltip style"
+#~ msgstr "Koristi kompaktan stil saveta"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "Black"

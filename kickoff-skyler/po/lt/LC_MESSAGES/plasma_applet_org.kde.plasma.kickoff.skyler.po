@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: l 10n\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:45+0800\n"
+"POT-Creation-Date: 2026-12-23 08:48+0800\n"
 "PO-Revision-Date: 2026-01-12 23:15+0200\n"
 "Last-Translator: Moo <<>>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -15,37 +15,17 @@ msgstr ""
 "n%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
 "X-Generator: Poedit 3.8\n"
 
-#: KickoffGridView.qml:116
-msgctxt "@info:whatsthis Accessible description"
-msgid "Grid with %1 rows, %2 columns"
-msgstr "Tinklelis, kuriame eilučių: %1, stulpelių: %2"
-
-#: PlacesPage.qml:68
-msgctxt "category in Places sidebar"
-msgid "Computer"
-msgstr "Kompiuteris"
-
-#: PlacesPage.qml:69
-msgctxt "category in Places sidebar"
-msgid "History"
-msgstr "Istorija"
-
-#: PlacesPage.qml:70
-msgctxt "category in Places sidebar"
-msgid "Frequently Used"
-msgstr "Dažniausiai naudojami"
-
-#: ConfigGeneral.qml:66
+#: ConfigGeneral.qml:64
 msgctxt "@label prefix for icon-only button"
 msgid "Icon:"
 msgstr "Piktograma:"
 
-#: ConfigGeneral.qml:72
+#: ConfigGeneral.qml:70
 msgctxt "@action:button"
 msgid "Change Application Launcher's icon"
 msgstr "Keisti programų paleidyklės piktogramą"
 
-#: ConfigGeneral.qml:73
+#: ConfigGeneral.qml:71
 msgctxt "@info:whatsthis"
 msgid ""
 "Current icon is %1. Click to open menu to change the current icon or reset "
@@ -54,89 +34,89 @@ msgstr ""
 "Dabartinė piktograma yra %1. Spustelėkite, norėdami atverti meniu ir "
 "pakeisti dabartinę piktogramą ar atstatyti numatytąją piktogramą."
 
-#: ConfigGeneral.qml:77
+#: ConfigGeneral.qml:75
 msgctxt "@info:tooltip"
 msgid "Icon name is \"%1\""
 msgstr "Piktogramos pavadinimas yra „%1“"
 
-#: ConfigGeneral.qml:112
+#: ConfigGeneral.qml:110
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose…"
 msgstr "Pasirinkti…"
 
-#: ConfigGeneral.qml:114
+#: ConfigGeneral.qml:112
 msgctxt "@info:whatsthis"
 msgid "Choose an icon for Application Launcher"
 msgstr "Pasirinkti programų paleidyklės piktogramą"
 
-#: ConfigGeneral.qml:118
+#: ConfigGeneral.qml:116
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Reset to default icon"
 msgstr "Atstatyti į numatytąją piktogramą"
 
-#: ConfigGeneral.qml:124
+#: ConfigGeneral.qml:122
 msgctxt "@action:inmenu"
 msgid "Remove icon"
 msgstr "Šalinti piktogramą"
 
-#: ConfigGeneral.qml:135
+#: ConfigGeneral.qml:133
 msgctxt "@label:textbox"
 msgid "Text label:"
 msgstr "Tekstinė etiketė:"
 
-#: ConfigGeneral.qml:137
+#: ConfigGeneral.qml:135
 msgctxt "@info:placeholder"
 msgid "Type here to add a text label"
 msgstr "Rašykite, norėdami pridėti tekstinį užrašą"
 
-#: ConfigGeneral.qml:151
+#: ConfigGeneral.qml:149
 msgctxt "@action:button"
 msgid "Reset menu label"
 msgstr "Atstatyti meniu etiketę"
 
-#: ConfigGeneral.qml:164
+#: ConfigGeneral.qml:162
 msgctxt "@info"
 msgid "A text label cannot be set when the Panel is vertical."
 msgstr ""
 "Tekstinė etiketė negali būti nustatyta, kai skydelis yra vertikalioje "
 "padėtyje."
 
-#: ConfigGeneral.qml:176
+#: ConfigGeneral.qml:174
 msgctxt "@label:listbox"
 msgid "Show applications as:"
 msgstr "Programų rodymo būdas:"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Name only"
 msgstr "Tik pavadinimas"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Description only"
 msgstr "TIk aprašas"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Name (Description)"
 msgstr "Pavadinimas (aprašas)"
 
-#: ConfigGeneral.qml:178
+#: ConfigGeneral.qml:176
 msgctxt "@item:inlistbox"
 msgid "Description (Name)"
 msgstr "Aprašas (pavadinimas)"
 
-#: ConfigGeneral.qml:186
+#: ConfigGeneral.qml:184
 msgctxt "General options"
 msgid "General:"
 msgstr "Bendra:"
 
-#: ConfigGeneral.qml:190
+#: ConfigGeneral.qml:188
 msgctxt "@option:check"
 msgid "Sort applications alphabetically"
 msgstr "Rikiuoti programas pagal abėcėlę"
 
-#: ConfigGeneral.qml:194
+#: ConfigGeneral.qml:192
 msgctxt "@info:whatsthis"
 msgid ""
 "This doesn't affect how applications are sorted in either search results or "
@@ -145,322 +125,275 @@ msgstr ""
 "Tai nepaveikia to, kaip programos yra rikiuojamos paieškos rezultatuose ar "
 "mėgstamų puslapyje."
 
-#: ConfigGeneral.qml:200
+#: ConfigGeneral.qml:198
 msgctxt "@option:check"
 msgid "Use compact list item style"
 msgstr "Naudoti glaustą sąrašo elementų stilių"
 
-#: ConfigGeneral.qml:206
+#: ConfigGeneral.qml:204
 msgctxt "@option:check"
 msgid "Highlight newly-installed applications"
 msgstr "Paryškinti naujai įdiegtas programas"
 
-#: ConfigGeneral.qml:211
+#: ConfigGeneral.qml:209
+msgctxt "@option:check"
+msgid "Show Flatpak emblem on application icons"
+msgstr "Rodyti „Flatpak“ emblemą programų piktogramose"
+
+#: ConfigGeneral.qml:214
 msgid "Icon hover effect"
 msgstr "Piktogramos užvedimo efektas"
 
-#: ConfigGeneral.qml:221
+#: ConfigGeneral.qml:224
 msgctxt "@option:check"
 msgid "Use KDE theme decorations"
 msgstr "Naudoti KDE temos dekoracijas"
 
-#: ConfigGeneral.qml:227
+#: ConfigGeneral.qml:230
 msgctxt "@option:check"
 msgid "Use custom launcher decorations"
 msgstr "Naudoti tinkintas paleidiklio dekoracijas"
 
-#: ConfigGeneral.qml:233
+#: ConfigGeneral.qml:236
 msgctxt "@option:check"
 msgid "Show highlight background on hover"
 msgstr "Rodyti paryškinimo foną užvedus pelės žymeklį"
 
-#: ConfigGeneral.qml:240
+#: ConfigGeneral.qml:243
 msgctxt "@label:listbox"
 msgid "Highlight shape:"
 msgstr "Paryškinimo forma:"
 
-#: ConfigGeneral.qml:244
+#: ConfigGeneral.qml:247
 msgctxt "@item:inlistbox highlight shape"
 msgid "Rounded rectangle"
 msgstr "Užapvalintas stačiakampis"
 
-#: ConfigGeneral.qml:245
+#: ConfigGeneral.qml:248
 msgctxt "@item:inlistbox highlight shape"
 msgid "Rectangle"
 msgstr "Stačiakampis"
 
-#: ConfigGeneral.qml:246
+#: ConfigGeneral.qml:249
 msgctxt "@item:inlistbox highlight shape"
 msgid "Circle"
 msgstr "Apskritimas"
 
-#: ConfigGeneral.qml:252
+#: ConfigGeneral.qml:255
 msgctxt "@label:spinbox"
 msgid "Highlight opacity (dark):"
 msgstr "Paryškinimo neskaidrumas (tamsus):"
 
-#: ConfigGeneral.qml:265
+#: ConfigGeneral.qml:268
 msgctxt "@label:spinbox"
 msgid "Highlight opacity (light):"
 msgstr "Paryškinimo neskaidrumas (šviesus):"
 
-#: ConfigGeneral.qml:278
+#: ConfigGeneral.qml:281
 msgctxt "@label:spinbox"
 msgid "Highlight size:"
 msgstr "Paryškinimo dydis:"
 
-#: ConfigGeneral.qml:291
+#: ConfigGeneral.qml:294
 msgctxt "@label:listbox"
 msgid "Animation speed:"
 msgstr "Animacijos greitis:"
 
-#: ConfigGeneral.qml:295
+#: ConfigGeneral.qml:298
 msgctxt "@item:inlistbox animation speed"
 msgid "Very Fast"
 msgstr "Labai greita"
 
-#: ConfigGeneral.qml:296
+#: ConfigGeneral.qml:299
 msgctxt "@item:inlistbox animation speed"
 msgid "Fast"
 msgstr "Greita"
 
-#: ConfigGeneral.qml:297
+#: ConfigGeneral.qml:300
 msgctxt "@item:inlistbox animation speed"
 msgid "Normal"
 msgstr "Normali"
 
-#: ConfigGeneral.qml:298
+#: ConfigGeneral.qml:301
 msgctxt "@item:inlistbox animation speed"
 msgid "Slow"
 msgstr "Lėta"
 
-#: ConfigGeneral.qml:299
+#: ConfigGeneral.qml:302
 msgctxt "@item:inlistbox animation speed"
 msgid "Very Slow"
 msgstr "Labai lėta"
 
-#: ConfigGeneral.qml:309
+#: ConfigGeneral.qml:312
 msgctxt "@option:check"
 msgid "Use Fluent (Windows 11) styling for the popup"
 msgstr "Iškylančiajam langui naudokite laisvą („Windows 11“) stilių"
 
-#: ConfigGeneral.qml:315
-msgctxt "@option:check"
-msgid "Fake acrylic backdrop behind the popup"
-msgstr "Netikras akrilo fonas už iškylančiojo lango"
-
-#: ConfigGeneral.qml:322
-msgctxt "@label:group prefix for fake acrylic options"
-msgid "Fake acrylic mask:"
-msgstr "Netikra akrilo kaukė:"
-
-#: ConfigGeneral.qml:323
-msgctxt "@option:check"
-msgid "Take the corner radius from the Plasma style"
-msgstr "Paimti kampų spindulį iš Plasma stiliaus"
-
-#: ConfigGeneral.qml:330
-msgctxt "@label:spinbox"
-msgid "Corner radius:"
-msgstr "Kampų spindulys:"
-
-#: ConfigGeneral.qml:339
-msgid "%1 pixel"
-msgid_plural "%1 pixels"
-msgstr[0] "%1 pikselis"
-msgstr[1] "%1 pikseliai"
-msgstr[2] "%1 pikselių"
-msgstr[3] "%1 pikselio"
-
-#: ConfigGeneral.qml:345
+#: ConfigGeneral.qml:318
 msgctxt "@label:group prefix for menu layout options"
 msgid "Menu layout:"
 msgstr "Meniu išdėstymas:"
 
-#: ConfigGeneral.qml:346
+#: ConfigGeneral.qml:319
 msgctxt "@option:check"
 msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
 msgstr ""
-"Windows 11 paleisties meniu išdėstymas (Prisegti, Visos programos, "
-"Neseniai)"
+"Windows 11 paleisties meniu išdėstymas (Prisegti, Visos programos, Neseniai)"
 
-#: ConfigGeneral.qml:353
+#: ConfigGeneral.qml:326
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "Popup position:"
 msgstr "Iškylančiojo lango vieta:"
 
-#: ConfigGeneral.qml:354
+#: ConfigGeneral.qml:327
 msgctxt "@option:check"
 msgid "Open the launcher centred on the screen edge"
 msgstr "Atidaryti paleidiklį ekrano krašto centre"
 
-#: ConfigGeneral.qml:361
+#: ConfigGeneral.qml:334
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "All apps:"
 msgstr "Visos programos:"
 
-#: ConfigGeneral.qml:362
-msgctxt "@option:check"
-msgid "Show as pinned-style cards instead of a list"
-msgstr "Rodyti kaip prisegtas korteles vietoje sąrašo"
+#: ConfigGeneral.qml:340
+msgctxt "@item:inlistbox all apps layout"
+msgid "Cards"
+msgstr "Kortelės"
 
-#: ConfigGeneral.qml:369
+#: ConfigGeneral.qml:341
+msgctxt "@item:inlistbox all apps layout"
+msgid "List"
+msgstr "Sąrašas"
+
+#: ConfigGeneral.qml:347
 msgctxt "@label:listbox"
 msgid "Group by:"
 msgstr "Grupuoti pagal:"
 
-#: ConfigGeneral.qml:372
+#: ConfigGeneral.qml:350
 msgctxt "@item:inlistbox all apps grouping"
 msgid "First letter (A–Z)"
 msgstr "Pirmoji raidė (A–Z)"
 
-#: ConfigGeneral.qml:373
+#: ConfigGeneral.qml:351
 msgctxt "@item:inlistbox all apps grouping"
 msgid "Category"
 msgstr "Kategorija"
 
-#: ConfigGeneral.qml:379
+#: ConfigGeneral.qml:357
 msgctxt "@label:group prefix for Win11 menu options"
 msgid "Recent:"
 msgstr "Neseniai:"
 
-#: ConfigGeneral.qml:380
+#: ConfigGeneral.qml:358
 msgctxt "@option:check"
 msgid "Show recently used items above All apps"
 msgstr "Rodyti neseniai naudotus elementus virš Visos programos"
 
-#: ConfigGeneral.qml:387
+#: ConfigGeneral.qml:365
 msgctxt "@label:spinbox"
 msgid "Card size:"
 msgstr "Kortelės dydis:"
 
-#: ConfigGeneral.qml:400
+#: ConfigGeneral.qml:378
 msgctxt "@option:check"
 msgid "Switch sidebar categories when hovering over them"
 msgstr "Perjungti šoninėje juostoje kategorijas užvedant ant jų pelę"
 
-#: ConfigGeneral.qml:406
+#: ConfigGeneral.qml:384
 msgctxt "@action:button opens plasmasearch kcm"
 msgid "Configure Search Plugins…"
 msgstr "Konfigūruoti paieškos įskiepius…"
 
-#: ConfigGeneral.qml:416
+#: ConfigGeneral.qml:394
 msgctxt "@label:group prefix for radio button group"
 msgid "Sidebar position:"
 msgstr "Šoninės juostos vieta:"
 
-#: ConfigGeneral.qml:417 ConfigGeneral.qml:425
+#: ConfigGeneral.qml:395 ConfigGeneral.qml:403
 msgctxt "@option:radio sidebar position"
 msgid "Right"
 msgstr "Dešinėje"
 
-#: ConfigGeneral.qml:417
+#: ConfigGeneral.qml:395
 msgctxt "option:radio sidebar position"
 msgid "Left"
 msgstr "Kairėje"
 
-#: ConfigGeneral.qml:425
+#: ConfigGeneral.qml:403
 msgctxt "@option:radio sidebar position"
 msgid "Left"
 msgstr "Kairėje"
 
-#: ConfigGeneral.qml:433
+#: ConfigGeneral.qml:411
 msgctxt "@title:group prefix for radio button group"
 msgid "Show favorites:"
 msgstr "Rodyti žymeles:"
 
-#: ConfigGeneral.qml:434
+#: ConfigGeneral.qml:412
 msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
 msgid "In a grid"
 msgstr "Tinkleliu"
 
-#: ConfigGeneral.qml:442
+#: ConfigGeneral.qml:420
 msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
 msgid "In a list"
 msgstr "Sąrašu"
 
-#: ConfigGeneral.qml:450
+#: ConfigGeneral.qml:428
 msgctxt "@title:group prefix for radio button group"
 msgid "Show other applications:"
 msgstr "Rodyti kitas programas:"
 
-#: ConfigGeneral.qml:451
+#: ConfigGeneral.qml:429
 msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
 msgid "In a grid"
 msgstr "Tinkleliu"
 
-#: ConfigGeneral.qml:459
+#: ConfigGeneral.qml:437
 msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
 msgid "In a list"
 msgstr "Sąrašu"
 
-#: ConfigGeneral.qml:471
+#: ConfigGeneral.qml:449
 msgctxt "@title:group prefix for radio button group"
 msgid "Show buttons for:"
 msgstr "Rodyti mygtukus į kuriuos įeina:"
 
-#: ConfigGeneral.qml:472
+#: ConfigGeneral.qml:450
 msgctxt "@option:radio Show buttons for"
 msgid "Power"
 msgstr "Maitinimas"
 
-#: ConfigGeneral.qml:481
+#: ConfigGeneral.qml:459
 msgctxt "@option:radio Show buttons for"
 msgid "Session"
 msgstr "Seansas"
 
-#: ConfigGeneral.qml:490
+#: ConfigGeneral.qml:468
 msgctxt "@option:radio Show buttons for"
 msgid "Power and session"
 msgstr "Maitinimas ir seansas"
 
-#: ConfigGeneral.qml:499
+#: ConfigGeneral.qml:477
 msgctxt "@option:check"
 msgid "Show action button captions"
 msgstr "Rodyti veiksmų mygtukų paaiškinimus"
 
-#: code/tools.js:32
-msgid "Remove from Favorites"
-msgstr "Pašalinti iš žymelių"
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Programos"
 
-#: code/tools.js:36
-msgid "Add to Favorites"
-msgstr "Įtraukti į žymeles"
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Vietos"
 
-#: code/tools.js:60
-msgid "On All Activities"
-msgstr "Visose veiklose"
-
-#: code/tools.js:110
-msgid "On the Current Activity"
-msgstr "Dabartinėje veikloje"
-
-#: code/tools.js:124
-msgid "Show in Favorites"
-msgstr "Rodyti žymelėse"
-
-#: KickoffListDelegate.qml:157
-msgctxt "Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Nauja!"
-
-#: KickoffListDelegate.qml:163
-msgid "There is a newly-installed application in this category"
-msgstr "Šioje kategorijoje yra naujai įdiegta programa"
-
-#: KickoffListDelegate.qml:164
-msgid "Newly-installed application"
-msgstr "Naujai įdiegta programa"
-
-#: config.qml:13
-msgctxt "@title:group for configuration dialog page"
-msgid "General"
-msgstr "Bendra"
-
-#: main.qml:979
-msgctxt "@action:inmenu launches kmenuedit"
-msgid "Edit Applications…"
-msgstr "Taisyti programas…"
+#: FullRepresentation.qml:152 Win11StartMenu.qml:3603
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Nėra atitikmenų"
 
 #: Header.qml:137
 msgctxt "@action:button icon-only, for tooltip/Accessible"
@@ -474,15 +407,33 @@ msgctxt ""
 msgid "Keep Open"
 msgstr "Palikti atvertą"
 
-#: Footer.qml:275
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Applications"
-msgstr "Programos"
+#: KickoffGridDelegate.qml:82
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Nauja!"
 
-#: Footer.qml:291
-msgctxt "@title:tab kickoff sidebar tab"
-msgid "Places"
-msgstr "Vietos"
+#: KickoffGridDelegate.qml:87
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Naujai įdiegta programa"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Tinklelis, kuriame eilučių: %1, stulpelių: %2"
+
+#: KickoffListDelegate.qml:170
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Nauja!"
+
+#: KickoffListDelegate.qml:176
+msgid "There is a newly-installed application in this category"
+msgstr "Šioje kategorijoje yra naujai įdiegta programa"
+
+#: KickoffListDelegate.qml:177
+msgid "Newly-installed application"
+msgstr "Naujai įdiegta programa"
 
 #: LeaveButtons.qml:205
 msgctxt "@title:menu menubutton"
@@ -504,60 +455,117 @@ msgctxt "@title:menu menubutton"
 msgid "Session and Power"
 msgstr "Seansas ir maitinimas"
 
-#: KickoffGridDelegate.qml:69
-msgctxt "@label Newly-installed app, badge, keep short"
-msgid "New!"
-msgstr "Nauja!"
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Kompiuteris"
 
-#: KickoffGridDelegate.qml:74
-msgctxt "@label Accessible name for badge"
-msgid "Newly-installed application"
-msgstr "Naujai įdiegta programa"
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "Istorija"
 
-#: Win11StartMenu.qml:506
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "Dažniausiai naudojami"
+
+#: Win11StartMenu.qml:614
 msgctxt "@info:placeholder Search applications"
 msgid "Search apps, files and settings"
 msgstr "Ieškoti programų, failų ir nustatymų"
 
-#: Win11StartMenu.qml:653
+#: Win11StartMenu.qml:811
 msgctxt "@action:button"
 msgid "Open user settings"
 msgstr "Atidaryti naudotojo nustatymus"
 
-#: Win11StartMenu.qml:861
+#: Win11StartMenu.qml:1006
 msgctxt "@info:tooltip"
 msgid "More power options"
 msgstr "Daugiau maitinimo parinkčių"
 
-#: Win11StartMenu.qml:2719
+#: Win11StartMenu.qml:2710
 msgctxt "@title:section pinned applications"
 msgid "Pinned"
 msgstr "Prisegti"
 
-#: Win11StartMenu.qml:2787 Win11StartMenu.qml:3272
+#: Win11StartMenu.qml:2778 Win11StartMenu.qml:3298
 msgctxt "@title:section recently used items"
 msgid "Recent"
 msgstr "Neseniai"
 
-#: Win11StartMenu.qml:2826 Win11StartMenu.qml:3391
+#: Win11StartMenu.qml:2817 Win11StartMenu.qml:3447
 msgctxt "@title:section all applications"
 msgid "All apps"
 msgstr "Visos programos"
 
-#: Win11StartMenu.qml:3267 Win11StartMenu.qml:3386
+#: Win11StartMenu.qml:3292 Win11StartMenu.qml:3441
 msgctxt "@action:button"
 msgid "Back"
 msgstr "Atgal"
 
-#: Win11StartMenu.qml:3342
+#: Win11StartMenu.qml:3369
 msgctxt "@info no recent items yet"
 msgid "No recent items"
 msgstr "Neseniai naudotų elementų nėra"
 
-#: Win11StartMenu.qml:3546 FullRepresentation.qml:179
-msgctxt "@info:status"
-msgid "No matches"
-msgstr "Nėra atitikmenų"
+#: code/tools.js:32
+msgid "Remove from Favorites"
+msgstr "Pašalinti iš žymelių"
+
+#: code/tools.js:36
+msgid "Add to Favorites"
+msgstr "Įtraukti į žymeles"
+
+#: code/tools.js:60
+msgid "On All Activities"
+msgstr "Visose veiklose"
+
+#: code/tools.js:110
+msgid "On the Current Activity"
+msgstr "Dabartinėje veikloje"
+
+#: code/tools.js:124
+msgid "Show in Favorites"
+msgstr "Rodyti žymelėse"
+
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Bendra"
+
+#: main.qml:1022
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "Taisyti programas…"
+
+#~ msgctxt "@option:check"
+#~ msgid "Fake acrylic backdrop behind the popup"
+#~ msgstr "Netikras akrilo fonas už iškylančiojo lango"
+
+#~ msgctxt "@label:group prefix for fake acrylic options"
+#~ msgid "Fake acrylic mask:"
+#~ msgstr "Netikra akrilo kaukė:"
+
+#~ msgctxt "@option:check"
+#~ msgid "Take the corner radius from the Plasma style"
+#~ msgstr "Paimti kampų spindulį iš Plasma stiliaus"
+
+#~ msgctxt "@label:spinbox"
+#~ msgid "Corner radius:"
+#~ msgstr "Kampų spindulys:"
+
+#~ msgid "%1 pixel"
+#~ msgid_plural "%1 pixels"
+#~ msgstr[0] "%1 pikselis"
+#~ msgstr[1] "%1 pikseliai"
+#~ msgstr[2] "%1 pikselių"
+#~ msgstr[3] "%1 pikselio"
+
+#~ msgctxt "@option:check"
+#~ msgid "Show as pinned-style cards instead of a list"
+#~ msgstr "Rodyti kaip prisegtas korteles vietoje sąrašo"
 
 #~ msgctxt "@item:inlistbox highlight color"
 #~ msgid "White"

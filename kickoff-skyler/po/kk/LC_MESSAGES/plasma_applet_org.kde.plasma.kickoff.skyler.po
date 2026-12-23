@@ -1,0 +1,542 @@
+# kk translation for plasma_applet_org.kde.plasma.kickoff.skyler
+# Copyright (C) 2026 This file is distributed under the same license as the
+# plasma6-applets-animated-taskmanager package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.kickoff.skyler\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 09:00+0800\n"
+"PO-Revision-Date: 2026-12-23 09:00+0800\n"
+"Last-Translator: Sairan Kikkarin <sairan@computer.org>\n"
+"Language-Team: Kazakh <kde-i18n-doc@kde.org>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Lokalize 25.12.3\n"
+
+#: ConfigGeneral.qml:64
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Белгіше:"
+
+#: ConfigGeneral.qml:70
+msgctxt "@action:button"
+msgid "Change Application Launcher's icon"
+msgstr "Қолданбаларды іске қосқыштың белгішесін өзгерту"
+
+#: ConfigGeneral.qml:71
+msgctxt "@info:whatsthis"
+msgid ""
+"Current icon is %1. Click to open menu to change the current icon or reset "
+"to the default icon."
+msgstr ""
+"Ағымдағы белгіше — %1. Ағымдағы белгішені өзгерту немесе әдепкі белгішеге "
+"қайтару мәзірін ашу үшін басыңыз."
+
+#: ConfigGeneral.qml:75
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Белгіше атауы — \"%1\""
+
+#: ConfigGeneral.qml:110
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "Таңдау…"
+
+#: ConfigGeneral.qml:112
+msgctxt "@info:whatsthis"
+msgid "Choose an icon for Application Launcher"
+msgstr "Қолданбаларды іске қосқышқа белгіше таңдау"
+
+#: ConfigGeneral.qml:116
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Әдепкі белгішеге қайтару"
+
+#: ConfigGeneral.qml:122
+msgctxt "@action:inmenu"
+msgid "Remove icon"
+msgstr "Белгішені жою"
+
+#: ConfigGeneral.qml:133
+msgctxt "@label:textbox"
+msgid "Text label:"
+msgstr "Мәтін белгісі:"
+
+#: ConfigGeneral.qml:135
+msgctxt "@info:placeholder"
+msgid "Type here to add a text label"
+msgstr "Мәтін белгісін қосу үшін осында теріңіз"
+
+#: ConfigGeneral.qml:149
+msgctxt "@action:button"
+msgid "Reset menu label"
+msgstr "Мәзір белгісін қалпына келтіру"
+
+#: ConfigGeneral.qml:162
+msgctxt "@info"
+msgid "A text label cannot be set when the Panel is vertical."
+msgstr "Панель тік болғанда мәтін белгісін орнату мүмкін емес."
+
+#: ConfigGeneral.qml:174
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Қолданбаларды көрсету:"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "Тек атауы"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "Тек сипаттамасы"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "Атауы (сипаттамасы)"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "Сипаттамасы (атауы)"
+
+#: ConfigGeneral.qml:184
+msgctxt "General options"
+msgid "General:"
+msgstr "Жалпы:"
+
+#: ConfigGeneral.qml:188
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Қолданбаларды алфавит бойынша сұрыптау"
+
+#: ConfigGeneral.qml:192
+msgctxt "@info:whatsthis"
+msgid ""
+"This doesn't affect how applications are sorted in either search results or "
+"the favorites page."
+msgstr ""
+"Бұл іздеу нәтижелеріндегі немесе таңдаулылар бетіндегі қолданбалардың "
+"сұрыпталуына әсер етпейді."
+
+#: ConfigGeneral.qml:198
+msgctxt "@option:check"
+msgid "Use compact list item style"
+msgstr "Ықшам тізім элементі стилін қолдану"
+
+#: ConfigGeneral.qml:204
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Жаңа орнатылған қолданбаларды ерекшелеу"
+
+#: ConfigGeneral.qml:209
+msgctxt "@option:check"
+msgid "Show Flatpak emblem on application icons"
+msgstr "Қолданба белгішелерінде Flatpak эмблемасын көрсету"
+
+#: ConfigGeneral.qml:214
+msgid "Icon hover effect"
+msgstr "Белгіше үстінен өткендегі әсер"
+
+#: ConfigGeneral.qml:224
+msgctxt "@option:check"
+msgid "Use KDE theme decorations"
+msgstr "KDE тақырыбының безендірулерін қолдану"
+
+#: ConfigGeneral.qml:230
+msgctxt "@option:check"
+msgid "Use custom launcher decorations"
+msgstr "Реттелген іске қосқыш безендірулерін қолдану"
+
+#: ConfigGeneral.qml:236
+msgctxt "@option:check"
+msgid "Show highlight background on hover"
+msgstr "Үстінен өткенде ерекшелеу фонын көрсету"
+
+#: ConfigGeneral.qml:243
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Ерекшелеу пішіні:"
+
+#: ConfigGeneral.qml:247
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded rectangle"
+msgstr "Дөңгеленген төртбұрыш"
+
+#: ConfigGeneral.qml:248
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Төртбұрыш"
+
+#: ConfigGeneral.qml:249
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Шеңбер"
+
+#: ConfigGeneral.qml:255
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Ерекшелеу мөлдірсіздігі (қараңғы):"
+
+#: ConfigGeneral.qml:268
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Ерекшелеу мөлдірсіздігі (ашық):"
+
+#: ConfigGeneral.qml:281
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Ерекшелеу өлшемі:"
+
+#: ConfigGeneral.qml:294
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Анимация жылдамдығы:"
+
+#: ConfigGeneral.qml:298
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Өте жылдам"
+
+#: ConfigGeneral.qml:299
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Жылдам"
+
+#: ConfigGeneral.qml:300
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "Қалыпты"
+
+#: ConfigGeneral.qml:301
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Баяу"
+
+#: ConfigGeneral.qml:302
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Өте баяу"
+
+#: ConfigGeneral.qml:312
+msgctxt "@option:check"
+msgid "Use Fluent (Windows 11) styling for the popup"
+msgstr "Қалқымалы терезе үшін Fluent (Windows 11) стилін қолдану"
+
+#: ConfigGeneral.qml:318
+msgctxt "@label:group prefix for menu layout options"
+msgid "Menu layout:"
+msgstr "Мәзір орналасуы:"
+
+#: ConfigGeneral.qml:319
+msgctxt "@option:check"
+msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
+msgstr ""
+"Windows 11 Бастау мәзірінің орналасуы (Бекітілген, Барлық қолданбалар, "
+"Жуырда)"
+
+#: ConfigGeneral.qml:326
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Popup position:"
+msgstr "Қалқымалы терезенің орны:"
+
+#: ConfigGeneral.qml:327
+msgctxt "@option:check"
+msgid "Open the launcher centred on the screen edge"
+msgstr "Іске қосқышты экран шетінің ортасында ашу"
+
+#: ConfigGeneral.qml:334
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "All apps:"
+msgstr "Барлық қолданбалар:"
+
+#: ConfigGeneral.qml:340
+msgctxt "@item:inlistbox all apps layout"
+msgid "Cards"
+msgstr "Карточкалар"
+
+#: ConfigGeneral.qml:341
+msgctxt "@item:inlistbox all apps layout"
+msgid "List"
+msgstr "Тізім"
+
+#: ConfigGeneral.qml:347
+msgctxt "@label:listbox"
+msgid "Group by:"
+msgstr "Топтау негізі:"
+
+#: ConfigGeneral.qml:350
+msgctxt "@item:inlistbox all apps grouping"
+msgid "First letter (A–Z)"
+msgstr "Бірінші әріп (A–Z)"
+
+#: ConfigGeneral.qml:351
+msgctxt "@item:inlistbox all apps grouping"
+msgid "Category"
+msgstr "Санат"
+
+#: ConfigGeneral.qml:357
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Recent:"
+msgstr "Жуырда:"
+
+#: ConfigGeneral.qml:358
+msgctxt "@option:check"
+msgid "Show recently used items above All apps"
+msgstr "Жуырда пайдаланылған элементтерді Барлық қолданбалардан жоғары көрсету"
+
+#: ConfigGeneral.qml:365
+msgctxt "@label:spinbox"
+msgid "Card size:"
+msgstr "Карточка өлшемі:"
+
+#: ConfigGeneral.qml:378
+msgctxt "@option:check"
+msgid "Switch sidebar categories when hovering over them"
+msgstr "Бүйір панель санаттарын үстінен өткенде ауыстыру"
+
+#: ConfigGeneral.qml:384
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
+msgstr "Іздеу модульдерін конфигурациялау…"
+
+#: ConfigGeneral.qml:394
+msgctxt "@label:group prefix for radio button group"
+msgid "Sidebar position:"
+msgstr "Бүйір панельдің орны:"
+
+#: ConfigGeneral.qml:395 ConfigGeneral.qml:403
+msgctxt "@option:radio sidebar position"
+msgid "Right"
+msgstr "Оңға"
+
+#: ConfigGeneral.qml:395
+msgctxt "option:radio sidebar position"
+msgid "Left"
+msgstr "Солға"
+
+#: ConfigGeneral.qml:403
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr "Солға"
+
+#: ConfigGeneral.qml:411
+msgctxt "@title:group prefix for radio button group"
+msgid "Show favorites:"
+msgstr "Таңдаулылар:"
+
+#: ConfigGeneral.qml:412
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
+msgid "In a grid"
+msgstr "Тор түрінде"
+
+#: ConfigGeneral.qml:420
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
+msgid "In a list"
+msgstr "Тізім түрінде"
+
+#: ConfigGeneral.qml:428
+msgctxt "@title:group prefix for radio button group"
+msgid "Show other applications:"
+msgstr "Басқа қолданбалар:"
+
+#: ConfigGeneral.qml:429
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
+msgid "In a grid"
+msgstr "Тор түрінде"
+
+#: ConfigGeneral.qml:437
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
+msgid "In a list"
+msgstr "Тізім түрінде"
+
+#: ConfigGeneral.qml:449
+msgctxt "@title:group prefix for radio button group"
+msgid "Show buttons for:"
+msgstr "Батырмаларды көрсету:"
+
+#: ConfigGeneral.qml:450
+msgctxt "@option:radio Show buttons for"
+msgid "Power"
+msgstr "Қуат"
+
+#: ConfigGeneral.qml:459
+msgctxt "@option:radio Show buttons for"
+msgid "Session"
+msgstr "Сеанс"
+
+#: ConfigGeneral.qml:468
+msgctxt "@option:radio Show buttons for"
+msgid "Power and session"
+msgstr "Қуат және сеанс"
+
+#: ConfigGeneral.qml:477
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Әрекет батырмаларының жазуларын көрсету"
+
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Қолданбалар"
+
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Орындар"
+
+#: FullRepresentation.qml:152 Win11StartMenu.qml:3603
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Сәйкестік жоқ"
+
+#: Header.qml:137
+msgctxt "@action:button icon-only, for tooltip/Accessible"
+msgid "Open user settings"
+msgstr "Пайдаланушы параметрлерін ашу"
+
+#: Header.qml:351
+msgctxt ""
+"@action:button Pin widget open if it loses focus, icon-only button, for "
+"tooltip/Accessible"
+msgid "Keep Open"
+msgstr "Ашық ұстау"
+
+#: KickoffGridDelegate.qml:82
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Жаңа!"
+
+#: KickoffGridDelegate.qml:87
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Жаңа орнатылған қолданба"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "%1 жол, %2 бағаннан тұратын тор"
+
+#: KickoffListDelegate.qml:170
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Жаңа!"
+
+#: KickoffListDelegate.qml:176
+msgid "There is a newly-installed application in this category"
+msgstr "Бұл санатта жаңа орнатылған қолданба бар"
+
+#: KickoffListDelegate.qml:177
+msgid "Newly-installed application"
+msgstr "Жаңа орнатылған қолданба"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session"
+msgstr "Сеанс"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Power"
+msgstr "Қуат"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "More"
+msgstr "Қосымша"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session and Power"
+msgstr "Сеанс және қуат"
+
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Компьютер"
+
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "Тарих"
+
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "Жиі қолданылады"
+
+#: Win11StartMenu.qml:614
+msgctxt "@info:placeholder Search applications"
+msgid "Search apps, files and settings"
+msgstr "Қолданбаларды, файлдарды және параметрлерді іздеу"
+
+#: Win11StartMenu.qml:811
+msgctxt "@action:button"
+msgid "Open user settings"
+msgstr "Пайдаланушы параметрлерін ашу"
+
+#: Win11StartMenu.qml:1006
+msgctxt "@info:tooltip"
+msgid "More power options"
+msgstr "Қосымша қуат опциялары"
+
+#: Win11StartMenu.qml:2710
+msgctxt "@title:section pinned applications"
+msgid "Pinned"
+msgstr "Бекітілген"
+
+#: Win11StartMenu.qml:2778 Win11StartMenu.qml:3298
+msgctxt "@title:section recently used items"
+msgid "Recent"
+msgstr "Жуырда"
+
+#: Win11StartMenu.qml:2817 Win11StartMenu.qml:3447
+msgctxt "@title:section all applications"
+msgid "All apps"
+msgstr "Барлық қолданбалар"
+
+#: Win11StartMenu.qml:3292 Win11StartMenu.qml:3441
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Артқа"
+
+#: Win11StartMenu.qml:3369
+msgctxt "@info no recent items yet"
+msgid "No recent items"
+msgstr "Жуырдағы элементтер жоқ"
+
+#: code/tools.js:32
+msgid "Remove from Favorites"
+msgstr "Таңдаулылардан жою"
+
+#: code/tools.js:36
+msgid "Add to Favorites"
+msgstr "Таңдаулыларға қосу"
+
+#: code/tools.js:60
+msgid "On All Activities"
+msgstr "Барлық белсенділіктерде"
+
+#: code/tools.js:110
+msgid "On the Current Activity"
+msgstr "Ағымдағы белсенділікте"
+
+#: code/tools.js:124
+msgid "Show in Favorites"
+msgstr "Таңдаулыларда көрсету"
+
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Жалпы"
+
+#: main.qml:1022
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "Қолданбаларды өңдеу…"

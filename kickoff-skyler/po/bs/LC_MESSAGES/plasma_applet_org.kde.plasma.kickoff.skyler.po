@@ -1,0 +1,541 @@
+# bs translation for plasma_applet_org.kde.plasma.kickoff.skyler
+# Copyright (C) 2026 This file is distributed under the same license as the
+# plasma6-applets-animated-taskmanager package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.kde.plasma.kickoff.skyler\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 09:00+0800\n"
+"PO-Revision-Date: 2026-12-23 09:00+0800\n"
+"Last-Translator: Samir Ribić <Unknown>\n"
+"Language-Team: Bosnian <bs@li.org>\n"
+"Language: bs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 25.12.3\n"
+
+#: ConfigGeneral.qml:64
+msgctxt "@label prefix for icon-only button"
+msgid "Icon:"
+msgstr "Ikona:"
+
+#: ConfigGeneral.qml:70
+msgctxt "@action:button"
+msgid "Change Application Launcher's icon"
+msgstr "Promijeni ikonu pokretača aplikacija"
+
+#: ConfigGeneral.qml:71
+msgctxt "@info:whatsthis"
+msgid ""
+"Current icon is %1. Click to open menu to change the current icon or reset "
+"to the default icon."
+msgstr ""
+"Trenutna ikona je %1. Kliknite da otvorite meni za promjenu trenutne ikone "
+"ili vraćanje na zadanu ikonu."
+
+#: ConfigGeneral.qml:75
+msgctxt "@info:tooltip"
+msgid "Icon name is \"%1\""
+msgstr "Naziv ikone je „%1“"
+
+#: ConfigGeneral.qml:110
+msgctxt "@item:inmenu Open icon chooser dialog"
+msgid "Choose…"
+msgstr "Odaberi…"
+
+#: ConfigGeneral.qml:112
+msgctxt "@info:whatsthis"
+msgid "Choose an icon for Application Launcher"
+msgstr "Odaberite ikonu za pokretač aplikacija"
+
+#: ConfigGeneral.qml:116
+msgctxt "@item:inmenu Reset icon to default"
+msgid "Reset to default icon"
+msgstr "Vrati na zadanu ikonu"
+
+#: ConfigGeneral.qml:122
+msgctxt "@action:inmenu"
+msgid "Remove icon"
+msgstr "Ukloni ikonu"
+
+#: ConfigGeneral.qml:133
+msgctxt "@label:textbox"
+msgid "Text label:"
+msgstr "Tekstualna oznaka:"
+
+#: ConfigGeneral.qml:135
+msgctxt "@info:placeholder"
+msgid "Type here to add a text label"
+msgstr "Ovdje unesite tekstualnu oznaku"
+
+#: ConfigGeneral.qml:149
+msgctxt "@action:button"
+msgid "Reset menu label"
+msgstr "Vrati zadanu oznaku menija"
+
+#: ConfigGeneral.qml:162
+msgctxt "@info"
+msgid "A text label cannot be set when the Panel is vertical."
+msgstr "Tekstualna oznaka se ne može postaviti kada je panel uspravan."
+
+#: ConfigGeneral.qml:174
+msgctxt "@label:listbox"
+msgid "Show applications as:"
+msgstr "Prikaži aplikacije kao:"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Name only"
+msgstr "Samo naziv"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Description only"
+msgstr "Samo opis"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Name (Description)"
+msgstr "Naziv (opis)"
+
+#: ConfigGeneral.qml:176
+msgctxt "@item:inlistbox"
+msgid "Description (Name)"
+msgstr "Opis (naziv)"
+
+#: ConfigGeneral.qml:184
+msgctxt "General options"
+msgid "General:"
+msgstr "Opšte:"
+
+#: ConfigGeneral.qml:188
+msgctxt "@option:check"
+msgid "Sort applications alphabetically"
+msgstr "Sortiraj aplikacije abecedno"
+
+#: ConfigGeneral.qml:192
+msgctxt "@info:whatsthis"
+msgid ""
+"This doesn't affect how applications are sorted in either search results or "
+"the favorites page."
+msgstr ""
+"Ovo ne utiče na način sortiranja aplikacija u rezultatima pretrage ni na "
+"stranici omiljenih."
+
+#: ConfigGeneral.qml:198
+msgctxt "@option:check"
+msgid "Use compact list item style"
+msgstr "Koristi kompaktni stil stavki liste"
+
+#: ConfigGeneral.qml:204
+msgctxt "@option:check"
+msgid "Highlight newly-installed applications"
+msgstr "Istakni novoinstalirane aplikacije"
+
+#: ConfigGeneral.qml:209
+msgctxt "@option:check"
+msgid "Show Flatpak emblem on application icons"
+msgstr "Prikaži Flatpak amblem na ikonama aplikacija"
+
+#: ConfigGeneral.qml:214
+msgid "Icon hover effect"
+msgstr "Efekat lebdenja ikone"
+
+#: ConfigGeneral.qml:224
+msgctxt "@option:check"
+msgid "Use KDE theme decorations"
+msgstr "Koristi dekoracije KDE teme"
+
+#: ConfigGeneral.qml:230
+msgctxt "@option:check"
+msgid "Use custom launcher decorations"
+msgstr "Koristi prilagođene dekoracije pokretača"
+
+#: ConfigGeneral.qml:236
+msgctxt "@option:check"
+msgid "Show highlight background on hover"
+msgstr "Prikaži pozadinu isticanja na lebdenju"
+
+#: ConfigGeneral.qml:243
+msgctxt "@label:listbox"
+msgid "Highlight shape:"
+msgstr "Oblik isticanja:"
+
+#: ConfigGeneral.qml:247
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rounded rectangle"
+msgstr "Zaobljeni pravougaonik"
+
+#: ConfigGeneral.qml:248
+msgctxt "@item:inlistbox highlight shape"
+msgid "Rectangle"
+msgstr "Pravougaonik"
+
+#: ConfigGeneral.qml:249
+msgctxt "@item:inlistbox highlight shape"
+msgid "Circle"
+msgstr "Krug"
+
+#: ConfigGeneral.qml:255
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (dark):"
+msgstr "Neprozirnost isticanja (tamna):"
+
+#: ConfigGeneral.qml:268
+msgctxt "@label:spinbox"
+msgid "Highlight opacity (light):"
+msgstr "Neprozirnost isticanja (svijetla):"
+
+#: ConfigGeneral.qml:281
+msgctxt "@label:spinbox"
+msgid "Highlight size:"
+msgstr "Veličina isticanja:"
+
+#: ConfigGeneral.qml:294
+msgctxt "@label:listbox"
+msgid "Animation speed:"
+msgstr "Brzina animacije:"
+
+#: ConfigGeneral.qml:298
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Fast"
+msgstr "Vrlo brzo"
+
+#: ConfigGeneral.qml:299
+msgctxt "@item:inlistbox animation speed"
+msgid "Fast"
+msgstr "Brzo"
+
+#: ConfigGeneral.qml:300
+msgctxt "@item:inlistbox animation speed"
+msgid "Normal"
+msgstr "Normalno"
+
+#: ConfigGeneral.qml:301
+msgctxt "@item:inlistbox animation speed"
+msgid "Slow"
+msgstr "Sporo"
+
+#: ConfigGeneral.qml:302
+msgctxt "@item:inlistbox animation speed"
+msgid "Very Slow"
+msgstr "Vrlo sporo"
+
+#: ConfigGeneral.qml:312
+msgctxt "@option:check"
+msgid "Use Fluent (Windows 11) styling for the popup"
+msgstr "Koristi Fluent (Windows 11) stil za iskačući prozor"
+
+#: ConfigGeneral.qml:318
+msgctxt "@label:group prefix for menu layout options"
+msgid "Menu layout:"
+msgstr "Raspored menija:"
+
+#: ConfigGeneral.qml:319
+msgctxt "@option:check"
+msgid "Windows 11 Start menu layout (Pinned, All apps, Recent)"
+msgstr "Raspored Windows 11 Start menija (Prikvačeno, Sve aplikacije, Nedavno)"
+
+#: ConfigGeneral.qml:326
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Popup position:"
+msgstr "Položaj iskačućeg prozora:"
+
+#: ConfigGeneral.qml:327
+msgctxt "@option:check"
+msgid "Open the launcher centred on the screen edge"
+msgstr "Otvori pokretač centrirano na ivici ekrana"
+
+#: ConfigGeneral.qml:334
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "All apps:"
+msgstr "Sve aplikacije:"
+
+#: ConfigGeneral.qml:340
+msgctxt "@item:inlistbox all apps layout"
+msgid "Cards"
+msgstr "Kartice"
+
+#: ConfigGeneral.qml:341
+msgctxt "@item:inlistbox all apps layout"
+msgid "List"
+msgstr "Lista"
+
+#: ConfigGeneral.qml:347
+msgctxt "@label:listbox"
+msgid "Group by:"
+msgstr "Grupiši po:"
+
+#: ConfigGeneral.qml:350
+msgctxt "@item:inlistbox all apps grouping"
+msgid "First letter (A–Z)"
+msgstr "Prvo slovo (A–Z)"
+
+#: ConfigGeneral.qml:351
+msgctxt "@item:inlistbox all apps grouping"
+msgid "Category"
+msgstr "Kategorija"
+
+#: ConfigGeneral.qml:357
+msgctxt "@label:group prefix for Win11 menu options"
+msgid "Recent:"
+msgstr "Nedavno:"
+
+#: ConfigGeneral.qml:358
+msgctxt "@option:check"
+msgid "Show recently used items above All apps"
+msgstr "Prikaži nedavno korištene stavke iznad Sve aplikacije"
+
+#: ConfigGeneral.qml:365
+msgctxt "@label:spinbox"
+msgid "Card size:"
+msgstr "Veličina kartice:"
+
+#: ConfigGeneral.qml:378
+msgctxt "@option:check"
+msgid "Switch sidebar categories when hovering over them"
+msgstr "Prebaci kategorije bočne trake pri lebdenju iznad njih"
+
+#: ConfigGeneral.qml:384
+msgctxt "@action:button opens plasmasearch kcm"
+msgid "Configure Search Plugins…"
+msgstr "Konfiguriši dodatke za pretragu…"
+
+#: ConfigGeneral.qml:394
+msgctxt "@label:group prefix for radio button group"
+msgid "Sidebar position:"
+msgstr "Položaj bočne trake:"
+
+#: ConfigGeneral.qml:395 ConfigGeneral.qml:403
+msgctxt "@option:radio sidebar position"
+msgid "Right"
+msgstr "Desno"
+
+#: ConfigGeneral.qml:395
+msgctxt "option:radio sidebar position"
+msgid "Left"
+msgstr "Lijevo"
+
+#: ConfigGeneral.qml:403
+msgctxt "@option:radio sidebar position"
+msgid "Left"
+msgstr "Lijevo"
+
+#: ConfigGeneral.qml:411
+msgctxt "@title:group prefix for radio button group"
+msgid "Show favorites:"
+msgstr "Prikaži omiljene:"
+
+#: ConfigGeneral.qml:412
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a grid'"
+msgid "In a grid"
+msgstr "U mreži"
+
+#: ConfigGeneral.qml:420
+msgctxt "@option:radio Part of a sentence: 'Show favorites in a list'"
+msgid "In a list"
+msgstr "U listi"
+
+#: ConfigGeneral.qml:428
+msgctxt "@title:group prefix for radio button group"
+msgid "Show other applications:"
+msgstr "Prikaži ostale aplikacije:"
+
+#: ConfigGeneral.qml:429
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a grid'"
+msgid "In a grid"
+msgstr "U mreži"
+
+#: ConfigGeneral.qml:437
+msgctxt "@option:radio Part of a sentence: 'Show other applications in a list'"
+msgid "In a list"
+msgstr "U listi"
+
+#: ConfigGeneral.qml:449
+msgctxt "@title:group prefix for radio button group"
+msgid "Show buttons for:"
+msgstr "Prikaži dugmad za:"
+
+#: ConfigGeneral.qml:450
+msgctxt "@option:radio Show buttons for"
+msgid "Power"
+msgstr "Napajanje"
+
+#: ConfigGeneral.qml:459
+msgctxt "@option:radio Show buttons for"
+msgid "Session"
+msgstr "Sesija"
+
+#: ConfigGeneral.qml:468
+msgctxt "@option:radio Show buttons for"
+msgid "Power and session"
+msgstr "Napajanje i sesija"
+
+#: ConfigGeneral.qml:477
+msgctxt "@option:check"
+msgid "Show action button captions"
+msgstr "Prikaži natpise dugmadi radnji"
+
+#: Footer.qml:275
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Applications"
+msgstr "Aplikacije"
+
+#: Footer.qml:291
+msgctxt "@title:tab kickoff sidebar tab"
+msgid "Places"
+msgstr "Mjesta"
+
+#: FullRepresentation.qml:152 Win11StartMenu.qml:3603
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Nema podudaranja"
+
+#: Header.qml:137
+msgctxt "@action:button icon-only, for tooltip/Accessible"
+msgid "Open user settings"
+msgstr "Otvori korisničke postavke"
+
+#: Header.qml:351
+msgctxt ""
+"@action:button Pin widget open if it loses focus, icon-only button, for "
+"tooltip/Accessible"
+msgid "Keep Open"
+msgstr "Drži otvoreno"
+
+#: KickoffGridDelegate.qml:82
+msgctxt "@label Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Novo!"
+
+#: KickoffGridDelegate.qml:87
+msgctxt "@label Accessible name for badge"
+msgid "Newly-installed application"
+msgstr "Novoinstalirana aplikacija"
+
+#: KickoffGridView.qml:116
+msgctxt "@info:whatsthis Accessible description"
+msgid "Grid with %1 rows, %2 columns"
+msgstr "Mreža sa %1 redova, %2 kolona"
+
+#: KickoffListDelegate.qml:170
+msgctxt "Newly-installed app, badge, keep short"
+msgid "New!"
+msgstr "Novo!"
+
+#: KickoffListDelegate.qml:176
+msgid "There is a newly-installed application in this category"
+msgstr "U ovoj kategoriji postoji novoinstalirana aplikacija"
+
+#: KickoffListDelegate.qml:177
+msgid "Newly-installed application"
+msgstr "Novoinstalirana aplikacija"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session"
+msgstr "Sesija"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Power"
+msgstr "Napajanje"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "More"
+msgstr "Više"
+
+#: LeaveButtons.qml:205
+msgctxt "@title:menu menubutton"
+msgid "Session and Power"
+msgstr "Sesija i napajanje"
+
+#: PlacesPage.qml:68
+msgctxt "category in Places sidebar"
+msgid "Computer"
+msgstr "Računar"
+
+#: PlacesPage.qml:69
+msgctxt "category in Places sidebar"
+msgid "History"
+msgstr "Historija"
+
+#: PlacesPage.qml:70
+msgctxt "category in Places sidebar"
+msgid "Frequently Used"
+msgstr "Često korišteno"
+
+#: Win11StartMenu.qml:614
+msgctxt "@info:placeholder Search applications"
+msgid "Search apps, files and settings"
+msgstr "Pretraži aplikacije, datoteke i postavke"
+
+#: Win11StartMenu.qml:811
+msgctxt "@action:button"
+msgid "Open user settings"
+msgstr "Otvori korisničke postavke"
+
+#: Win11StartMenu.qml:1006
+msgctxt "@info:tooltip"
+msgid "More power options"
+msgstr "Više opcija napajanja"
+
+#: Win11StartMenu.qml:2710
+msgctxt "@title:section pinned applications"
+msgid "Pinned"
+msgstr "Prikvačeno"
+
+#: Win11StartMenu.qml:2778 Win11StartMenu.qml:3298
+msgctxt "@title:section recently used items"
+msgid "Recent"
+msgstr "Nedavno"
+
+#: Win11StartMenu.qml:2817 Win11StartMenu.qml:3447
+msgctxt "@title:section all applications"
+msgid "All apps"
+msgstr "Sve aplikacije"
+
+#: Win11StartMenu.qml:3292 Win11StartMenu.qml:3441
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Nazad"
+
+#: Win11StartMenu.qml:3369
+msgctxt "@info no recent items yet"
+msgid "No recent items"
+msgstr "Nema nedavnih stavki"
+
+#: code/tools.js:32
+msgid "Remove from Favorites"
+msgstr "Ukloni iz omiljenih"
+
+#: code/tools.js:36
+msgid "Add to Favorites"
+msgstr "Dodaj u omiljene"
+
+#: code/tools.js:60
+msgid "On All Activities"
+msgstr "Na svim aktivnostima"
+
+#: code/tools.js:110
+msgid "On the Current Activity"
+msgstr "Na trenutnoj aktivnosti"
+
+#: code/tools.js:124
+msgid "Show in Favorites"
+msgstr "Prikaži u omiljenim"
+
+#: config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "General"
+msgstr "Opšte"
+
+#: main.qml:1022
+msgctxt "@action:inmenu launches kmenuedit"
+msgid "Edit Applications…"
+msgstr "Uredi aplikacije…"
