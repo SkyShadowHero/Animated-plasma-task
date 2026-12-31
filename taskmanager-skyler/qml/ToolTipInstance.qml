@@ -143,7 +143,15 @@ ColumnLayout {
                           ? "" : root.title
                     color: (headerHoverHandler.visible && headerHoverHighlight.pressed) ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                     opacity: 0.75
-                    font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask?.model?.IsActive && root.index == tasksModel.activeTask.row
+                    font.bold: {
+                        if (!toolTipDelegate.isGroup || !toolTipDelegate.parentTask)
+                            return false
+                        const taskModel = toolTipDelegate.parentTask.model
+                        if (!taskModel || !taskModel.IsActive)
+                            return false
+                        const activeTask = tasksModel.activeTask
+                        return !!activeTask && root.index === activeTask.row
+                    }
                     visible: root.orientation === ListView.Horizontal || text.length !== 0
                     textFormat: Text.PlainText
                 }

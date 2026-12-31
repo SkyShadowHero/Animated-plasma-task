@@ -9,7 +9,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Controls as QQC2
-import QtQuick.Effects
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as KirigamiComponents
 import org.kde.coreaddons as KCoreAddons
@@ -1494,6 +1493,7 @@ T.Page {
                         background: Item {
                             TaskHoverMask {
                                 hovered: letterChip.available && (letterChip.hovered || letterChip.down)
+                                pressed: letterChip.available && letterChip.down
                             }
                         }
                         // Category mode swaps each letter for the category's own
@@ -1591,6 +1591,7 @@ T.Page {
             insetTop: categoryHeader.topSpace + 2
             insetBottom: 2
             hovered: categoryMouse.containsMouse
+            pressed: categoryMouse.pressed
         }
 
         Kirigami.Icon {
@@ -1663,8 +1664,8 @@ T.Page {
         TaskHoverMask {
             visible: header.hasAction
             fullWidth: true
-            // Small horizontal inset keeps the rounded corners and soft
-            // shadow off the clipped scroll edge; 5px top/bottom hugs the
+            // Small horizontal inset keeps the rounded corners off the
+            // clipped scroll edge; 5px top/bottom hugs the
             // caption without filling the full heading height. topSpace is
             // extra air above the row, so split it into the vertical insets
             // to keep the mask the same height as a plain 1.9u header (the
@@ -1675,6 +1676,8 @@ T.Page {
             insetBottom: 3 + Math.round(header.topSpace / 2)
             hovered: header.hasAction && (headerMouse.containsMouse
                 || actionButton.hovered || iconActionButton.hovered)
+            pressed: header.hasAction && (headerMouse.pressed
+                || actionButton.down || iconActionButton.down)
         }
 
         MouseArea {
@@ -1730,14 +1733,17 @@ T.Page {
     }
 
     // ── Shared hover mask ───────────────────────────────────────────────
-    // Same recipe as the taskbar Task.qml mask: a flat white fill, the whole
-    // Rectangle fading to the configured dark/light opacity, the same soft
-    // shadow and the same 80 ms crossfade. highlightScale shrinks the mask
-    // inside its cell; values above 100% simply fill the cell instead of
-    // spilling over and getting cut by the surrounding scroll surface.
+    // A flat white fill fading to the configured dark/light opacity with the
+    // same 80 ms crossfade as the taskbar mask. The soft drop shadow stays on
+    // the taskbar launcher icons only; masks inside the menu are flat.
+    // highlightScale shrinks the mask inside its cell; values above 100%
+    // simply fill the cell instead of spilling over and getting cut by the
+    // surrounding scroll surface. Pressing swaps the white fill for a slightly
+    // darker grey at the same opacity so a click deepens the mask a little.
     component TaskHoverMask : Rectangle {
         id: mask
         property bool hovered: false
+        property bool pressed: false
         // Extra breathing room requested by each caller. The mask itself is
         // clamped to the delegate, so highlightScale > 100% fills the cell
         // instead of overflowing and being clipped by the scroll surface.
@@ -1771,19 +1777,13 @@ T.Page {
             FluentStyle.dark,
             Plasmoid.configuration?.highlightOpacityDark,
             Plasmoid.configuration?.highlightOpacityLight)
-        color: "white"
-        opacity: mask.hovered ? maskOpacity : 0
+        color: mask.pressed ? Qt.rgba(0.86, 0.86, 0.86, 1) : "white"
+        opacity: (mask.hovered || mask.pressed) ? mask.maskOpacity : 0
+        Behavior on color {
+            ColorAnimation { duration: 80 * mask.animMul; easing.type: Easing.OutQuad }
+        }
         Behavior on opacity {
             NumberAnimation { duration: 80 * mask.animMul; easing.type: Easing.OutQuad }
-        }
-        layer.enabled: true
-        layer.effect: MultiEffect {
-            shadowEnabled: true
-            shadowColor: "black"
-            shadowOpacity: 0.15
-            shadowBlur: 0.15
-            shadowVerticalOffset: 1
-            shadowHorizontalOffset: 0
         }
     }
 
@@ -1811,6 +1811,7 @@ T.Page {
             insetTop: 2
             insetBottom: 2
             hovered: letterMouse.containsMouse
+            pressed: letterMouse.pressed
         }
 
         Text {
@@ -2125,9 +2126,12 @@ T.Page {
         // Two lines is the cap, but the card only grows as tall as the name
         // actually needs: a one-line label keeps a compact tile, a two-line
         // name gets a taller state layer so the text never crowds its edge.
-        readonly property int contentSpacing: Math.round(Kirigami.Units.smallSpacing * 0.5 * root.cardScale)
+        // The gap under the icon and the bottom padding are a touch roomier
+        // than the top so multi-line captions do not sit on the card edge.
+        readonly property int contentSpacing: Math.round(Kirigami.Units.smallSpacing * root.cardScale)
         readonly property int verticalPadding: Math.round(Kirigami.Units.smallSpacing * 1.5 * root.cardScale)
-        readonly property int nameMaxHeight: Math.round(root.u * 1.8)
+        readonly property int bottomPadding: Math.round(Kirigami.Units.smallSpacing * 2.5 * root.cardScale)
+        readonly property int nameMaxHeight: Math.round(root.u * 2.2)
         // Small inset shared by the icon and the caption. Both are left
         // aligned, so the text width has to reserve it on both sides or the
         // measured line count would not match what is drawn.
@@ -2144,7 +2148,7 @@ T.Page {
         implicitWidth: tile.dynamicWidth
             ? Math.min(tile.nameWidth + tile.leftInset * 2, tile.cellWidth)
             : tile.cellWidth
-        implicitHeight: tile.verticalPadding * 2 + root.iconSize + tile.contentSpacing + tile.nameHeight
+        implicitHeight: tile.verticalPadding + root.iconSize + tile.contentSpacing + tile.nameHeight + tile.bottomPadding
         // Flow positions by width/height, so bind them to the implicit size
         // explicitly; without this a bare Item would report 0 and overlap.
         width: implicitWidth
@@ -2172,9 +2176,9 @@ T.Page {
         }
 
         // Fully self-drawn: a bare ItemDelegate with no themed background, a
-        // translucent rounded highlight with a soft shadow on hover (the same
-        // recipe the task buttons use), and a shrink animation on press. A
-        // press never paints a colour layer — only the scale responds.
+        // flat translucent rounded highlight on hover (no shadow inside the
+        // menu), and a shrink animation on press. Pressing also slightly
+        // darkens the mask colour via TaskHoverMask.
         T.ItemDelegate {
             id: button
             anchors.fill: parent
@@ -2189,15 +2193,16 @@ T.Page {
                 NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
             }
 
-            // Same flat white mask as the taskbar, including its small soft
-            // shadow. Opacity follows the shared dark/light highlight settings.
-            // The first grid column sits flush with the clipped scroll surface,
-            // so keep the mask a couple of pixels off the parent edge or its
-            // left side (and the shadow) gets cut.
+            // Same flat white mask as the taskbar, without the shadow (that
+            // belongs to the taskbar launcher icons only). Opacity follows the
+            // shared dark/light highlight settings. The first grid column sits
+            // flush with the clipped scroll surface, so keep the mask a couple
+            // of pixels off the parent edge or its left side gets cut.
             TaskHoverMask {
                 insetLeft: 2
                 insetRight: 2
                 hovered: button.hovered
+                pressed: button.down
             }
 
             contentItem: Item {
@@ -2346,17 +2351,17 @@ T.Page {
                 NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
             }
             background: Item {
-                // Same mask as a tile and a letter heading — the taskbar's
-                // white wash plus its small soft shadow — instead of the ink
-                // state layer this row used to paint. Inset 2px on every side
-                // so neighbouring rows do not fuse and the mask's soft shadow
-                // is not cut by the clipped list edge.
+                // Same flat white mask as a tile and a letter heading —
+                // instead of the ink state layer this row used to paint. Inset
+                // 2px on every side so neighbouring rows do not fuse and the
+                // mask is not cut by the clipped list edge.
                 TaskHoverMask {
                     insetTop: 2
                     insetBottom: 2
                     insetLeft: 2
                     insetRight: 2
                     hovered: rowButton.hovered || rowButton.down
+                    pressed: rowButton.down
                 }
             }
             contentItem: Item {
@@ -2520,12 +2525,9 @@ T.Page {
                 NumberAnimation { duration: FluentStyle.durationFast; easing.type: FluentStyle.easingSoft }
             }
 
-            // The same mask a tile, an All apps row and a letter heading use —
-            // the taskbar's white wash plus its small soft shadow — so a result
-            // row reads as the same kind of surface as everything else in the
-            // menu. A flat ink rectangle here was the odd one out: it looked
-            // like the classic Kicker highlight, which is exactly why the
-            // search list never felt Fluent.
+            // The same flat white mask a tile, an All apps row and a letter
+            // heading use, so a result row reads as the same kind of surface as
+            // everything else in the menu.
             background: Item {
                 TaskHoverMask {
                     insetTop: 2
@@ -2535,6 +2537,7 @@ T.Page {
                     // The pre-highlighted first result and plain hover share
                     // one layer: Win11 only ever has one "current" row here.
                     hovered: rowButton.hovered || resultRow.current
+                    pressed: rowButton.down
                 }
             }
 
@@ -3263,6 +3266,7 @@ T.Page {
                         insetTop: 3
                         insetBottom: 3
                         hovered: recentHeaderMouse.containsMouse || recentBackButton.hovered
+                        pressed: recentHeaderMouse.pressed || recentBackButton.down
                     }
 
                     MouseArea {
@@ -3412,6 +3416,7 @@ T.Page {
                         insetTop: 3
                         insetBottom: 3
                         hovered: allAppsHeaderMouse.containsMouse || backButton.hovered
+                        pressed: allAppsHeaderMouse.pressed || backButton.down
                     }
 
                     MouseArea {

@@ -274,7 +274,15 @@ Item {
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize
                     text: root.title
                     color: Kirigami.Theme.textColor
-                    font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask?.model?.IsActive && root.index == tasksModel.activeTask.row
+                    font.bold: {
+                        if (!toolTipDelegate.isGroup || !toolTipDelegate.parentTask)
+                            return false
+                        const taskModel = toolTipDelegate.parentTask.model
+                        if (!taskModel || !taskModel.IsActive)
+                            return false
+                        const activeTask = tasksModel.activeTask
+                        return !!activeTask && root.index === activeTask.row
+                    }
                     textFormat: Text.PlainText
                 }
 
